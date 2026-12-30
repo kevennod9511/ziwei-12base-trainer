@@ -64,7 +64,7 @@ const COMMON_BIRTH_PROPERTIES = {
   },
   targetYear: {
     type: "integer",
-    description: "可选：推算目标流年公历年份（如 2027），自动匹配实岁大限、流年、虚岁小限与斗君 12 流月跨节气双天干"
+    description: "可选：推算目标流年公历年份（如 2027），自动匹配实岁大限、流年、虚岁小限（含小限十二宫/宫干四化/小限禄羊陀，平行独立于流年）与斗君 12 流月跨节气双天干"
   },
   targetMonth: {
     type: "integer",
@@ -82,7 +82,7 @@ const TOOLS = [
   {
     name: "ziwei_paipan",
     description:
-      "纯净实战档三合紫微排盘：输出 14 主星+庙旺平陷、六吉六煞、禄存天马、红鸾天喜、本命/大限/流年/流月四层四化与动态禄羊陀，含实岁大限（虚岁-1）、虚岁小限、斗君 12 流月跨 24 节气双天干、空宫逢四煞昌曲借星阻断标示及清爽 Markdown 摘要。",
+      "纯净实战档三合紫微排盘：输出 14 主星+庙旺平陷、六吉六煞、禄存天马、红鸾天喜、本命/大限/流年/流月及虚岁小限（男顺女逆、小限宫干四化与小限禄羊陀，平行交叉检验不与流年混叠），含实岁大限（虚岁-1）、斗君 12 流月跨 24 节气双天干、空宫逢四煞昌曲借星阻断标示及清爽 Markdown 摘要。",
     inputSchema: {
       type: "object",
       properties: {
@@ -239,6 +239,16 @@ function executeTool(name, args = {}) {
       if (dd.horoscopeOverlay) {
         const ho = dd.horoscopeOverlay;
         lines.push(`- **${ho.targetYear} 年叠限重点**：流年${ho.yearlyPalace} / 大限${ho.decadalPalace} / 本命${p.name} ｜ 动态筹码：${ho.dynamicChips.join("、") || "无"}`);
+        if (ho.dynamicBorrowBlockers && ho.dynamicBorrowBlockers.length > 0) {
+          lines.push(`  - ⚠️ **运限空宫阻断提醒**：${ho.dynamicBorrowBlockers.join("、")}踩入空宫，当年当场阻断借对宫主星。`);
+        }
+        if (ho.smallLimitOverlay) {
+          const slo = ho.smallLimitOverlay;
+          lines.push(`- **${ho.targetYear} 年虚岁小限（${slo.nominalAge}岁 · ${slo.mingGanZhi}宫${slo.stem}干 · 平行心态检验）**：小限${slo.smallLimitPalace} / 大限${ho.decadalPalace} / 本命${p.name} ｜ 小限筹码：${slo.smallLimitChips.join("、") || "无"}`);
+          if (slo.smallLimitBorrowBlockers.length > 0) {
+            lines.push(`  - ⚠️ **小限空宫阻断提醒**：${slo.smallLimitBorrowBlockers.join("、")}踩入空宫，小限视图下当场阻断借对宫主星。`);
+          }
+        }
       }
 
       return {

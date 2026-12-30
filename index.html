@@ -3473,6 +3473,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 }
 .zc-htag.dec { background: var(--zc-quan-bg); color: var(--zc-quan-ink); }
 .zc-htag.yr { background: var(--zc-ji-bg); color: var(--zc-ji-ink); }
+.zc-htag.sl { background: var(--zc-anhe-bg); color: var(--zc-anhe-ink); }
 .zc-htag.mo { background: var(--zc-lu-bg); color: var(--zc-lu-ink); }
 .zc-rel-badge {
   font-size: 9px;
@@ -3560,6 +3561,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   font-weight: 600;
   color: var(--zc-accent);
 }
+.zc-m-dyn.is-sl { color: var(--zc-anhe-ink); }
 .zc-m-dyn.is-sha { color: var(--zc-ji-ink); }
 
 .zc-cell-foot {
@@ -3621,6 +3623,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   font-size: 11.5px;
   color: var(--zc-ink-2);
   line-height: 1.42;
+  transition: background-color 0.18s ease;
+}
+.zc-c-horo-box.is-sl-mode {
+  background: var(--zc-anhe-bg);
 }
 .zc-c-horo-title {
   font-size: 12.5px;
@@ -3644,9 +3650,38 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   color: var(--zc-ink);
   font-weight: 600;
 }
+.zc-c-horo-line.is-sl-title strong {
+  color: var(--zc-anhe-ink);
+}
 .zc-c-horo-line span {
   color: var(--zc-ink-3);
   margin-left: 3px;
+}
+.zc-c-horo-sl-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--zc-anhe-ink);
+  line-height: 1.35;
+}
+.zc-c-sl-hint {
+  margin-top: 2px;
+  padding: 1px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--zc-anhe-ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 5px;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+.zc-c-sl-hint:hover {
+  background: var(--zc-anhe-bg);
 }
 .zc-c-controls {
   display: flex;
@@ -3779,6 +3814,74 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   font-size: 11.5px;
   color: var(--zc-ink-3);
 }
+
+/* Apple Segmented Toggle: Yearly (Environment) vs Small Limit (Mindset) */
+.zc-ymode-row {
+  padding: 3px 12px 1px 0;
+}
+.zc-ymode-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 10px;
+}
+.zc-ymode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--zc-ink-2);
+  border-radius: 7.5px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.zc-ymode-btn:hover {
+  color: var(--zc-ink);
+}
+.zc-ymode-btn.active {
+  background: var(--zc-seg-thumb);
+  color: var(--zc-ink);
+  box-shadow: var(--zc-seg-shadow);
+}
+.zc-ymode-btn.is-yr.active {
+  color: var(--zc-ji-ink);
+}
+.zc-ymode-btn.is-sl.active {
+  color: var(--zc-anhe-ink);
+}
+.zc-sl-mo-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px 1px 0;
+  border-top: 1px solid var(--zc-line);
+  font-size: 11.5px;
+  color: var(--zc-ink-3);
+  line-height: 1.4;
+}
+.zc-sl-mo-back {
+  border: 0;
+  background: transparent;
+  color: var(--zc-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.zc-sl-mo-back:hover {
+  text-decoration: underline;
+}
 .zc-dual-btn {
   border: 0;
   background: transparent;
@@ -3843,6 +3946,21 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   color: var(--zc-ink-3);
   font-variant-numeric: tabular-nums;
 }
+.zc-dd-sl-ages {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  opacity: 0.86;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.zc-dd-badges {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
 .zc-dd-hint {
   font-size: 11.5px;
   font-weight: 500;
@@ -3887,6 +4005,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 .zc-dd-mline.is-horo.is-focus .zc-dd-mlbl {
   background: var(--zc-accent-soft);
   color: var(--zc-accent);
+}
+.zc-dd-mline.is-horo.is-sl-focus .zc-dd-mlbl {
+  background: var(--zc-anhe-bg);
+  color: var(--zc-anhe-ink);
 }
 .zc-dd-mline.is-muted {
   opacity: 0.62;
@@ -3941,6 +4063,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 .zc-star-chip.is-major {
   font-weight: 600;
 }
+.zc-star-chip.is-sl-chip {
+  background: var(--zc-anhe-bg);
+  color: var(--zc-anhe-ink);
+  font-weight: 600;
+}
 .zc-star-chip:hover {
   background: rgba(118, 118, 128, 0.13);
 }
@@ -3961,6 +4088,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 .zc-star-chip.is-sihua-quan:hover { filter: brightness(0.96); }
 .zc-star-chip.is-sihua-ke:hover { filter: brightness(0.96); }
 .zc-star-chip.active,
+.zc-star-chip.is-sl-chip.active,
 .zc-star-chip.is-sihua-ji.active,
 .zc-star-chip.is-sihua-lu.active,
 .zc-star-chip.is-sihua-quan.active,
@@ -4512,16 +4640,23 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   .zc-center { padding: 8px 6px; gap: 6px; }
   .zc-c-bureau { font-size: 13.5px; }
   .zc-c-meta { font-size: 10px; }
-  .zc-c-horo-box { padding: 7px 8px; gap: 2px; }
+  .zc-c-horo-box { padding: 7px 6px; gap: 2px; }
   .zc-c-horo-title { font-size: 11.5px; }
   .zc-c-horo-sub { font-size: 10px; }
   .zc-c-horo-line { font-size: 10px; }
+  .zc-c-horo-sl-meta { font-size: 9.5px; }
+  .zc-c-sl-hint { font-size: 9.5px; padding: 1px 2px; }
   .zc-c-controls { gap: 6px; }
   .zc-c-taiji, .zc-c-link { height: 28px; font-size: 10.5px; padding: 0 8px; }
   .zc-tracks { padding: 8px 0 8px 10px; gap: 5px; border-radius: 13px; }
+  .zc-ymode-row { padding: 2px 10px 1px 0; }
+  .zc-ymode-btn { padding: 5.5px 6px; font-size: 12px; }
+  .zc-sl-mo-note { padding: 5px 10px 1px 0; font-size: 11px; gap: 6px; }
+  .zc-sl-mo-back { font-size: 11px; }
   .zc-tpill { padding: 5px 9px; font-size: 12px; }
   .zc-drilldown { padding: 14px 14px 14px; border-radius: 14px; }
   .zc-dd-title { font-size: 17px; }
+  .zc-dd-sl-ages { font-size: 11px; }
   .zc-dd-mline { font-size: 12.5px; gap: 7px; }
   .zc-star-chip { padding: 6px 10px; font-size: 12.5px; }
   .zc-rel-seg-btn { font-size: 12px; padding: 6.5px 2px; }
@@ -11679,8 +11814,18 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     const yearlyMutagens = mapScopeMutagenTargets(yearlyStem, palaces, yearlyPalaceNames);
     const yearlyLuanXi = getYearlyLuanXi(yearlyBranch, palaces, yearlyPalaceNames);
 
-    // 虚岁小限
-    const smallLimitP = palaces.find((p) => p.ages.includes(nominalAge)) || null;
+    // 虚岁小限（虚岁起盘、男顺女逆；以小限命宫宫干定小限四化与小限禄羊陀，无鸾喜昌曲魁钺，不与流年混叠）
+    let smallLimitP = palaces.find((p) => p.ages.includes(nominalAge)) || null;
+    if (!smallLimitP && nominalAge >= 1) {
+      const cycleAge = ((nominalAge - 1) % 12) + 1;
+      smallLimitP = palaces.find((p) => p.ages.includes(cycleAge)) || null;
+    }
+    const smallLimitPalaceNames = smallLimitP ? buildPalaceNamesFromMing(smallLimitP.index) : null;
+    const smallLimitStem = smallLimitP ? smallLimitP.heavenlyStem : null;
+    const smallLimitLuYangTuo = smallLimitStem ? getStemLuYangTuo(smallLimitStem, palaces, smallLimitPalaceNames) : null;
+    const smallLimitMutagens = smallLimitP
+      ? mapScopeMutagenTargets(smallLimitStem, palaces, smallLimitPalaceNames, null, decadalPalaceNames, isChildLimit)
+      : [];
 
     // 斗君定位：找本命盘寅位（index = 0）宫名，在当年流年盘找同名宫位即为流年斗君（起农历一月）
     const yinPalaceName = palaces[0].name;
@@ -11711,6 +11856,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       yearlyMutagens,
       yearlyLuanXi,
       smallLimitPalace: smallLimitP,
+      smallLimitStem,
+      smallLimitPalaceNames,
+      smallLimitLuYangTuo,
+      smallLimitMutagens,
       doujunInfo: {
         natalYinPalace: yinPalaceName,
         yearlyMingGanZhi: palaces[yearlyIndex].ganZhi,
@@ -12490,11 +12639,70 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       const yrP = palacesByBranchIndex[yearCtx.yearlyIndex];
       const slP = yearCtx.smallLimitPalace;
 
+      // 组装虚岁小限（大限 × 小限）十二宫平行叠盘详表（绝不混入流年筹码，含空宫小羊/小陀动态借星阻断）
+      const smallLimitOverlays = slP
+        ? palacesByBranchIndex.map((p, i) => {
+            const sName = formatPalaceName(yearCtx.smallLimitPalaceNames[i]);
+            const dName = yearCtx.decadalPalaceNames ? formatPalaceName(yearCtx.decadalPalaceNames[i]) : yearCtx.isChildLimit ? "童限" : "-";
+            const decChips = [];
+            const decBlockers = [];
+            const slChips = [];
+            const slBlockers = [];
+
+            if (yearCtx.decadalLuYangTuo) {
+              if (yearCtx.decadalLuYangTuo.lu.palaceIndex === i) decChips.push("大禄");
+              if (yearCtx.decadalLuYangTuo.yang.palaceIndex === i) {
+                decChips.push("大羊");
+                decBlockers.push("大羊");
+              }
+              if (yearCtx.decadalLuYangTuo.tuo.palaceIndex === i) {
+                decChips.push("大陀");
+                decBlockers.push("大陀");
+              }
+            }
+            for (const dm of yearCtx.decadalMutagens) {
+              if (dm.palaceIndex === i) decChips.push(`大${dm.mutagen}(${dm.star})`);
+            }
+
+            if (yearCtx.smallLimitLuYangTuo) {
+              if (yearCtx.smallLimitLuYangTuo.lu.palaceIndex === i) slChips.push("小禄存");
+              if (yearCtx.smallLimitLuYangTuo.yang.palaceIndex === i) {
+                slChips.push("小羊");
+                slBlockers.push("小羊");
+              }
+              if (yearCtx.smallLimitLuYangTuo.tuo.palaceIndex === i) {
+                slChips.push("小陀");
+                slBlockers.push("小陀");
+              }
+            }
+            for (const sm of yearCtx.smallLimitMutagens) {
+              if (sm.palaceIndex === i) slChips.push(`小${sm.mutagen}(${sm.star})`);
+            }
+
+            const combinedChips = [...decChips, ...slChips];
+            const combinedBlockers = [...decBlockers, ...slBlockers];
+            const totalBlockers = p.isEmptyPalace ? [...p.borrowBlockedBy, ...combinedBlockers] : [];
+            return {
+              palaceIndex: i,
+              ganZhi: p.ganZhi,
+              smallLimitPalace: sName,
+              decadalPalace: dName,
+              originPalace: p.name,
+              smallLimitChips: slChips,
+              dynamicChips: combinedChips,
+              smallLimitBorrowBlockers: p.isEmptyPalace ? slBlockers : [],
+              dynamicBorrowBlockers: p.isEmptyPalace ? combinedBlockers : [],
+              borrowBlockedInSmallLimit: p.isEmptyPalace && totalBlockers.length > 0,
+              borrowBlockedByAll: totalBlockers
+            };
+          })
+        : [];
+
       horoscope = {
         targetYear,
         realAge: yearCtx.realAge,
         nominalAge: yearCtx.nominalAge,
-        ageRuleNote: "大限按实岁（虚岁减1），小限按虚岁；运限动态筹码仅取四化、运限禄羊陀、流年红鸾天喜。",
+        ageRuleNote: "大限按实岁（虚岁减1），小限按虚岁男顺女逆；流年与小限平行交叉检验（不混叠禄存，流月随流年斗君与节气推算，不用小限月）。",
         decadal: decP
           ? {
               isChildLimit: false,
@@ -12542,9 +12750,22 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         smallLimit: slP
           ? {
               nominalAge: yearCtx.nominalAge,
+              direction: gender === "男" ? "顺行" : "逆行",
+              startBranch: palaceIndexToBranch(smallLimitStartIdx),
               palaceIndex: slP.index,
+              heavenlyStem: slP.heavenlyStem,
+              earthlyBranch: slP.earthlyBranch,
               ganZhi: slP.ganZhi,
-              overOriginPalace: `${slP.name}(${slP.ganZhi})`
+              overOriginPalace: `${slP.name}(${slP.ganZhi})`,
+              overOriginPalaceName: slP.name,
+              overDecadalPalace: yearCtx.decadalPalaceNames
+                ? formatPalaceName(yearCtx.decadalPalaceNames[slP.index])
+                : yearCtx.isChildLimit ? "童限" : "-",
+              palaceNamesByBranchIndex: yearCtx.smallLimitPalaceNames.map(formatPalaceName),
+              mutagens: yearCtx.smallLimitMutagens,
+              luYangTuo: yearCtx.smallLimitLuYangTuo,
+              overlays: smallLimitOverlays,
+              isolationNote: "小限按虚岁男顺女逆起盘，以小限命宫宫干定四化与禄羊陀（无鸾喜昌曲魁钺），专用于与流年做自身主动心态交叉检验，绝不与流年混叠禄存，亦不用小限月。"
             }
           : null,
         monthlyTimeline
@@ -12639,6 +12860,22 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           })
         };
       }
+      const slObj = chart.horoscope.smallLimit;
+      const smallLimitOverlay = slObj && slObj.overlays && slObj.overlays[idx]
+        ? {
+            nominalAge: slObj.nominalAge,
+            direction: slObj.direction,
+            stem: slObj.heavenlyStem,
+            mingGanZhi: slObj.ganZhi,
+            smallLimitPalace: slObj.overlays[idx].smallLimitPalace,
+            smallLimitChips: slObj.overlays[idx].smallLimitChips,
+            dynamicChips: slObj.overlays[idx].dynamicChips,
+            smallLimitBorrowBlockers: slObj.overlays[idx].smallLimitBorrowBlockers,
+            dynamicBorrowBlockers: slObj.overlays[idx].dynamicBorrowBlockers,
+            borrowBlockedInSmallLimit: slObj.overlays[idx].borrowBlockedInSmallLimit,
+            borrowBlockedByAll: slObj.overlays[idx].borrowBlockedByAll
+          }
+        : null;
       horoscopeOverlay = {
         targetYear: chart.horoscope.targetYear,
         realAge: chart.horoscope.realAge,
@@ -12648,6 +12885,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         dynamicChips: ov.dynamicChips,
         dynamicBorrowBlockers: ov.dynamicBorrowBlockers,
         borrowBlockedInHoroscope: ov.borrowBlockedInHoroscope,
+        smallLimitOverlay,
         monthOverlay
       };
     }
@@ -12720,7 +12958,15 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       lines.push(`- **流年（${h.yearly.yearGanZhi}年）**：流年命宫在 ${h.yearly.palaceGanZhi}（叠大限${h.yearly.overDecadalPalace} / 本命${h.yearly.overOriginPalace}）`);
       lines.push(`  - 流年四化（${h.yearly.yearlyStem}干）：` + h.yearly.mutagens.map((m) => `${m.star}化${m.mutagen}→流${m.horoPalace.replace(/宫$/, "")}/本${m.originPalace}`).join(" ｜ "));
       if (h.smallLimit) {
-        lines.push(`- **虚岁小限（${h.smallLimit.nominalAge}岁）**：落本命 ${h.smallLimit.overOriginPalace}`);
+        const sl = h.smallLimit;
+        lines.push(`- **虚岁小限（${sl.nominalAge}岁 · ${sl.direction} · 个人心态交叉检验）**：小限命宫在 ${sl.ganZhi}（叠大限${sl.overDecadalPalace} / 本命${sl.overOriginPalaceName}）`);
+        if (sl.mutagens && sl.mutagens.length) {
+          lines.push(`  - 小限四化（${sl.heavenlyStem}干）：` + sl.mutagens.map((m) => `${m.star}化${m.mutagen}→小${m.horoPalace.replace(/宫$/, "")}/本${m.originPalace}`).join(" ｜ "));
+        }
+        if (sl.luYangTuo) {
+          const lyt = sl.luYangTuo;
+          lines.push(`  - 小限禄羊陀（${sl.heavenlyStem}干 · 不与流年混叠）：小禄存→${lyt.lu.ganZhi}(小${lyt.lu.scopePalace.replace(/宫$/, "")}) ｜ 小擎羊→${lyt.yang.ganZhi}(小${lyt.yang.scopePalace.replace(/宫$/, "")}) ｜ 小陀罗→${lyt.tuo.ganZhi}(小${lyt.tuo.scopePalace.replace(/宫$/, "")})`);
+        }
       }
       if (h.monthlyTimeline) {
         const mt = h.monthlyTimeline;
@@ -14081,6 +14327,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     relMode: null, // null=仅亮当前1格(默认), 'all'|'opp'|'tri'|'anhe'=按需展开联动色
     activeDecadeIdx: null, // null=本命原盘, 0..11
     activeYear: null, // null=不叠流年, YYYY
+    yearViewMode: "yearly", // "yearly"=流年环境(默认), "smallLimit"=虚岁小限心态交叉检验
     activeMonth: null, // null=全年, 1..12
     activeMonthIsLeap: false,
     activeJieqiSegIdx: 0,
@@ -14153,17 +14400,29 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     return sm.segmentTables[Math.min(state.activeJieqiSegIdx, sm.segmentTables.length - 1)] || null;
   }
 
-  // 获取某个宫位在当前叠盘（大限/流年/流月）下的四化与动态筹码
+  function isSmallLimitView() {
+    return Boolean(
+      state.activeYear !== null &&
+      state.yearViewMode === "smallLimit" &&
+      state.chart &&
+      state.chart.horoscope &&
+      state.chart.horoscope.smallLimit
+    );
+  }
+
+  // 获取某个宫位在当前叠盘（大限/流年/流月 或 大限/小限）下的四化与动态筹码（严禁流年与小限混叠）
   function getPalaceOverlayData(pIdx) {
     var chart = state.chart;
     var p = chart.palacesByBranchIndex[pIdx];
-    var tags = { dec: "", yr: "", mo: "" };
-    var dynSihuaByStar = {}; // starName -> [{ layer, label, mutagen }]
-    var dynChips = []; // [{ text, isSha }]
+    var tags = { dec: "", yr: "", sl: "", mo: "" };
+    var dynSihuaByStar = {}; // starName -> [{ layer, prefix, mutagen }]
+    var dynChips = []; // [{ text, isSha, isSl }]
     var dynBlockers = [];
 
     if (chart.horoscope) {
       var h = chart.horoscope;
+      var inSmallLimit = isSmallLimitView();
+
       if (state.activeDecadeIdx !== null || state.activeYear !== null) {
         if (h.decadal && !h.decadal.isChildLimit && h.decadal.palaceNamesByBranchIndex) {
           tags.dec = "大" + h.decadal.palaceNamesByBranchIndex[pIdx].replace(/宫$/, "");
@@ -14180,7 +14439,25 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           }
         }
       }
-      if (state.activeYear !== null && h.yearly) {
+
+      if (inSmallLimit && h.smallLimit) {
+        // 小限平行视图：仅叠小限十二宫 + 小限宫干四化 + 小限禄羊陀（无鸾喜昌曲，绝不混流年）
+        if (h.smallLimit.palaceNamesByBranchIndex) {
+          tags.sl = "小" + h.smallLimit.palaceNamesByBranchIndex[pIdx].replace(/宫$/, "");
+        }
+        (h.smallLimit.mutagens || []).forEach(function (m) {
+          if (m.palaceIndex === pIdx) {
+            dynSihuaByStar[m.star] = dynSihuaByStar[m.star] || [];
+            dynSihuaByStar[m.star].push({ layer: "小限", prefix: "小", mutagen: m.mutagen });
+          }
+        });
+        if (h.smallLimit.luYangTuo) {
+          if (h.smallLimit.luYangTuo.lu.palaceIndex === pIdx) dynChips.push({ text: "小禄存", isSha: false, isSl: true });
+          if (h.smallLimit.luYangTuo.yang.palaceIndex === pIdx) { dynChips.push({ text: "小羊", isSha: true, isSl: true }); dynBlockers.push("小限擎羊"); }
+          if (h.smallLimit.luYangTuo.tuo.palaceIndex === pIdx) { dynChips.push({ text: "小陀", isSha: true, isSl: true }); dynBlockers.push("小限陀罗"); }
+        }
+      } else if (state.activeYear !== null && h.yearly) {
+        // 流年默认视图：仅叠流年 + 斗君节气流月（绝不混小限筹码）
         tags.yr = "流" + h.yearly.palaceNamesByBranchIndex[pIdx].replace(/宫$/, "");
         (h.yearly.mutagens || []).forEach(function (m) {
           if (m.palaceIndex === pIdx) {
@@ -14197,26 +14474,26 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           if (h.yearly.luanXi.luan.palaceIndex === pIdx) dynChips.push({ text: "流鸾", isSha: false });
           if (h.yearly.luanXi.xi.palaceIndex === pIdx) dynChips.push({ text: "流喜", isSha: false });
         }
-      }
-      if (state.activeYear !== null && state.activeMonth !== null) {
-        var mEntry = getActiveMonthEntry();
-        var seg = mEntry && mEntry.segments[Math.min(state.activeJieqiSegIdx, mEntry.segments.length - 1)];
-        var detailSeg = getActiveMonthDetailSegment();
-        var detailRow = detailSeg && detailSeg.rows.find(function (r) { return r.palaceIndex === pIdx; });
-        if (detailRow) {
-          tags.mo = "月" + detailRow.monthlyPalace.replace(/宫$/, "");
-        }
-        if (seg) {
-          (seg.mutagens || []).forEach(function (m) {
-            if (m.palaceIndex === pIdx) {
-              dynSihuaByStar[m.star] = dynSihuaByStar[m.star] || [];
-              dynSihuaByStar[m.star].push({ layer: "流月", prefix: "月", mutagen: m.mutagen });
+        if (state.activeMonth !== null) {
+          var mEntry = getActiveMonthEntry();
+          var seg = mEntry && mEntry.segments[Math.min(state.activeJieqiSegIdx, mEntry.segments.length - 1)];
+          var detailSeg = getActiveMonthDetailSegment();
+          var detailRow = detailSeg && detailSeg.rows.find(function (r) { return r.palaceIndex === pIdx; });
+          if (detailRow) {
+            tags.mo = "月" + detailRow.monthlyPalace.replace(/宫$/, "");
+          }
+          if (seg) {
+            (seg.mutagens || []).forEach(function (m) {
+              if (m.palaceIndex === pIdx) {
+                dynSihuaByStar[m.star] = dynSihuaByStar[m.star] || [];
+                dynSihuaByStar[m.star].push({ layer: "流月", prefix: "月", mutagen: m.mutagen });
+              }
+            });
+            if (seg.luYangTuo) {
+              if (seg.luYangTuo.lu.palaceIndex === pIdx) dynChips.push({ text: "月禄", isSha: false });
+              if (seg.luYangTuo.yang.palaceIndex === pIdx) { dynChips.push({ text: "月羊", isSha: true }); dynBlockers.push("流月擎羊"); }
+              if (seg.luYangTuo.tuo.palaceIndex === pIdx) { dynChips.push({ text: "月陀", isSha: true }); dynBlockers.push("流月陀罗"); }
             }
-          });
-          if (seg.luYangTuo) {
-            if (seg.luYangTuo.lu.palaceIndex === pIdx) dynChips.push({ text: "月禄", isSha: false });
-            if (seg.luYangTuo.yang.palaceIndex === pIdx) { dynChips.push({ text: "月羊", isSha: true }); dynBlockers.push("流月擎羊"); }
-            if (seg.luYangTuo.tuo.palaceIndex === pIdx) { dynChips.push({ text: "月陀", isSha: true }); dynBlockers.push("流月陀罗"); }
           }
         }
       }
@@ -14598,6 +14875,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var html = BOARD_SLOTS.map(function (slot) {
       if (slot.type === "center") {
         var b = chart.basicInfo;
+        var inSl = isSmallLimitView();
         var horoHtml =
           '<div class="zc-c-horo-title">本命原盘</div>' +
           '<div class="zc-c-horo-sub">点下方运限轨叠盘</div>';
@@ -14608,18 +14886,33 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           } else if (chart.horoscope.decadal && chart.horoscope.decadal.isChildLimit) {
             parts.push('<div class="zc-c-horo-line"><strong>' + esc(chart.horoscope.decadal.rangeText) + "</strong></div>");
           }
-          if (state.activeYear !== null && chart.horoscope.yearly) {
+          if (inSl && chart.horoscope.smallLimit) {
+            var slCur = chart.horoscope.smallLimit;
+            parts.push(
+              '<div class="zc-c-horo-line is-sl-title"><strong>' + state.activeYear + " 小限盘</strong><span>虚岁" + slCur.nominalAge + "</span></div>"
+            );
+            parts.push(
+              '<div class="zc-c-horo-sl-meta">' + esc(slCur.ganZhi) + "宫" + esc(slCur.heavenlyStem) + "干 · 检验主动心态</div>"
+            );
+          } else if (state.activeYear !== null && chart.horoscope.yearly) {
             var sl = chart.horoscope.smallLimit;
             parts.push(
               '<div class="zc-c-horo-line"><strong>' + state.activeYear + " " + esc(chart.horoscope.yearly.yearGanZhi) + "年</strong><span>实" +
-              chart.horoscope.realAge + "/虚" + chart.horoscope.nominalAge + (sl ? " 小限" + esc(sl.ganZhi) : "") + "</span></div>"
+              chart.horoscope.realAge + "/虚" + chart.horoscope.nominalAge + "</span></div>"
             );
-          }
-          if (state.activeMonth !== null) {
-            var me = getActiveMonthEntry();
-            var seg = me && me.segments[Math.min(state.activeJieqiSegIdx, me.segments.length - 1)];
-            if (me && seg) {
-              parts.push('<div class="zc-c-horo-line">流月' + esc(me.shortMonthLabel) + "<span>" + esc(seg.monthGanZhi) + "</span></div>");
+            if (state.activeMonth !== null) {
+              var me = getActiveMonthEntry();
+              var seg = me && me.segments[Math.min(state.activeJieqiSegIdx, me.segments.length - 1)];
+              if (me && seg) {
+                parts.push('<div class="zc-c-horo-line">流月' + esc(me.shortMonthLabel) + "<span>" + esc(seg.monthGanZhi) + "</span></div>");
+              }
+            }
+            if (sl) {
+              var slShortName = (sl.overOriginPalaceName || "").replace(/宫$/, "");
+              parts.push(
+                '<button type="button" class="zc-c-sl-hint" data-set-ymode="smallLimit" title="切换至虚岁小限盘检验个人主动心态">虚' +
+                sl.nominalAge + "小限" + esc(sl.ganZhi) + (slShortName ? "(" + esc(slShortName) + ")" : "") + " · 切小限 ›</button>"
+              );
             }
           }
           horoHtml = parts.join("");
@@ -14639,7 +14932,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
               '<div class="zc-c-bureau">' + esc(b.fiveElementsClass) + " · 紫微在" + esc(b.ziweiBranch) + "</div>" +
               '<div class="zc-c-meta">命宫' + esc(b.mingBranch) + " · 身宫" + esc(b.shenPalaceName.replace(/宫$/, "")) + "(" + esc(b.shenBranch) + ")<br>" + esc(b.chineseDate) + "</div>" +
             "</div>" +
-            '<div class="zc-c-horo-box">' + horoHtml + "</div>" +
+            '<div class="zc-c-horo-box' + (inSl ? " is-sl-mode" : "") + '">' + horoHtml + "</div>" +
             '<div class="zc-c-controls">' +
               '<select class="zc-c-taiji" id="zcCenterTaiji" aria-label="立太极宫位">' + tjOpts + "</select>" +
               '<button type="button" class="zc-c-link" id="zcGoSandboxBtn" title="去沙盘练此底图">去沙盘 →</button>' +
@@ -14671,6 +14964,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       var hTagsHtml = "";
       if (ov.tags.dec) hTagsHtml += '<span class="zc-htag dec">' + esc(ov.tags.dec) + "</span>";
       if (ov.tags.yr) hTagsHtml += '<span class="zc-htag yr">' + esc(ov.tags.yr) + "</span>";
+      if (ov.tags.sl) hTagsHtml += '<span class="zc-htag sl">' + esc(ov.tags.sl) + "</span>";
       if (ov.tags.mo) hTagsHtml += '<span class="zc-htag mo">' + esc(ov.tags.mo) + "</span>";
 
       var majorsHtml = "";
@@ -14718,7 +15012,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         minorPieces.push('<span class="zc-m-sha">' + esc(s.name) + "</span>");
       });
       ov.dynChips.forEach(function (dc) {
-        minorPieces.push('<span class="zc-m-dyn' + (dc.isSha ? " is-sha" : "") + '">' + esc(dc.text) + "</span>");
+        minorPieces.push('<span class="zc-m-dyn' + (dc.isSha ? " is-sha" : "") + (dc.isSl ? " is-sl" : "") + '">' + esc(dc.text) + "</span>");
       });
 
       var tjBadge = taijiMap && state.taijiPalace
@@ -14796,40 +15090,61 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       '<div class="zc-track-row"><span class="zc-track-lbl">大限</span><div class="zc-track-scroll">' + decBtns.join("") + "</div></div>" +
       '<div class="zc-track-row"><span class="zc-track-lbl">流年</span><div class="zc-track-scroll">' + yrBtns.join("") + "</div></div>";
 
-    // 3. 流月轨（选中流年后展开 + 跨节气双干滑块）
-    if (state.activeYear !== null && chart.horoscope && chart.horoscope.monthlyTimeline) {
-      var mt = chart.horoscope.monthlyTimeline;
-      var moBtns = ['<button type="button" class="zc-tpill' + (state.activeMonth === null ? " active" : "") + '" data-mo="none">全年</button>'];
-      (mt.lunarMonths || []).forEach(function (m) {
-        var isAct = state.activeMonth === m.lunarMonth && Boolean(state.activeMonthIsLeap) === Boolean(m.isLeapMonth);
-        var val = (m.isLeapMonth ? "L" : "") + m.lunarMonth;
-        moBtns.push(
-          '<button type="button" class="zc-tpill' + (isAct ? " active" : "") + '" data-mo="' + val + '">' +
-            esc(m.shortMonthLabel.replace(/\(.*\)/, "")) +
-          "</button>"
-        );
-      });
-      rowsHtml += '<div class="zc-track-row"><span class="zc-track-lbl">流月</span><div class="zc-track-scroll">' + moBtns.join("") + "</div></div>";
+    // 2.5 选中具体年份后：一键平行切换「流年 · 环境 ↔ 小限 · 虚XX岁(地支)」交叉检验
+    var inSl = isSmallLimitView();
+    if (state.activeYear !== null && chart.horoscope && chart.horoscope.smallLimit) {
+      var slInfo = chart.horoscope.smallLimit;
+      rowsHtml +=
+        '<div class="zc-ymode-row">' +
+          '<div class="zc-ymode-seg" role="tablist" aria-label="流年与虚岁小限平行切换">' +
+            '<button type="button" role="tab" class="zc-ymode-btn is-yr' + (!inSl ? " active" : "") + '" data-ymode="yearly" aria-selected="' + (!inSl ? "true" : "false") + '">流年 · 环境</button>' +
+            '<button type="button" role="tab" class="zc-ymode-btn is-sl' + (inSl ? " active" : "") + '" data-ymode="smallLimit" aria-selected="' + (inSl ? "true" : "false") + '">小限 · 虚' + slInfo.nominalAge + "岁(" + esc(slInfo.earthlyBranch) + ")</button>" +
+          "</div>" +
+        "</div>";
+    }
 
-      var activeEntry = getActiveMonthEntry();
-      if (activeEntry && activeEntry.segments && activeEntry.segments.length) {
-        var segBtns = activeEntry.segments.map(function (seg, idx) {
-          return (
-            '<button type="button" class="zc-dual-btn' + (idx === state.activeJieqiSegIdx ? " active" : "") + '" data-jqseg="' + idx + '">' +
-              esc(seg.phaseLabel) +
+    // 3. 流月轨（仅在流年视图下展开；小限视图优雅隐藏并说明流月随流年斗君推算）
+    if (state.activeYear !== null && chart.horoscope) {
+      if (inSl) {
+        rowsHtml +=
+          '<div class="zc-sl-mo-note">' +
+            '<span>流月随流年斗君与节气推算，不用小限月</span>' +
+            '<button type="button" class="zc-sl-mo-back" data-ymode="yearly">切回流年看流月 ›</button>' +
+          "</div>";
+      } else if (chart.horoscope.monthlyTimeline) {
+        var mt = chart.horoscope.monthlyTimeline;
+        var moBtns = ['<button type="button" class="zc-tpill' + (state.activeMonth === null ? " active" : "") + '" data-mo="none">全年</button>'];
+        (mt.lunarMonths || []).forEach(function (m) {
+          var isAct = state.activeMonth === m.lunarMonth && Boolean(state.activeMonthIsLeap) === Boolean(m.isLeapMonth);
+          var val = (m.isLeapMonth ? "L" : "") + m.lunarMonth;
+          moBtns.push(
+            '<button type="button" class="zc-tpill' + (isAct ? " active" : "") + '" data-mo="' + val + '">' +
+              esc(m.shortMonthLabel.replace(/\(.*\)/, "")) +
             "</button>"
           );
-        }).join("");
-        var curSeg = activeEntry.segments[Math.min(state.activeJieqiSegIdx, activeEntry.segments.length - 1)];
-        var trigs = (curSeg.specialTriggers || []).map(function (t) {
-          return '<span class="zc-trig-tag">' + esc(t.tag) + "</span>";
-        }).join("");
-        rowsHtml +=
-          '<div class="zc-seg-dual-bar">' +
-            "<span>节气双干：</span>" + segBtns +
-            "<span>" + esc(curSeg.dateRangeDisplay) + "</span>" +
-            trigs +
-          "</div>";
+        });
+        rowsHtml += '<div class="zc-track-row"><span class="zc-track-lbl">流月</span><div class="zc-track-scroll">' + moBtns.join("") + "</div></div>";
+
+        var activeEntry = getActiveMonthEntry();
+        if (activeEntry && activeEntry.segments && activeEntry.segments.length) {
+          var segBtns = activeEntry.segments.map(function (seg, idx) {
+            return (
+              '<button type="button" class="zc-dual-btn' + (idx === state.activeJieqiSegIdx ? " active" : "") + '" data-jqseg="' + idx + '">' +
+                esc(seg.phaseLabel) +
+              "</button>"
+            );
+          }).join("");
+          var curSeg = activeEntry.segments[Math.min(state.activeJieqiSegIdx, activeEntry.segments.length - 1)];
+          var trigs = (curSeg.specialTriggers || []).map(function (t) {
+            return '<span class="zc-trig-tag">' + esc(t.tag) + "</span>";
+          }).join("");
+          rowsHtml +=
+            '<div class="zc-seg-dual-bar">' +
+              "<span>节气双干：</span>" + segBtns +
+              "<span>" + esc(curSeg.dateRangeDisplay) + "</span>" +
+              trigs +
+            "</div>";
+        }
       }
     }
 
@@ -14885,12 +15200,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       });
     });
 
-    // 动态禄羊陀鸾喜
+    // 动态禄羊陀鸾喜（兼容大/流/月/小）
     ov.dynChips.forEach(function (dc) {
-      var baseStar = dc.text.replace(/^(大|流|月)/, "")
-        .replace(/^禄$/, "禄存").replace(/^羊$/, "擎羊").replace(/^陀$/, "陀罗")
+      var baseStar = dc.text.replace(/^(大|流|月|小)/, "")
+        .replace(/^禄存?$/, "禄存").replace(/^羊$/, "擎羊").replace(/^陀$/, "陀罗")
         .replace(/^鸾$/, "红鸾").replace(/^喜$/, "天喜");
-      chips.push({ kind: "star", name: baseStar, brightness: "", mutagen: "", title: dc.text, sub: "", label: dc.text, extraClass: "" });
+      chips.push({ kind: "star", name: baseStar, brightness: "", mutagen: "", title: dc.text, sub: "", label: dc.text, extraClass: dc.isSl ? "is-sl-chip" : "" });
     });
 
     return chips;
@@ -14978,10 +15293,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var pKey = p.name === "命宫" ? "命宫" : p.name.replace(/宫$/, "");
     var pBase = Dict.PALACE_BASICS[pKey];
     var hasHoro = state.activeDecadeIdx !== null || state.activeYear !== null;
+    var inSl = isSmallLimitView();
 
     var stackBadges = "";
     if (ov.tags.dec) stackBadges += '<span class="zc-htag dec">' + esc(ov.tags.dec) + "</span>";
     if (ov.tags.yr) stackBadges += '<span class="zc-htag yr">' + esc(ov.tags.yr) + "</span>";
+    if (ov.tags.sl) stackBadges += '<span class="zc-htag sl">' + esc(ov.tags.sl) + "</span>";
     if (ov.tags.mo) stackBadges += '<span class="zc-htag mo">' + esc(ov.tags.mo) + "</span>";
     if (p.isBodyPalace) stackBadges += '<span class="zc-body-tag">身宫</span>';
     if (chart.taiji && state.taijiPalace) {
@@ -14996,8 +15313,8 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
             '<span class="zc-dd-mlbl">本命底色</span>' +
             '<span class="zc-dd-mtxt">' + esc(pBase.natal) + "</span>" +
           "</div>" +
-          '<div class="zc-dd-mline is-horo' + (hasHoro ? " is-focus" : " is-muted") + '">' +
-            '<span class="zc-dd-mlbl">运限舞台</span>' +
+          '<div class="zc-dd-mline is-horo' + (hasHoro ? " is-focus" : " is-muted") + (inSl ? " is-sl-focus" : "") + '">' +
+            '<span class="zc-dd-mlbl">' + (inSl ? "小限心态" : "运限舞台") + "</span>" +
             '<span class="zc-dd-mtxt">' + esc(pBase.horoscope) + "</span>" +
           "</div>" +
         "</div>";
@@ -15047,12 +15364,14 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       ? allRelItems.filter(function (it) { return relMode === "all" || it.key === relMode; })
       : [];
     var relHtml = visibleRelItems.map(function (it) {
+      var relOv = getPalaceOverlayData(it.pl.index);
       var stTxt = it.pl.majorStars.length
         ? it.pl.majorStars.map(function (s) { return s.name + (s.mutagen ? "(" + s.mutagen + ")" : ""); }).join("·")
-        : (it.pl.borrowBlocked ? "空宫(阻断)" : "空宫");
+        : (relOv.isBlocked ? "空宫(阻断)" : "空宫");
+      var relHoroTag = relOv.tags.sl ? " · " + relOv.tags.sl : (relOv.tags.yr ? " · " + relOv.tags.yr : "");
       return (
         '<button type="button" class="zc-rel-card is-tone-' + it.tone + '" data-jump-pidx="' + it.pl.index + '">' +
-          '<span class="zc-rel-k">' + it.k + "</span>" +
+          '<span class="zc-rel-k">' + it.k + esc(relHoroTag) + "</span>" +
           '<span class="zc-rel-v">' + esc(it.pl.name) + " · " + esc(it.pl.ganZhi) + "</span>" +
           '<span class="zc-rel-s">' + esc(stTxt) + "</span>" +
         "</button>"
@@ -15104,12 +15423,19 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       actionBtns.push('<button type="button" class="zc-act-btn" id="zcBtnAskShutong">' + icoAsk + "<span>复制摘要</span></button>");
     }
 
+    var slAgesMicro = p.ages && p.ages.length
+      ? '<span class="zc-dd-sl-ages">小限 ' + esc(p.ages.slice(0, 5).join("·")) + "虚岁</span>"
+      : "";
+
+    var badgesWrap = stackBadges ? '<span class="zc-dd-badges">' + stackBadges + "</span>" : "";
+
     box.innerHTML =
       '<div class="zc-dd-head">' +
         '<div class="zc-dd-title-wrap">' +
           '<h2 class="zc-dd-title">' + esc(p.name) + "</h2>" +
           '<span class="zc-dd-gz">' + esc(p.ganZhi) + " · " + esc(p.decadalRange) + "</span>" +
-          stackBadges +
+          slAgesMicro +
+          badgesWrap +
         "</div>" +
         (chips.length ? '<span class="zc-dd-hint">点星看特质</span>' : "") +
       "</div>" +
@@ -15262,7 +15588,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       "- 当前焦点宫位：" + p.name + "（" + p.ganZhi + "）"
     ];
     if (state.activeYear !== null && state.chart.horoscope) {
-      lines.push("- 运限叠盘：" + state.activeYear + " " + state.chart.horoscope.yearly.yearGanZhi + "年（实岁 " + state.chart.horoscope.realAge + " / 虚岁 " + state.chart.horoscope.nominalAge + "）");
+      if (isSmallLimitView() && state.chart.horoscope.smallLimit) {
+        var sl = state.chart.horoscope.smallLimit;
+        lines.push("- 小限交叉检验：" + state.activeYear + " 小限盘（虚岁 " + sl.nominalAge + " · " + sl.ganZhi + "宫" + sl.heavenlyStem + "干 · 本命" + sl.overOriginPalaceName + "）");
+      } else {
+        lines.push("- 运限叠盘：" + state.activeYear + " " + state.chart.horoscope.yearly.yearGanZhi + "年（实岁 " + state.chart.horoscope.realAge + " / 虚岁 " + state.chart.horoscope.nominalAge + "）");
+      }
     }
     if (state.selectedChip) {
       lines.push("- 关注星曜/四化：" + state.selectedChip.label);
@@ -15342,6 +15673,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     state.exactOpen = false;
     state.activeDecadeIdx = null;
     state.activeYear = null;
+    state.yearViewMode = "yearly";
     state.activeMonth = null;
     state.selectedPalaceIdx = null;
     state.selectedChip = null;
@@ -15431,6 +15763,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
             state.activeCase = null;
             state.activeDecadeIdx = null;
             state.activeYear = null;
+            state.yearViewMode = "yearly";
             state.activeMonth = null;
             state.selectedPalaceIdx = null;
             state.selectedChip = null;
@@ -15533,6 +15866,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           state.activeCase = null;
           state.activeDecadeIdx = null;
           state.activeYear = null;
+          state.yearViewMode = "yearly";
           state.activeMonth = null;
           state.selectedPalaceIdx = null;
           state.selectedChip = null;
@@ -15631,14 +15965,30 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var board = document.getElementById("zcBoard");
     if (board) {
       board.addEventListener("click", function (e) {
+        var ymHint = e.target.closest("[data-set-ymode]");
+        if (ymHint) {
+          var nextMode = ymHint.getAttribute("data-set-ymode");
+          if (nextMode === "yearly" || nextMode === "smallLimit") {
+            state.yearViewMode = nextMode;
+            state.selectedChip = null;
+            renderBoard();
+            renderTracks();
+            renderDrilldown();
+          }
+          return;
+        }
         if (e.target.closest("#zcGoSandboxBtn")) {
           var zwBranchIdx = Core.CONSTANTS.BRANCHES.indexOf(state.chart.basicInfo.ziweiBranch);
-          var stemIdx = Core.CONSTANTS.STEMS.indexOf(
-            state.activeYear !== null && state.chart.horoscope ? state.chart.horoscope.yearly.yearlyStem : state.chart.basicInfo.fourPillars.yearly[0]
-          );
-          var liuBranch = state.activeYear !== null && state.chart.horoscope
-            ? Core.CONSTANTS.BRANCHES.indexOf(state.chart.horoscope.yearly.yearlyBranch)
-            : -1;
+          var inSlSb = isSmallLimitView();
+          var stemChar = inSlSb && state.chart.horoscope.smallLimit
+            ? state.chart.horoscope.smallLimit.heavenlyStem
+            : (state.activeYear !== null && state.chart.horoscope ? state.chart.horoscope.yearly.yearlyStem : state.chart.basicInfo.fourPillars.yearly[0]);
+          var stemIdx = Core.CONSTANTS.STEMS.indexOf(stemChar);
+          var liuBranch = inSlSb && state.chart.horoscope.smallLimit
+            ? Core.CONSTANTS.BRANCHES.indexOf(state.chart.horoscope.smallLimit.earthlyBranch)
+            : (state.activeYear !== null && state.chart.horoscope
+                ? Core.CONSTANTS.BRANCHES.indexOf(state.chart.horoscope.yearly.yearlyBranch)
+                : -1);
           if (window.ZiweiSandboxBridge && typeof window.ZiweiSandboxBridge.jumpTo === "function") {
             window.ZiweiSandboxBridge.jumpTo(zwBranchIdx, stemIdx, liuBranch);
           }
@@ -15674,10 +16024,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           if (v === "none") {
             state.activeDecadeIdx = null;
             state.activeYear = null;
+            state.yearViewMode = "yearly";
             state.activeMonth = null;
           } else {
             state.activeDecadeIdx = parseInt(v, 10);
             state.activeYear = null;
+            state.yearViewMode = "yearly";
             state.activeMonth = null;
           }
           state.selectedChip = null;
@@ -15690,8 +16042,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           var yv = yrBtn.getAttribute("data-yr");
           if (yv === "none") {
             state.activeYear = null;
+            state.yearViewMode = "yearly";
             state.activeMonth = null;
           } else {
+            if (state.activeYear === null) {
+              state.yearViewMode = "yearly";
+            }
             state.activeYear = parseInt(yv, 10);
             state.activeDecadeIdx = null; // 交由 targetYear 按实岁自动匹配所在大限
             state.activeMonth = null;
@@ -15700,6 +16056,18 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           state.selectedChip = null;
           recalcChart();
           renderAll();
+          return;
+        }
+        var ymBtn = e.target.closest("[data-ymode]");
+        if (ymBtn) {
+          var nextYm = ymBtn.getAttribute("data-ymode");
+          if ((nextYm === "yearly" || nextYm === "smallLimit") && state.yearViewMode !== nextYm) {
+            state.yearViewMode = nextYm;
+            state.selectedChip = null;
+            renderBoard();
+            renderTracks();
+            renderDrilldown();
+          }
           return;
         }
         var moBtn = e.target.closest("[data-mo]");
@@ -15913,6 +16281,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
             state.activeCase = null;
             state.activeDecadeIdx = null;
             state.activeYear = null;
+            state.yearViewMode = "yearly";
             state.activeMonth = null;
             state.selectedPalaceIdx = null;
             state.selectedChip = null;

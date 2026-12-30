@@ -1147,8 +1147,18 @@
     const yearlyMutagens = mapScopeMutagenTargets(yearlyStem, palaces, yearlyPalaceNames);
     const yearlyLuanXi = getYearlyLuanXi(yearlyBranch, palaces, yearlyPalaceNames);
 
-    // 虚岁小限
-    const smallLimitP = palaces.find((p) => p.ages.includes(nominalAge)) || null;
+    // 虚岁小限（虚岁起盘、男顺女逆；以小限命宫宫干定小限四化与小限禄羊陀，无鸾喜昌曲魁钺，不与流年混叠）
+    let smallLimitP = palaces.find((p) => p.ages.includes(nominalAge)) || null;
+    if (!smallLimitP && nominalAge >= 1) {
+      const cycleAge = ((nominalAge - 1) % 12) + 1;
+      smallLimitP = palaces.find((p) => p.ages.includes(cycleAge)) || null;
+    }
+    const smallLimitPalaceNames = smallLimitP ? buildPalaceNamesFromMing(smallLimitP.index) : null;
+    const smallLimitStem = smallLimitP ? smallLimitP.heavenlyStem : null;
+    const smallLimitLuYangTuo = smallLimitStem ? getStemLuYangTuo(smallLimitStem, palaces, smallLimitPalaceNames) : null;
+    const smallLimitMutagens = smallLimitP
+      ? mapScopeMutagenTargets(smallLimitStem, palaces, smallLimitPalaceNames, null, decadalPalaceNames, isChildLimit)
+      : [];
 
     // 斗君定位：找本命盘寅位（index = 0）宫名，在当年流年盘找同名宫位即为流年斗君（起农历一月）
     const yinPalaceName = palaces[0].name;
@@ -1179,6 +1189,10 @@
       yearlyMutagens,
       yearlyLuanXi,
       smallLimitPalace: smallLimitP,
+      smallLimitStem,
+      smallLimitPalaceNames,
+      smallLimitLuYangTuo,
+      smallLimitMutagens,
       doujunInfo: {
         natalYinPalace: yinPalaceName,
         yearlyMingGanZhi: palaces[yearlyIndex].ganZhi,
@@ -1958,11 +1972,70 @@
       const yrP = palacesByBranchIndex[yearCtx.yearlyIndex];
       const slP = yearCtx.smallLimitPalace;
 
+      // 组装虚岁小限（大限 × 小限）十二宫平行叠盘详表（绝不混入流年筹码，含空宫小羊/小陀动态借星阻断）
+      const smallLimitOverlays = slP
+        ? palacesByBranchIndex.map((p, i) => {
+            const sName = formatPalaceName(yearCtx.smallLimitPalaceNames[i]);
+            const dName = yearCtx.decadalPalaceNames ? formatPalaceName(yearCtx.decadalPalaceNames[i]) : yearCtx.isChildLimit ? "童限" : "-";
+            const decChips = [];
+            const decBlockers = [];
+            const slChips = [];
+            const slBlockers = [];
+
+            if (yearCtx.decadalLuYangTuo) {
+              if (yearCtx.decadalLuYangTuo.lu.palaceIndex === i) decChips.push("大禄");
+              if (yearCtx.decadalLuYangTuo.yang.palaceIndex === i) {
+                decChips.push("大羊");
+                decBlockers.push("大羊");
+              }
+              if (yearCtx.decadalLuYangTuo.tuo.palaceIndex === i) {
+                decChips.push("大陀");
+                decBlockers.push("大陀");
+              }
+            }
+            for (const dm of yearCtx.decadalMutagens) {
+              if (dm.palaceIndex === i) decChips.push(`大${dm.mutagen}(${dm.star})`);
+            }
+
+            if (yearCtx.smallLimitLuYangTuo) {
+              if (yearCtx.smallLimitLuYangTuo.lu.palaceIndex === i) slChips.push("小禄存");
+              if (yearCtx.smallLimitLuYangTuo.yang.palaceIndex === i) {
+                slChips.push("小羊");
+                slBlockers.push("小羊");
+              }
+              if (yearCtx.smallLimitLuYangTuo.tuo.palaceIndex === i) {
+                slChips.push("小陀");
+                slBlockers.push("小陀");
+              }
+            }
+            for (const sm of yearCtx.smallLimitMutagens) {
+              if (sm.palaceIndex === i) slChips.push(`小${sm.mutagen}(${sm.star})`);
+            }
+
+            const combinedChips = [...decChips, ...slChips];
+            const combinedBlockers = [...decBlockers, ...slBlockers];
+            const totalBlockers = p.isEmptyPalace ? [...p.borrowBlockedBy, ...combinedBlockers] : [];
+            return {
+              palaceIndex: i,
+              ganZhi: p.ganZhi,
+              smallLimitPalace: sName,
+              decadalPalace: dName,
+              originPalace: p.name,
+              smallLimitChips: slChips,
+              dynamicChips: combinedChips,
+              smallLimitBorrowBlockers: p.isEmptyPalace ? slBlockers : [],
+              dynamicBorrowBlockers: p.isEmptyPalace ? combinedBlockers : [],
+              borrowBlockedInSmallLimit: p.isEmptyPalace && totalBlockers.length > 0,
+              borrowBlockedByAll: totalBlockers
+            };
+          })
+        : [];
+
       horoscope = {
         targetYear,
         realAge: yearCtx.realAge,
         nominalAge: yearCtx.nominalAge,
-        ageRuleNote: "大限按实岁（虚岁减1），小限按虚岁；运限动态筹码仅取四化、运限禄羊陀、流年红鸾天喜。",
+        ageRuleNote: "大限按实岁（虚岁减1），小限按虚岁男顺女逆；流年与小限平行交叉检验（不混叠禄存，流月随流年斗君与节气推算，不用小限月）。",
         decadal: decP
           ? {
               isChildLimit: false,
@@ -2010,9 +2083,22 @@
         smallLimit: slP
           ? {
               nominalAge: yearCtx.nominalAge,
+              direction: gender === "男" ? "顺行" : "逆行",
+              startBranch: palaceIndexToBranch(smallLimitStartIdx),
               palaceIndex: slP.index,
+              heavenlyStem: slP.heavenlyStem,
+              earthlyBranch: slP.earthlyBranch,
               ganZhi: slP.ganZhi,
-              overOriginPalace: `${slP.name}(${slP.ganZhi})`
+              overOriginPalace: `${slP.name}(${slP.ganZhi})`,
+              overOriginPalaceName: slP.name,
+              overDecadalPalace: yearCtx.decadalPalaceNames
+                ? formatPalaceName(yearCtx.decadalPalaceNames[slP.index])
+                : yearCtx.isChildLimit ? "童限" : "-",
+              palaceNamesByBranchIndex: yearCtx.smallLimitPalaceNames.map(formatPalaceName),
+              mutagens: yearCtx.smallLimitMutagens,
+              luYangTuo: yearCtx.smallLimitLuYangTuo,
+              overlays: smallLimitOverlays,
+              isolationNote: "小限按虚岁男顺女逆起盘，以小限命宫宫干定四化与禄羊陀（无鸾喜昌曲魁钺），专用于与流年做自身主动心态交叉检验，绝不与流年混叠禄存，亦不用小限月。"
             }
           : null,
         monthlyTimeline
@@ -2107,6 +2193,22 @@
           })
         };
       }
+      const slObj = chart.horoscope.smallLimit;
+      const smallLimitOverlay = slObj && slObj.overlays && slObj.overlays[idx]
+        ? {
+            nominalAge: slObj.nominalAge,
+            direction: slObj.direction,
+            stem: slObj.heavenlyStem,
+            mingGanZhi: slObj.ganZhi,
+            smallLimitPalace: slObj.overlays[idx].smallLimitPalace,
+            smallLimitChips: slObj.overlays[idx].smallLimitChips,
+            dynamicChips: slObj.overlays[idx].dynamicChips,
+            smallLimitBorrowBlockers: slObj.overlays[idx].smallLimitBorrowBlockers,
+            dynamicBorrowBlockers: slObj.overlays[idx].dynamicBorrowBlockers,
+            borrowBlockedInSmallLimit: slObj.overlays[idx].borrowBlockedInSmallLimit,
+            borrowBlockedByAll: slObj.overlays[idx].borrowBlockedByAll
+          }
+        : null;
       horoscopeOverlay = {
         targetYear: chart.horoscope.targetYear,
         realAge: chart.horoscope.realAge,
@@ -2116,6 +2218,7 @@
         dynamicChips: ov.dynamicChips,
         dynamicBorrowBlockers: ov.dynamicBorrowBlockers,
         borrowBlockedInHoroscope: ov.borrowBlockedInHoroscope,
+        smallLimitOverlay,
         monthOverlay
       };
     }
@@ -2188,7 +2291,15 @@
       lines.push(`- **流年（${h.yearly.yearGanZhi}年）**：流年命宫在 ${h.yearly.palaceGanZhi}（叠大限${h.yearly.overDecadalPalace} / 本命${h.yearly.overOriginPalace}）`);
       lines.push(`  - 流年四化（${h.yearly.yearlyStem}干）：` + h.yearly.mutagens.map((m) => `${m.star}化${m.mutagen}→流${m.horoPalace.replace(/宫$/, "")}/本${m.originPalace}`).join(" ｜ "));
       if (h.smallLimit) {
-        lines.push(`- **虚岁小限（${h.smallLimit.nominalAge}岁）**：落本命 ${h.smallLimit.overOriginPalace}`);
+        const sl = h.smallLimit;
+        lines.push(`- **虚岁小限（${sl.nominalAge}岁 · ${sl.direction} · 个人心态交叉检验）**：小限命宫在 ${sl.ganZhi}（叠大限${sl.overDecadalPalace} / 本命${sl.overOriginPalaceName}）`);
+        if (sl.mutagens && sl.mutagens.length) {
+          lines.push(`  - 小限四化（${sl.heavenlyStem}干）：` + sl.mutagens.map((m) => `${m.star}化${m.mutagen}→小${m.horoPalace.replace(/宫$/, "")}/本${m.originPalace}`).join(" ｜ "));
+        }
+        if (sl.luYangTuo) {
+          const lyt = sl.luYangTuo;
+          lines.push(`  - 小限禄羊陀（${sl.heavenlyStem}干 · 不与流年混叠）：小禄存→${lyt.lu.ganZhi}(小${lyt.lu.scopePalace.replace(/宫$/, "")}) ｜ 小擎羊→${lyt.yang.ganZhi}(小${lyt.yang.scopePalace.replace(/宫$/, "")}) ｜ 小陀罗→${lyt.tuo.ganZhi}(小${lyt.tuo.scopePalace.replace(/宫$/, "")})`);
+        }
       }
       if (h.monthlyTimeline) {
         const mt = h.monthlyTimeline;
