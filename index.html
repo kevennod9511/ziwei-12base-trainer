@@ -488,6 +488,51 @@
   }
   .zw-blind-mask:hover { background: var(--zw-subtle); }
 
+  /* 综合果菜汁：先摊开食材要素（无套框细线清单），再看合味结论 */
+  .zw-juice-sub {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--zw-ink-muted);
+    margin: 2px 0 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .zw-juice-sub.blend {
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--zw-line);
+    color: var(--zw-red);
+  }
+  .zw-ing-list {
+    margin: 0 0 4px;
+    padding: 0 0 0 10px;
+    border-left: 2px solid var(--zw-line);
+    list-style: none;
+  }
+  .zw-ing-list li {
+    font-size: 13.5px;
+    line-height: 1.72;
+    margin-bottom: 6px;
+    color: var(--foreground, #171717);
+  }
+  .zw-ing-list li:last-child { margin-bottom: 0; }
+  .zw-ing-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: baseline;
+  }
+  .zw-ing-cup { background: var(--zw-subtle); color: var(--foreground, #171717); }
+  .zw-ing-star { background: var(--zw-blue-soft); color: var(--zw-blue); }
+  .zw-ing-hua { background: var(--zw-amber-soft); color: var(--zw-amber); }
+  .zw-ing-ji { background: var(--zw-red-soft); color: var(--zw-red); }
+  .zw-ing-lu { background: var(--zw-green-soft); color: var(--zw-green); }
+
   .zw-lead {
     margin: 0 0 8px;
     padding-left: 11px;
@@ -1079,6 +1124,194 @@
     "七杀": "边疆大将（阴金带火），独立果决、抗压极强，说干就干绝不啰嗦，守现金位则砍开支铁面无私。",
     "破军": "先锋敢死队（子息耗星），专为推翻旧局打头阵，大进大出，必须配禄存或天府田宅锁粮。"
   };
+
+
+  // 综合果菜汁食材库：每一颗星曜、四化、神煞与宫位杯子的独立要素底味
+  var STAR_INGREDIENT = {
+    "紫微": "【阴土 · 化气曰尊 · 官禄主/帝星】讲排面、重尊严与大局掌控，喜百官朝拱（左右魁钺府相）撑场；若无吉辅则为孤高帝王、耳根软易被旁星带偏，三方武相廉府最怕煞忌冲破。",
+    "天机": "【阴木 · 化气曰善 · 兄弟主/智多星小灌木】脑转速极快、善算概率与策划调度（带宗教医药缘），但根浅多变坐不住；物象主小型交通工具、轨道机械与算法流程，身体主四肢筋骨与颈椎脊椎，最怕化忌钻牛角尖或逢擎羊急变擦撞。",
+    "太阳": "【阳火 · 化气曰贵 · 官禄主/发光大头目】博爱热心照顾人、争公开名声与台面话语权（贵而不主实钱）；庙旺光芒外放爱当领头人，落陷反背默默燃烧付出（反宜幕后/跨时差/服务）；六亲主父/夫/男丁，身体主眼目、心火与偏头痛。",
+    "武曲": "【阴金 · 化气曰财 · 财帛主/刚毅实干金】靠硬核手艺与高效率实打实赚钱（百工之人），重义气但脾气直硬固执、嫌拖泥带水（带孤刑味）；仅在命财宫正式作财星，余宫多论刚硬算账；最怕化忌断现金或会七杀擎羊成因财持刀。",
+    "天同": "【阳水 · 化气曰福 · 福德主/赤子小孩】天真温和、重情绪体验与吃喝享乐、博学有文创教育味、看得开有福气；短板是懒散怕苦缺狠劲；最怕碰巨门（小孩关进黑屋变敏感闹脾气）和陀罗（磨掉松弛感），身体留心血糖湿热。",
+    "廉贞": "【阴火 · 化气曰囚 · 官禄主/次桃花外交官】外在长于交际周旋、讲规矩守红线（囚字边框），内里好胜执着、情绪浓烈；带五鬼强磁场（直觉敏锐、易多梦思虑过载），逢煞忌最防合同红线、官非诉讼或血液免疫发炎。",
+    "天府": "【阳土 · 化气曰令 · 财帛田宅主/掌库王爷】稳重有城府、擅统筹守成与抓大账（南斗禄库），天生具备制煞能力；极需禄存充实库房（无禄易端架子成空库），平时略保守懒散，逢单颗擎羊反能激出果断狼性。",
+    "太阴": "【阴水 · 化气曰富 · 田宅主/月亮慢财库】温柔细腻、重家庭归属感、不动产家底与细水长流攒钱；庙旺从容聚财（月朗天门），落陷敏感易缺安全感；性慢（运限回款与踏实感常晚 30% 到账）；六亲主母/妻/女，最怕煞星破库。",
+    "贪狼": "【阳木气+阴水体 · 化气曰桃花 · 欲望解厄主】十四主星里最机灵懂人情世故的交际高手，热情有凝聚力、善抓新风口（解厄星不怕单煞）；双五行可塑性极高：用阳木则拼事业技术，溺阴水则流于酒色应酬消耗，忌昌曲同度变虚浮。",
+    "巨门": "【阴水 · 化气曰暗 · 是非品物主/黑屋暗曜】本质像黑洞或大黑屋，天生缺乏安全感（自带半分化忌底色）；正面是观察犀利、善抓漏洞、深耕专门学问与靠口才吃饭，负面是多疑藏秘密、心慌时嘴直挑刺招口舌官非；身体主支气管、咽喉与肠胃。",
+    "天相": "【阳水 · 化气曰印 · 官禄主/掌印宰相】重契约章程、体面秩序与居中协调，自身立场易受同对宫及夹宫牵引（逢相看府）；极重印章与合规文书，最怕化忌或会擎羊、陀罗、天刑（盖错章引发契约官非）。",
+    "天梁": "【阳土 · 化气曰荫 · 父母福德主/医药老人星】老成清高、讲原则爱庇荫晚辈、带中医宗教与学术底蕴；天生能制煞化暴（遇难呈祥，先遇难题后呈祥）；短板是好为人师爱说教，最忌化权（控制欲过强令人窒息）。",
+    "七杀": "【阳金+阴火 · 化气曰杀/权 · 成败上将】独立果决、抗压极强、认准目标绝不回头（孤刑猛将），做事快准狠不讲虚礼；守事业或现金位砍冗余极具魄力，在六亲宫偏清冷疏离，重逢煞忌防刚折外伤与硬碰硬。",
+    "破军": "【阴水+阴金 · 化气曰耗 · 夫子仆主/先锋敢死队】专为推翻旧局打头阵，极具颠覆创意与浪漫冲劲，但破坏消耗极大（大破方能大立）；入运限必主显著变动与大进大出，必须配禄存、天府或田宅财库锁粮兜底。",
+    "文昌": "【阳金 · 礼法文书星】主明文规章、正式合同、制度账目与考试科名（运限无流昌，随个人本命生时落宫作用）。",
+    "文曲": "【癸水 · 才情口才星】主情绪感染力、软性沟通、异路才华与口头约定（运限无流曲，随个人本命生时落宫作用）。",
+    "左辅": "【戊土 · 阳贵同辈星】主男性同辈、熟人老友、公开台面上的团队帮衬与增量渠道（运限无流左，随个人本命生月落宫）。",
+    "右弼": "【癸水 · 阴贵协力星】主女性同辈、副手幕僚、跨界私下的灵活支援与多线配合（运限无流右，随个人本命生月落宫）。"
+  };
+
+  var SIHUA_FLAVOR = {
+    "廉贞化禄": "把廉贞的公关交际与规则人脉彻底盘活，长袖善舞、靠人情魅力与精准合规关系顺畅带回订单与资源。",
+    "破军化权": "给破军敢死队授了尚方宝剑，先破后立的动作极强势、有明确主导方向，不再是盲目乱撞的破坏。",
+    "武曲化科": "把硬核技术、财务实力与靠谱执行力晒上台面，靠真本事立住专业招牌，名声直接带动信用变现。",
+    "太阳化忌": "忌＝心被绳绑的空缺：总觉得权威话语权不够或过度逞强照顾所有人，导致精力与心火眼目透支，易在公开场面上受挫或与男性长辈上司起摩擦。",
+    "天机化禄": "小灌木得春风活水，点子变现极快、周转灵活，靠聪明新方案、快节奏贸易或脑力服务轻松进财。",
+    "天梁化权": "老长官拿了实权，专业权威与控场原则极硬，能镇住乱局，但极易好为人师、管得太宽让人喘不过气。",
+    "紫微化科": "帝王登台亮相，极利拿高端品牌背书、行业荣誉或贵人抬轿，重体面名声胜过蝇头小利。",
+    "太阴化忌": "月亮失温缺安全感：内心总觉得存款家底不够厚、家庭归属没着落，易为房宅账目、女性亲属或暗处亏空焦虑失眠。",
+    "天同化禄": "赤子福星多出一大截松弛感与享乐口福，吃喝玩乐、旅行文创与情绪价值消费升温，人缘温润讨喜。",
+    "天机化权": "给善变的天机装上硬框架与执行力，从光想不做变成强力系统重算、流程调度与果断变轨。",
+    "文昌化科": "明文法规、合规账表、证书合同公开落地定规矩，用白纸黑字的条理把混乱台面化、正规化。",
+    "廉贞化忌": "自律囚笼出现裂缝：旧有灰色默契或私下潜规则兜不住了，内心紧绷压抑，极易在合约红线、行政罚单、情绪钻牛角尖或发炎过敏上爆开。",
+    "太阴化禄": "温柔月光填满财库，细水长流的现金、房产家底或家庭温情稳稳落袋（太阴性慢，果实常在运限后段慢工兑现）。",
+    "天同化权": "逼着原本随和软糯的小孩立起主见争当家，不肯再糊涂退让（在官禄能温和掌权，在命夫易拧着脾气较劲）。",
+    "天机化科": "聪明才智、算法逻辑与精巧方案被公开看见，极利发表作品、考证讲课、技术破题与流程梳理（亦须留意交通行车规矩）。",
+    "巨门化忌": "把黑屋暗曜的不安成倍放大：心里发慌没底、多疑怕被瞒，话到嘴边容易带刺挑剔，主口舌误解、合同字眼扯皮及咽喉支气管肠胃敏感。",
+    "贪狼化禄": "人脉桃花与商业新风口大开，应酬交际如鱼得水，跨界试新与多线欲望赛道里处处有意外进账。",
+    "太阴化权": "暗处握紧财政大权与家底账本，外柔内刚、精打细算控盘，女性长辈或伴侣在财务上话语权极重。",
+    "右弼化科": "跨界副手、女性贵人或私下协作伙伴在台面上帮你搭桥露脸，多一条灵活辅线解围。",
+    "天机化忌": "脑子转太快反而聪明反被聪明误：算盘打太满、方案反复推翻卡壳，主神经紧绷失眠、系统故障、交通擦碰与筋骨劳损。",
+    "武曲化禄": "真金白银的硬通货直入口袋，业务成交干脆、现款回流极快，一分实干立刻兑现一分厚利。",
+    "贪狼化权": "把散漫欲望收拢成强悍的业务企图心，主动控场抓资源、拼业绩狼性十足。",
+    "天梁化科": "老牌信誉、学术医道或厚道长者口碑传开，靠清白专业背书赢得敬重与贵人护持。",
+    "文曲化忌": "情绪表达拧巴错位、口头答应的事易变卦走样，防非正式约定扯皮、烂桃花情绪内耗或神经湿气小恙。",
+    "太阳化禄": "招牌大亮、声势外扩，公开渠道与海外远方贵人送来场面与增量机会，多头并起。",
+    "武曲化权": "手握财政铁腕与硬核技术大权，作风强势果决、一切拿业绩真金白银说话。",
+    "天同化科": "温和怀柔的体面缓冲，靠文创、教育、生活美学或亲和形象赢得大众好感。",
+    "天相化忌": "旧印章与旧契约秩序失灵：文书盖章卡壳、规则改写重构，最防替人背书担保或合同漏洞惹官非。",
+    "巨门化禄": "巧嘴生财，一针见血的专业见解、讲课咨询、外语传播或餐饮口福直接变现成丰厚收入。",
+    "太阳化权": "强势抢占台面主导权与发声筒，好胜要强、凡事都要站到聚光灯下亲自定调。",
+    "文曲化科": "才情审美、感染力与差异化软实力出圈，说话写文极讨巧动人。",
+    "文昌化忌": "死条文与旧规矩割伤自己：支票合同字眼出错、证照审批卡顿、法务罚单或神经血管紧绷，文书落笔必审三遍。",
+    "天梁化禄": "得长辈老客余荫、稳健分红、保险赔付或医疗宗教顾问之财（注意天梁忌贪心占不义便宜，越厚道禄越稳）。",
+    "紫微化权": "帝王乾纲独断，头部权威与掌控力登顶，能压服众将成大事，唯忌刚愎孤傲。",
+    "左辅化科": "同辈团队与熟人盟友在台面上抬轿帮腔，场面热闹有声势（仍须核实实际落地细节防只讲不做）。",
+    "武曲化忌": "金属硬通货短缺焦虑：资金链紧绷、回款受阻或觉得极度缺钱而死磕硬拼，防财务决裂与金属外伤。",
+    "破军化禄": "推倒旧摊子反而爆出大红利，在换代升级、新赛道拓荒中大赚头啖汤（大进大出，到手须及时锁库）。",
+    "巨门化权": "说话极具穿透力与权威分量，暗处抓死专业解释权，辩论谈判一锤定音让人无法反驳。",
+    "太阴化科": "温和体面的账面缓冲与居家好名声，女性贵人或稳健资产带来安心体面。",
+    "贪狼化忌": "人心终极渴望填不满：多线铺摊却落空、为欲望人情破耗，反倒逼人收心停下来修整聚焦单一硬本事。"
+  };
+
+  var PAL_CUP_RULE = {
+    "流命": "【流年命宫 · 主杯】管今年你自己的核心姿态、脾气棱角与第一体感（删义原则：只留处事性格与行动倾向，删掉六亲长相杂义）。",
+    "流兄": "【流年兄弟宫 · 现金位】管今年手头随时能动用的流动现金池、上下游近邻供应链与平辈/母亲往来（财星入此论活钱厚度，煞忌论周转紧绷）。",
+    "流夫": "【流年夫妻宫 · 契约搭档位】管今年伴侣相处气氛，以及一对一深度绑定的商业合作（煞忌陀罗论沟通磨擦与条款拉锯，禄科论关系回暖增利）。",
+    "流子": "【流年子女宫 · 产出合伙位】管今年晚辈孩子、直属徒弟下属、新孵化项目产出及一家人式合伙分红（忌煞防下属走样与分账口舌）。",
+    "流财": "【流年财帛宫 · 赚钱动作位】管今年求财手段、报价签约与现金进出方式（删义原则：桃花星在此仅论人缘变现，绝不作外遇解）。",
+    "流疾": "【流年疾厄宫 · 身体负荷位】管今年敏感脏器、作息透支度与情绪躯体化（核心铁律：运限疾厄见禄权科忌皆代表该脏器敏感需保养，绝不在疾厄求化禄）。",
+    "流迁": "【流年迁移宫 · 外部环境镜子】管今年外部市场给的风浪或红利、异地差旅、交通出行，同时也是流命的内心投射。",
+    "流仆": "【流年仆役宫 · 客源人脉位】管今年外部客源、普通同行圈、粉丝散客与非核心协作方（禄权主客源旺，忌煞防借钱背刺与流言）。",
+    "流官": "【流年官禄宫 · 工作执行位】管今年主业打法、工作现场效率与职场话语权（兼作运限配偶命宫参看）。",
+    "流田": "【流年田宅宫 · 财库家宅位】管今年居家后院、办公库房场地、置业装修与真正留得住的净资产财库（唯一可单星拆看周边环境的宫位）。",
+    "流福": "【流年福德宫 · 精神底牌位】管今年精神内耗程度、投资来财心态与抗压底气（好比坐在命宫车里开车的人）。",
+    "流父": "【流年父母宫 · 法规大客位】管今年官方监管、税法牌照、银行授信审批及长辈、上司、大甲方关系。"
+  };
+
+  function buildPalaceIngredientHtml(gStars, bIdx, stemObj, sihuaMap, compact) {
+    var items = [];
+    var palName = getPalLabel(bIdx);
+    var stars = gStars[bIdx];
+    var oppIdx = (bIdx + 6) % 12;
+    var oppStars = gStars[oppIdx];
+    var isBlk = (stars.length === 0) && (bIdx === stemObj.yangB || bIdx === stemObj.tuoB);
+
+    if (!compact) {
+      var cupRule = PAL_CUP_RULE[palName] || ("【" + palName + "】纯底图地支格，观察星曜落入此地支的原生脾气。");
+      items.push('<li><span class="zw-ing-tag zw-ing-cup">底汤 · ' + BRANCHES[bIdx] + '宫' + BRANCH_WX[bIdx] + '</span>' + BRANCH_TERRAIN[bIdx] + '。<br><span class="zw-ing-tag zw-ing-cup">杯子 · ' + palName + '</span>' + cupRule + '</li>');
+    }
+
+    if (stars.length > 0) {
+      stars.forEach(function(s, idx) {
+        var b = getBrightness(s, bIdx);
+        var role = stars.length === 2 ? (idx === 0 ? "主料A(前星占主味) · " : "主料B(后星调副味) · ") : "主料 · ";
+        items.push('<li><span class="zw-ing-tag zw-ing-star">' + role + s + (b ? "(" + b + ")" : "") + '</span>' + (STAR_INGREDIENT[s] || "") + '</li>');
+      });
+    } else {
+      if (isBlk) {
+        var bWho = bIdx === stemObj.yangB ? "擎羊" : "陀罗";
+        items.push('<li><span class="zw-ing-tag zw-ing-ji">空宫阻断 · 禁借' + oppStars.join("") + '</span>本宫无十四主星（董事长缺席），且踩入' + stemObj.name + '干<strong>' + bWho + '</strong>（保镳占场焊死大门），对宫' + BRANCHES[oppIdx] + '位的「' + oppStars.join(" + ") + '」完全借不过来，全宫由这颗' + bWho + '唱独角戏！</li>');
+      } else {
+        items.push('<li><span class="zw-ing-tag zw-ing-star">空宫借星 · 借' + BRANCHES[oppIdx] + '宫' + oppStars.join("") + '</span>本宫无十四主星且本轮无流羊流陀阻断，把对宫「' + oppStars.join(" + ") + '」连同四化借入本宫当基底（若个人本命/大限在此坐四煞昌曲则同样阻断）：' +
+          oppStars.map(function(os){ return "<br>· <strong>" + os + "</strong>：" + (STAR_INGREDIENT[os] || ""); }).join("") + '</li>');
+      }
+    }
+
+    // 四化调味（含本宫实星四化，或可借空宫借来的四化）
+    var activeStars = (stars.length > 0) ? stars : (isBlk ? [] : oppStars);
+    var borrowPrefix = (stars.length === 0 && !isBlk) ? "（借自对宫）" : "";
+    activeStars.forEach(function(s) {
+      var h = sihuaMap[s];
+      if (!h) return;
+      var key = s + "化" + h;
+      var tagCls = h === "忌" ? "zw-ing-ji" : (h === "禄" ? "zw-ing-lu" : "zw-ing-hua");
+      items.push('<li><span class="zw-ing-tag ' + tagCls + '">调味 · ' + key + borrowPrefix + '</span>' + (SIHUA_FLAVOR[key] || "") + '</li>');
+    });
+
+    // 动态神煞猛料
+    if (bIdx === stemObj.yangB) {
+      var yEnv = BRANCH_WX_GROUP[bIdx] === "土" ? "落在四墓土宫得【土生金】环境乘旺，刀锋最硬最急" :
+                 (bIdx === 6 ? "落在午火宫受【火克金】压制，平时不显、逢忌激烈溃堤" :
+                 (bIdx === 0 ? "落在子水宫得【金生水】泄力疏导，凶性杀伤最低" : "踏入本宫带来直接冲劲与摩擦切割"));
+      items.push('<li><span class="zw-ing-tag zw-ing-ji">猛料 · ' + stemObj.name + '干擎羊</span>【阳金 · 化气曰刑】八字羊刃明刀，主正面冲撞、快刀斩乱麻、硬刚竞争与外伤擦碰；' + yEnv + '。</li>');
+    }
+    if (bIdx === stemObj.tuoB) {
+      var tEnv = BRANCH_WX_GROUP[bIdx] === "火" ? "在火宫受【火炼金】煎烤，心里急得冒烟、脚下却拧巴迈不开步" :
+                 (BRANCH_WX_GROUP[bIdx] === "土" ? "在墓库土宫得【土生金】，闷在暗处拉锯极久难断" : "主原地打转、慢工细磨与反复纠结");
+      items.push('<li><span class="zw-ing-tag zw-ing-hua">慢料 · ' + stemObj.name + '干陀罗</span>【阴金 · 化气曰忌】八字冠带位未站稳之暗磨星，主拖延纠缠、暗泪反复与慢工出细活；' + tEnv + '。</li>');
+    }
+    if (bIdx === stemObj.luB) {
+      items.push('<li><span class="zw-ing-tag zw-ing-lu">厚料 · ' + stemObj.name + '干禄存</span>【阴土 · 建禄天禄】实打实的现金俸禄蓄水池，能乘旺同宫主星并解厄；因前格必为' + BRANCHES[stemObj.yangB] + '羊、后格必为' + BRANCHES[stemObj.tuoB] + '陀（羊陀夹禄），天然带“有粮但捂紧防备”的谨慎感。</li>');
+    }
+    if (state.liuBranch !== -1) {
+      var luanB = (3 - state.liuBranch + 12) % 12;
+      var xiB = (luanB + 6) % 12;
+      if (bIdx === luanB) items.push('<li><span class="zw-ing-tag zw-ing-cup">桃花 · 流年红鸾</span>主正面人缘好感、喜庆契约与贵人柔和缓冲（若在父疾叠羊铃亦留意见血微创应象）。</li>');
+      if (bIdx === xiB) items.push('<li><span class="zw-ing-tag zw-ing-cup">桃花 · 流年天喜</span>主热闹喜讯、人际活络与好事催化。</li>');
+    }
+
+    return '<ul class="zw-ing-list">' + items.join("") + '</ul>';
+  }
+
+  function buildBriefPalaceLine(gStars, bIdx, stemObj, sihuaMap, roleTitle) {
+    var stars = gStars[bIdx];
+    var oppIdx = (bIdx + 6) % 12;
+    var oppStars = gStars[oppIdx];
+    var isBlk = (stars.length === 0) && (bIdx === stemObj.yangB || bIdx === stemObj.tuoB);
+    var starExplain = "";
+    if (stars.length > 0) {
+      starExplain = stars.map(function(s) {
+        var h = sihuaMap[s];
+        var hTxt = h ? (" + <strong>化" + h + "</strong>（" + (SIHUA_FLAVOR[s + "化" + h] || "") + "）") : "";
+        return "<strong>" + s + "</strong>（" + (STAR_INGREDIENT[s] || "").split("】")[0].replace("【", "") + "：" + ((STAR_INGREDIENT[s] || "").split("】")[1] || "").split("；")[0] + "）" + hTxt;
+      }).join(" ＋ ");
+    } else if (isBlk) {
+      starExplain = "<strong>空宫坐" + (bIdx === stemObj.yangB ? "擎羊" : "陀罗") + "阻断借星</strong>（对宫" + oppStars.join("") + "过不来，纯以煞星论）";
+    } else {
+      starExplain = "<strong>空宫借" + BRANCHES[oppIdx] + "位 " + oppStars.join("+") + "</strong>（" +
+        oppStars.map(function(s){ return s + (sihuaMap[s] ? "[化" + sihuaMap[s] + "]" : ""); }).join("、") + "）";
+    }
+    var extra = [];
+    if (bIdx === stemObj.luB) extra.push("坐<strong>禄存</strong>活钱库");
+    if (bIdx === stemObj.yangB && stars.length > 0) extra.push("坐<strong>擎羊</strong>明刀");
+    if (bIdx === stemObj.tuoB && stars.length > 0) extra.push("坐<strong>陀罗</strong>慢磨");
+    return '<li><span class="zw-ing-tag zw-ing-cup">' + roleTitle + ' · ' + BRANCHES[bIdx] + getPalLabel(bIdx) + '</span>' + starExplain + (extra.length ? (" ｜ " + extra.join("、")) : "") + '</li>';
+  }
+
+  function buildSingleStarHuaHtml(starName, huaType, locBranch, gStars, stemObj, sihuaMap) {
+    var key = starName + "化" + huaType;
+    var tagCls = huaType === "忌" ? "zw-ing-ji" : (huaType === "禄" ? "zw-ing-lu" : "zw-ing-hua");
+    var rows = [];
+    rows.push('<li><span class="zw-ing-tag zw-ing-star">星曜本味 · ' + starName + '</span>' + (STAR_INGREDIENT[starName] || "") + '</li>');
+    rows.push('<li><span class="zw-ing-tag ' + tagCls + '">四化调味 · ' + key + '</span>' + (SIHUA_FLAVOR[key] || "") + '</li>');
+    if (locBranch !== -1) {
+      var pName = getPalLabel(locBranch);
+      var coStars = gStars[locBranch].filter(function(x){ return x !== starName; });
+      var coNote = coStars.length ? ("同宫还混入<strong>" + coStars.join("+") + "</strong>（" + ((STAR_INGREDIENT[coStars[0]] || "").split("】")[1] || "").split("；")[0] + "）；") : "";
+      rows.push('<li><span class="zw-ing-tag zw-ing-cup">落入杯子 · ' + BRANCHES[locBranch] + '宫' + pName + '</span>' + coNote + (PAL_CUP_RULE[pName] || (BRANCH_TERRAIN[locBranch])) + '</li>');
+    } else {
+      rows.push('<li><span class="zw-ing-tag zw-ing-cup">落入杯子 · 随本命盘定位</span>辅星在运限无流曜，看盘时按出生时辰/月份安下的<strong>' + starName + '</strong>落在哪一宫，就在哪只杯子里发作。</li>');
+    }
+    return '<ul class="zw-ing-list">' + rows.join("") + '</ul>';
+  }
 
   function getBrightness(star, bIdx) {
     var arr = BRIGHT_MAP[star];
@@ -2219,7 +2452,7 @@
       '</div>';
     }
 
-    // 渲染看表说话四步发散内容（2027 丁未年启用全套手写精解样本，其余干支走动态推演引擎）
+    // 渲染看表说话四步发散内容（每一步均先摊开单要素食材，再给出综合果菜汁合成味）
     var artHtml = "";
     var isDingWeiBespoke = (state.stemIdx === 3 && state.liuBranch === 7 && (state.entry === "yang" || state.entry === "tuo" || state.entry === "lu" || state.entry === "sihua"));
     if (isDingWeiBespoke) {
@@ -2230,32 +2463,64 @@
         var bO = (bF + 6) % 12, bT1 = (bF + 4) % 12, bT2 = (bF + 8) % 12, bA = ANHE[bF];
         var leadC = state.entry === "yang" ? "" : (state.entry === "tuo" ? " amber" : " green");
         var rHtml = d.rows.map(function(r){ return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+
+        var ingStep1 = '<div class="zw-juice-sub">【摊开食材 · 本宫每个要素各是什么味】</div>' +
+          buildPalaceIngredientHtml(gStars, bF, stemObj, sihuaMap, false) +
+          '<div class="zw-juice-sub blend">【打成果菜汁 · 本宫搅打合味结论】</div>' +
+          '<p class="zw-lead' + leadC + '">' + d.lead + '</p><p class="zw-p">' + d.s1 + '</p>';
+
+        var ingStep2 = '<div class="zw-juice-sub">【三方四正各杯食材速拆】</div><ul class="zw-ing-list">' +
+          buildBriefPalaceLine(gStars, bO, stemObj, sihuaMap, "对宫镜子") +
+          buildBriefPalaceLine(gStars, bT1, stemObj, sihuaMap, "三合左翼") +
+          buildBriefPalaceLine(gStars, bT2, stemObj, sihuaMap, "三合右翼") +
+          '</ul><div class="zw-juice-sub blend">【四正开会 · 合味联动】</div><p class="zw-p">' + d.s2 + '</p>';
+
+        var prevB = (bF - 1 + 12) % 12, nextB = (bF + 1) % 12;
+        var jiaLi = ((prevB === stemObj.tuoB && nextB === stemObj.yangB) || (prevB === stemObj.yangB && nextB === stemObj.tuoB))
+          ? '<li><span class="zw-ing-tag zw-ing-ji">左右邻夹 · 巳陀夹午禄夹未羊</span>' + BRANCHES[prevB] + '宫陀罗与' + BRANCHES[nextB] + '宫擎羊一左一右把本宫夹在中间，形成外部高压边界，逼着资金或动作不敢乱散。</li>'
+          : '';
+        var ingStep3 = '<div class="zw-juice-sub">【暗合宫与夹邻要素拆解】</div><ul class="zw-ing-list">' +
+          buildBriefPalaceLine(gStars, bA, stemObj, sihuaMap, "纸对折暗合") + jiaLi +
+          '</ul><div class="zw-juice-sub blend">【台面下牵引 · 合味结论】</div><p class="zw-p">' + d.s3 + '</p>';
+
         artHtml =
-          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第一步 · 看本宫（2027 丁未精解样本）</h2><span class="zw-sec-coord c-red">' + BRANCHES[bF] + getPalLabel(bF) + ' · ' + d.sub + '</span></div>' +
-          '<p class="zw-prompt-q">看图自问：这格是什么五行？主星是什么底色（空宫阻断借星没有）？跟当前羊/陀/禄与四化撞出什么反应？</p>' +
-          wrapAnswer("dw1", '<p class="zw-lead' + leadC + '">' + d.lead + '</p><p class="zw-p">' + d.s1 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第一步 · 看本宫（先拆要素 → 再打果菜汁）</h2><span class="zw-sec-coord c-red">' + BRANCHES[bF] + getPalLabel(bF) + ' · ' + d.sub + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：杯子是什么五行与宫职？每颗主星、四化、羊/陀/禄各是什么本味？搅在一起变什么味？</p>' +
+          wrapAnswer("dw1", ingStep1) + '</section>' +
           '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第二步 · 拉三方四正（对宫照冲 + 三合两翼）</h2><span class="zw-sec-coord c-blue">对:' + BRANCHES[bO] + getPalLabel(bO) + ' ｜ 合:' + BRANCHES[bT1] + getPalLabel(bT1) + '·' + BRANCHES[bT2] + getPalLabel(bT2) + '</span></div>' +
-          '<p class="zw-prompt-q">看图自问：蓝线对宫是谁在照或带忌直冲？绿线三合两翼给的是什么后盾？</p>' +
-          wrapAnswer("dw2", '<p class="zw-p">' + d.s2 + '</p>') + '</section>' +
+          '<p class="zw-prompt-q">看图自问：对宫和三合两翼各坐什么星？开会合起来谁在托底、谁在冲撞？</p>' +
+          wrapAnswer("dw2", ingStep2) + '</section>' +
           '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第三步 · 折六合暗合与夹邻（台面下暗线）</h2><span class="zw-sec-coord c-amber">' + BRANCHES[bF] + '↔' + BRANCHES[bA] + '（' + getPalLabel(bA) + '）</span></div>' +
-          '<p class="zw-prompt-q">看图自问：把方盘沿中轴线左右对折，琥珀线暗合哪一宫？台面下牵着哪笔钱或哪股力？</p>' +
-          wrapAnswer("dw3", '<p class="zw-p">' + d.s3 + '</p>') + '</section>' +
+          '<p class="zw-prompt-q">看图自问：沿中轴线左右对折，暗合宫里坐着谁？台面下牵着哪笔钱或哪股力？</p>' +
+          wrapAnswer("dw3", ingStep3) + '</section>' +
           '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第四步 · 叠个人盘六线开口说（上面看事 · 下面看根）</h2><span class="zw-sec-coord c-green">2027 丁未六线显化</span></div>' +
-          '<p class="zw-prompt-q">看图自问：这格压在个人盘命迁、夫官、财福、子田、父疾、兄仆六条线上，各应什么具体事？</p>' +
+          '<p class="zw-prompt-q">看图自问：这杯调好的果菜汁压在个人盘命迁、夫官、财福、子田、父疾、兄仆上，各应什么具体事？</p>' +
           wrapAnswer("dw4", '<table class="zw-table"><thead><tr><th>叠入个人宫线</th><th>2027 丁未年具体显化颗粒度</th></tr></thead><tbody>' + rHtml + '</tbody></table>') +
           '<div class="zw-footnote">本盘出处：' + dwChart.cite + '</div></section>';
       } else {
         var sh = dwChart.sihua;
+        var dwJiIng = '<div class="zw-juice-sub">【要素拆解 · 巨门与化忌底味】</div>' +
+          buildSingleStarHuaHtml("巨门", "忌", sihuaLoc["忌"], gStars, stemObj, sihuaMap) +
+          '<div class="zw-juice-sub blend">【落盘合味 · 不安缺口在哪】</div><p class="zw-lead blue">' + sh.lead + '</p><p class="zw-p">' + sh.s1 + '</p>';
+        var dwQkIng = '<div class="zw-juice-sub">【要素拆解 · 天同化权 & 天机化科底味】</div>' +
+          buildSingleStarHuaHtml("天同", "权", sihuaLoc["权"], gStars, stemObj, sihuaMap) +
+          '<div style="height:4px"></div>' +
+          buildSingleStarHuaHtml("天机", "科", sihuaLoc["科"], gStars, stemObj, sihuaMap) +
+          '<div class="zw-juice-sub blend">【落盘合味 · 发力点与解扣招】</div><p class="zw-p">' + sh.s2 + '</p>';
+        var dwLuIng = '<div class="zw-juice-sub">【要素拆解 · 太阴与化禄底味】</div>' +
+          buildSingleStarHuaHtml("太阴", "禄", sihuaLoc["禄"], gStars, stemObj, sihuaMap) +
+          '<div class="zw-juice-sub blend">【落盘合味 · 禄随忌走回补路径】</div><p class="zw-p">' + sh.s3 + '</p>';
+
         artHtml =
-          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第一步 · 起点空缺：巨门化忌（2027 丁未精解样本）</h2><span class="zw-sec-coord c-red">落 ' + locText("忌", "巨门") + '</span></div>' +
-          '<p class="zw-prompt-q">看图自问：巨门化忌落在哪一宫、直冲对面谁？有没有撞上未羊、巳陀或午禄？</p>' +
-          wrapAnswer("dws1", '<p class="zw-lead blue">' + sh.lead + '</p><p class="zw-p">' + sh.s1 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第一步 · 起点空缺：巨门化忌（先拆星味 → 再看落宫）</h2><span class="zw-sec-coord c-red">落 ' + locText("忌", "巨门") + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：巨门本性是什么？化忌放大了什么？落进这只宫位杯子冲了谁？</p>' +
+          wrapAnswer("dws1", dwJiIng) + '</section>' +
           '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第二步 · 发力与破题：天同化权 & 天机化科</h2><span class="zw-sec-coord c-blue">权:' + locText("权", "天同") + ' ｜ 科:' + locText("科", "天机") + '</span></div>' +
-          '<p class="zw-prompt-q">看图自问：哪一宫在立主见掌权？哪一宫靠动脑或明文方案解扣？</p>' +
-          wrapAnswer("dws2", '<p class="zw-p">' + sh.s2 + '</p>') + '</section>' +
+          '<p class="zw-prompt-q">看图自问：天同拿权、天机拿科各自改变了什么脾气？在哪两宫配合破题？</p>' +
+          wrapAnswer("dws2", dwQkIng) + '</section>' +
           '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第三步 · 回补出口：太阴化禄（禄随忌走）</h2><span class="zw-sec-coord c-green">落 ' + locText("禄", "太阴") + '</span></div>' +
-          '<p class="zw-prompt-q">看图自问：太阴化禄从哪一宫慢工回补？与午宫禄存有没有形成双禄联动？</p>' +
-          wrapAnswer("dws3", '<p class="zw-p">' + sh.s3 + '</p>') + '</section>' +
+          '<p class="zw-prompt-q">看图自问：太阴化禄是什么性质的财与安稳感？从哪一宫慢工回补巨门忌？</p>' +
+          wrapAnswer("dws3", dwLuIng) + '</section>' +
           '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第四步 · 四声部合拢定调（羊 · 陀 · 禄 · 四化合参）</h2><span class="zw-sec-coord c-amber">紫微在' + BRANCHES[state.zwIdx] + ' × 2027 丁未年</span></div>' +
           '<p class="zw-prompt-q">看图自问：把四个切入口合回这张图，明年真正唱主角的是哪一两件事？</p>' +
           wrapAnswer("dws4", '<p class="zw-p">' + sh.s4 + '</p>') +
@@ -2266,15 +2531,34 @@
       var rowsHtml = sp.rows.map(function(r) {
         return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>';
       }).join("");
+      var bO2 = (anchorB + 6) % 12, bT12 = (anchorB + 4) % 12, bT22 = (anchorB + 8) % 12, bA2 = ANHE[anchorB];
+      var prevB2 = (anchorB - 1 + 12) % 12, nextB2 = (anchorB + 1) % 12;
+      var jiaLi2 = ((prevB2 === stemObj.tuoB && nextB2 === stemObj.yangB) || (prevB2 === stemObj.yangB && nextB2 === stemObj.tuoB))
+        ? '<li><span class="zw-ing-tag zw-ing-ji">左右邻夹 · 羊陀夹本宫</span>' + BRANCHES[prevB2] + '宫与' + BRANCHES[nextB2] + '宫一左一右形成羊陀夹制，外部边界收紧，守成稳但忌盲目外扩。</li>'
+        : '';
+
+      var dynStep1 = '<div class="zw-juice-sub">【摊开食材 · 本宫每个要素各是什么味】</div>' +
+        buildPalaceIngredientHtml(gStars, anchorB, stemObj, sihuaMap, false) +
+        '<div class="zw-juice-sub blend">【打成果菜汁 · 本宫搅打合味结论】</div><p class="zw-p">' + sp.s1 + '</p>';
+
+      var dynStep2 = '<div class="zw-juice-sub">【三方四正各杯食材速拆】</div><ul class="zw-ing-list">' +
+        buildBriefPalaceLine(gStars, bO2, stemObj, sihuaMap, "对宫镜子") +
+        buildBriefPalaceLine(gStars, bT12, stemObj, sihuaMap, "三合左翼") +
+        buildBriefPalaceLine(gStars, bT22, stemObj, sihuaMap, "三合右翼") +
+        '</ul><div class="zw-juice-sub blend">【四正开会 · 合味联动】</div><p class="zw-p">' + sp.s2 + '</p>';
+
+      var dynStep3 = '<div class="zw-juice-sub">【暗合宫与夹邻要素拆解】</div><ul class="zw-ing-list">' +
+        buildBriefPalaceLine(gStars, bA2, stemObj, sihuaMap, "纸对折暗合") + jiaLi2 +
+        '</ul><div class="zw-juice-sub blend">【台面下牵引 · 合味结论】</div><p class="zw-p">' + sp.s3 + '</p>';
 
       artHtml =
         '<section class="zw-sec">' +
           '<div class="zw-sec-head">' +
-            '<h2 class="zw-sec-title">第一步 · 看本宫（地支五行 × 主星底色 × 筹码阻断）</h2>' +
+            '<h2 class="zw-sec-title">第一步 · 看本宫（先拆要素 → 再打果菜汁）</h2>' +
             '<span class="zw-sec-coord c-red">' + sp.coordTitle + '</span>' +
           '</div>' +
-          '<p class="zw-prompt-q">看图自问：这格是什么五行土/火/水/木/金？主星是什么脾气（若空宫被羊陀焊死借星没有）？有四化同宫撞车吗？</p>' +
-          wrapAnswer("s1", '<p class="zw-p">' + sp.s1 + '</p>') +
+          '<p class="zw-prompt-q">看图自问：杯子是什么五行与宫职？每颗主星、四化、羊/陀/禄各是什么本味？搅在一起变什么味？</p>' +
+          wrapAnswer("s1", dynStep1) +
         '</section>' +
 
         '<section class="zw-sec">' +
@@ -2283,7 +2567,7 @@
             '<span class="zw-sec-coord c-blue">' + sp.oppTitle + '</span>' +
           '</div>' +
           '<p class="zw-prompt-q">看图自问：蓝线对宫是谁在照或带忌直冲？绿线三合两翼拿的是财库府相、机月同梁还是杀破狼？</p>' +
-          wrapAnswer("s2", '<p class="zw-p">' + sp.s2 + '</p>') +
+          wrapAnswer("s2", dynStep2) +
         '</section>' +
 
         '<section class="zw-sec">' +
@@ -2292,7 +2576,7 @@
             '<span class="zw-sec-coord c-amber">' + sp.ahTitle + '</span>' +
           '</div>' +
           '<p class="zw-prompt-q">看图自问：把方盘沿中轴线左右对折，琥珀线暗合的是哪一宫？带不带禄存或化忌？左右有没有被羊陀夹住？</p>' +
-          wrapAnswer("s3", '<p class="zw-p">' + sp.s3 + '</p>') +
+          wrapAnswer("s3", dynStep3) +
         '</section>' +
 
         '<section class="zw-sec">' +
@@ -2300,27 +2584,21 @@
             '<h2 class="zw-sec-title">第四步 · 叠个人六线开口说（上面看事 · 下面看根）</h2>' +
             '<span class="zw-sec-coord c-green">一格推六线</span>' +
           '</div>' +
-          '<p class="zw-prompt-q">看图自问：如果这格压在某人本命/大限的命迁、夫官、财福、子田、父疾、兄仆上，分别讲哪件具体事？</p>' +
+          '<p class="zw-prompt-q">看图自问：如果这杯果菜汁压在某人本命/大限的命迁、夫官、财福、子田、父疾、兄仆上，分别讲哪件具体事？</p>' +
           wrapAnswer("s4",
             '<table class="zw-table">' +
               '<thead><tr><th>叠入个人宫线</th><th>看表发散开口切入点</th></tr></thead>' +
               '<tbody>' + rowsHtml + '</tbody>' +
             '</table>'
           ) +
-          '<div class="zw-footnote">算理依据：六十星系同对宫合参法、十二地支五行生克（四墓地土生羊金）、空宫逢羊陀阻断借星法则、六合暗合与分轨倒叠法。</div>' +
+          '<div class="zw-footnote">算理依据：《六十星系同对宫合参要义》十天干双轨四化心法地支五行生克法则（地支五行与墓库生羊）、基础排盘与阻断法则（空宫羊陀阻断借星）、基础排盘与阻断法则（综合果菜汁合参法）。</div>' +
         '</section>';
     } else {
-      // 四化链切入：起于忌 -> 权/科 -> 终于禄 + 双轨撞车点自动盘点
-      var jiB = sihuaLoc["忌"];
-      var luB = sihuaLoc["禄"];
-      var quanB = sihuaLoc["权"];
-      var keB = sihuaLoc["科"];
-
+      // 四化链切入：每颗四化星先拆本味与调味，再串起忌终禄链
+      var jiB = sihuaLoc["忌"], luB = sihuaLoc["禄"], quanB = sihuaLoc["权"], keB = sihuaLoc["科"];
       var jiStep = "";
       if (jiB !== -1) {
-        var jiOpp = (jiB + 6) % 12;
-        var jiAh = ANHE[jiB];
-        var jiHits = [];
+        var jiOpp = (jiB + 6) % 12, jiAh = ANHE[jiB], jiHits = [];
         if (jiB === stemObj.yangB) jiHits.push("直接撞上<strong>擎羊</strong>（焦虑变硬刚冲突）");
         if (jiB === stemObj.tuoB) jiHits.push("直接撞上<strong>陀罗</strong>（双暗磨，冷战纠结拉锯）");
         if (jiB === stemObj.luB) jiHits.push("与<strong>禄存同宫</strong>（羊陀夹忌带禄，有粮但紧盯精算）");
@@ -2355,7 +2633,6 @@
           "按「禄随忌走」铁律，要用这格多出来的资源与顺遂感，去填补<strong>化忌本宫</strong>的空缺（绝不拿禄去补被忌冲的对宫）。";
       }
 
-      // 第四步：自动扫描全盘“四化 × 禄羊陀”双轨撞车点，合拢定主次
       var collisions = [];
       [stemObj.yangB, stemObj.tuoB, stemObj.luB].forEach(function(sb) {
         var sLabel = sb === stemObj.yangB ? "擎羊" : (sb === stemObj.tuoB ? "陀罗" : "禄存");
@@ -2375,33 +2652,47 @@
         collisions.push("<li>本轮四化与禄羊陀分落不同宫格（未同宫撞车），主线优先抓<strong>" + locText("忌", stemObj.jiStar) + "的化忌空缺</strong>与<strong>" + BRANCHES[stemObj.yangB] + getPalLabel(stemObj.yangB) + "擎羊</strong>两处。</li>");
       }
 
+      var sh1Full = '<div class="zw-juice-sub">【要素拆解 · ' + stemObj.jiStar + '与化忌底味】</div>' +
+        buildSingleStarHuaHtml(stemObj.jiStar, "忌", jiB, gStars, stemObj, sihuaMap) +
+        '<div class="zw-juice-sub blend">【落盘合味 · 空缺与忌冲】</div><p class="zw-p">' + jiStep + '</p>';
+
+      var sh2Full = '<div class="zw-juice-sub">【要素拆解 · ' + stemObj.quanStar + '化权 & ' + stemObj.keStar + '化科底味】</div>' +
+        buildSingleStarHuaHtml(stemObj.quanStar, "权", quanB, gStars, stemObj, sihuaMap) +
+        '<div style="height:4px"></div>' +
+        buildSingleStarHuaHtml(stemObj.keStar, "科", keB, gStars, stemObj, sihuaMap) +
+        '<div class="zw-juice-sub blend">【落盘合味 · 发力与解扣】</div><p class="zw-p">' + qkParts.join("<br>") + '</p>';
+
+      var sh3Full = '<div class="zw-juice-sub">【要素拆解 · ' + stemObj.luStar + '与化禄底味】</div>' +
+        buildSingleStarHuaHtml(stemObj.luStar, "禄", luB, gStars, stemObj, sihuaMap) +
+        '<div class="zw-juice-sub blend">【落盘合味 · 禄随忌走出口】</div><p class="zw-p">' + luStep + '</p>';
+
       artHtml =
         '<section class="zw-sec">' +
           '<div class="zw-sec-head">' +
-            '<h2 class="zw-sec-title">第一步 · 抓起点空缺（化忌在哪、冲谁、撞没撞羊陀）</h2>' +
+            '<h2 class="zw-sec-title">第一步 · 抓起点空缺（先拆星味 → 再看化忌冲谁）</h2>' +
             '<span class="zw-sec-coord c-red">' + stemObj.jiStar + '化忌 → ' + locText("忌", stemObj.jiStar) + '</span>' +
           '</div>' +
           '<p class="zw-lead blue">' + stemObj.name + '干总心路：' + stemObj.chain + '</p>' +
-          '<p class="zw-prompt-q">看图自问：红标化忌落在哪个格子、直冲对面谁？有没有跟羊/陀/禄撞在同一格？</p>' +
-          wrapAnswer("sh1", '<p class="zw-p">' + jiStep + '</p>') +
+          '<p class="zw-prompt-q">看图自问：这颗化忌星原本是什么脾气？化忌后放大了什么空缺？撞没撞羊/陀/禄？</p>' +
+          wrapAnswer("sh1", sh1Full) +
         '</section>' +
 
         '<section class="zw-sec">' +
           '<div class="zw-sec-head">' +
-            '<h2 class="zw-sec-title">第二步 · 找发力点与破题招（化权 × 化科）</h2>' +
+            '<h2 class="zw-sec-title">第二步 · 找发力点与破题招（化权 × 化科要素拆解）</h2>' +
             '<span class="zw-sec-coord c-blue">权:' + locText("权", stemObj.quanStar) + ' ｜ 科:' + locText("科", stemObj.keStar) + '</span>' +
           '</div>' +
-          '<p class="zw-prompt-q">看图自问：为了应付上面那颗忌，哪一宫在硬撑拿主意（权）？哪一宫靠专业名声或条文公开解扣（科）？</p>' +
-          wrapAnswer("sh2", '<p class="zw-p">' + qkParts.join("<br>") + '</p>') +
+          '<p class="zw-prompt-q">看图自问：化权星与化科星各是什么本味？落进哪两只宫位杯子里配合解扣？</p>' +
+          wrapAnswer("sh2", sh2Full) +
         '</section>' +
 
         '<section class="zw-sec">' +
           '<div class="zw-sec-head">' +
-            '<h2 class="zw-sec-title">第三步 · 找禄随忌走出口（化禄 × 禄存交汇）</h2>' +
+            '<h2 class="zw-sec-title">第三步 · 找禄随忌走出口（化禄要素 × 禄存交汇）</h2>' +
             '<span class="zw-sec-coord c-green">' + stemObj.luStar + '化禄 → ' + locText("禄", stemObj.luStar) + '</span>' +
           '</div>' +
-          '<p class="zw-prompt-q">看图自问：绿标化禄从哪一宫生出来去补化忌本宫？跟 ' + BRANCHES[stemObj.luB] + '宫禄存有没有构成同宫、三合或暗合双禄？</p>' +
-          wrapAnswer("sh3", '<p class="zw-p">' + luStep + '</p>') +
+          '<p class="zw-prompt-q">看图自问：这颗化禄星带来什么性质的增量资源？与 ' + BRANCHES[stemObj.luB] + '宫禄存有没有形成双禄？</p>' +
+          wrapAnswer("sh3", sh3Full) +
         '</section>' +
 
         '<section class="zw-sec">' +
@@ -2411,7 +2702,7 @@
           '</div>' +
           '<p class="zw-prompt-q">看图自问：把羊、陀、禄、四化合回这一张图，哪一两格是今年真正响的主戏码？</p>' +
           wrapAnswer("sh4", '<ul style="margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.75">' + collisions.join("") + '</ul>') +
-          '<div class="zw-footnote">算理依据：十天干星曜四化轨与建禄羊陀轨双轨交汇法则、四化「起于忌，终于禄」及禄随忌走（禁拿禄补被忌冲对宫）。</div>' +
+          '<div class="zw-footnote">算理依据：十天干双轨四化心法（星曜四化轨 vs 八字建禄羊刃轨落盘相遇）、基础排盘与阻断法则（起于忌终于禄、禁拿禄补冲宫）、基础排盘与阻断法则（综合果菜汁解盘法）。</div>' +
         '</section>';
     }
 
