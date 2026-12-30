@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紫微十二基本盘骨架 · 十天干投射看图发散训练器</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    font-size: 15px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .zw-root {
+    --zw-red: #c8322b;
+    --zw-red-soft: rgba(200, 50, 43, 0.10);
+    --zw-red-line: rgba(200, 50, 43, 0.36);
+    --zw-amber: #b4690e;
+    --zw-amber-soft: rgba(180, 105, 14, 0.11);
+    --zw-blue: #2358b8;
+    --zw-blue-soft: rgba(35, 88, 184, 0.10);
+    --zw-green: #197a4b;
+    --zw-green-soft: rgba(25, 122, 75, 0.11);
+    --zw-mark: rgba(180, 105, 14, 0.13);
+    --zw-surface: var(--card, #fafafa);
+    --zw-subtle: var(--muted, #f3f4f6);
+    --zw-ink-muted: var(--muted-foreground, #666666);
+    --zw-line: var(--border, #e5e7eb);
+    padding: 4px 0 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .zw-root:not([data-force-light="1"]) {
+      --zw-red: #f2726b;
+      --zw-red-soft: rgba(242, 114, 107, 0.16);
+      --zw-red-line: rgba(242, 114, 107, 0.45);
+      --zw-amber: #f0ad4e;
+      --zw-amber-soft: rgba(240, 173, 78, 0.16);
+      --zw-blue: #6ea4ff;
+      --zw-blue-soft: rgba(110, 164, 255, 0.16);
+      --zw-green: #4fd18b;
+      --zw-green-soft: rgba(79, 209, 139, 0.16);
+      --zw-mark: rgba(240, 173, 78, 0.18);
+    }
+  }
+  .zw-root[data-dark="1"] {
+    --zw-red: #f2726b;
+    --zw-red-soft: rgba(242, 114, 107, 0.16);
+    --zw-red-line: rgba(242, 114, 107, 0.45);
+    --zw-amber: #f0ad4e;
+    --zw-amber-soft: rgba(240, 173, 78, 0.16);
+    --zw-blue: #6ea4ff;
+    --zw-blue-soft: rgba(110, 164, 255, 0.16);
+    --zw-green: #4fd18b;
+    --zw-green-soft: rgba(79, 209, 139, 0.16);
+    --zw-mark: rgba(240, 173, 78, 0.18);
+  }
+
+  /* 顶部极简标题与盲练开关 */
+  .zw-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--zw-line);
+    margin-bottom: 10px;
+  }
+  .zw-title-blk { min-width: 0; }
+  .zw-eyebrow {
+    font-size: 11.5px;
+    color: var(--zw-red);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .zw-title {
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 2px 0 0;
+  }
+  .zw-blind-btn {
+    border: 1px solid var(--zw-line);
+    background: var(--zw-surface);
+    color: var(--foreground, #171717);
+    border-radius: var(--radius, 6px);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zw-blind-btn:hover { background: var(--zw-subtle); }
+  .zw-blind-btn.on {
+    background: var(--zw-blue-soft);
+    color: var(--zw-blue);
+    border-color: var(--zw-blue);
+  }
+
+  /* 控制层：1. 十二基本盘底图  2. 十天干胶片  3. 流年地支与快捷预设 */
+  .zw-ctrl-sec {
+    margin-bottom: 8px;
+  }
+  .zw-ctrl-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .zw-ctrl-lbl {
+    font-weight: 700;
+    color: var(--foreground, #171717);
+  }
+  .zw-ctrl-hint {
+    color: var(--zw-ink-muted);
+    font-size: 11.5px;
+  }
+  .zw-presets {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .zw-pbtn {
+    border: 1px solid var(--zw-line);
+    background: var(--zw-surface);
+    color: var(--zw-ink-muted);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .zw-pbtn:hover { color: var(--foreground, #171717); background: var(--zw-subtle); }
+  .zw-pbtn.active {
+    color: var(--zw-red);
+    background: var(--zw-red-soft);
+    border-color: var(--zw-red-line);
+  }
+
+  /* 共享 1px 细线按钮条 */
+  .zw-strip-12 {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--zw-line);
+    border: 1px solid var(--zw-line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  @media (min-width: 540px) {
+    .zw-strip-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  }
+  .zw-strip-10 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--zw-line);
+    border: 1px solid var(--zw-line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  @media (min-width: 500px) {
+    .zw-strip-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  }
+  .zw-strip-13 {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--zw-line);
+    border: 1px solid var(--zw-line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  @media (min-width: 580px) {
+    .zw-strip-13 { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+  }
+
+  .zw-sbtn {
+    border: 0;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    padding: 5px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    min-height: 34px;
+  }
+  .zw-sbtn:hover { background: var(--zw-subtle); }
+  .zw-sbtn-main { font-size: 12px; font-weight: 700; }
+  .zw-sbtn-sub { font-size: 9.5px; color: var(--zw-ink-muted); margin-top: 1px; white-space: nowrap; }
+
+  .zw-sbtn.act-base {
+    background: var(--zw-red-soft);
+    color: var(--zw-red);
+    box-shadow: inset 0 2px 0 var(--zw-red);
+  }
+  .zw-sbtn.act-base .zw-sbtn-sub { color: var(--zw-red); font-weight: 600; }
+
+  .zw-sbtn.act-stem {
+    background: var(--zw-blue-soft);
+    color: var(--zw-blue);
+    box-shadow: inset 0 2px 0 var(--zw-blue);
+  }
+  .zw-sbtn.act-stem .zw-sbtn-sub { color: var(--zw-blue); font-weight: 600; }
+
+  .zw-sbtn.act-branch {
+    background: var(--zw-amber-soft);
+    color: var(--zw-amber);
+    box-shadow: inset 0 2px 0 var(--zw-amber);
+  }
+  .zw-sbtn.act-branch .zw-sbtn-sub { color: var(--zw-amber); font-weight: 600; }
+
+  /* 唯一主角：4x4 传统十二宫空间方盘 */
+  .zw-board {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--zw-line);
+    border: 1px solid var(--zw-line);
+    user-select: none;
+  }
+  .zw-cell {
+    background: var(--background, #ffffff);
+    padding: 6px 4px;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.12s ease;
+  }
+  @media (min-width: 520px) {
+    .zw-cell { padding: 9px 10px 10px; min-height: 100px; }
+  }
+  .zw-cell:hover { background: var(--zw-subtle); }
+
+  .zw-cell.focus-red { background: var(--zw-red-soft); box-shadow: inset 0 0 0 2px var(--zw-red); }
+  .zw-cell.focus-amber { background: var(--zw-amber-soft); box-shadow: inset 0 0 0 2px var(--zw-amber); }
+  .zw-cell.focus-green { background: var(--zw-green-soft); box-shadow: inset 0 0 0 2px var(--zw-green); }
+  .zw-cell.focus-blue { background: var(--zw-blue-soft); box-shadow: inset 0 0 0 2px var(--zw-blue); }
+
+  .zw-cell.rel-opp { box-shadow: inset 0 2.5px 0 var(--zw-blue); }
+  .zw-cell.rel-tri { box-shadow: inset 0 2.5px 0 var(--zw-green); }
+  .zw-cell.rel-anhe { box-shadow: inset 0 2.5px 0 var(--zw-amber); }
+
+  .zw-cell-row1 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px;
+    line-height: 1.25;
+  }
+  .zw-pal-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--foreground, #171717);
+    white-space: nowrap;
+  }
+  .zw-pal-name.is-ming { color: var(--zw-red); }
+  .zw-branch-wx {
+    font-size: 10px;
+    color: var(--zw-ink-muted);
+    white-space: nowrap;
+  }
+
+  .zw-cell-row2 { margin: 3px 0; line-height: 1.25; }
+  .zw-stars {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--foreground, #171717);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (min-width: 520px) { .zw-stars { font-size: 14px; } }
+  .zw-star-b {
+    display: none;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--zw-ink-muted);
+    margin-left: 1px;
+  }
+  @media (min-width: 520px) { .zw-star-b { display: inline; } }
+
+  .zw-empty-line {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--zw-ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  @media (min-width: 520px) { .zw-empty-line { font-size: 12.5px; } }
+  .zw-empty-line.blocked { color: var(--zw-red); }
+
+  .zw-cell-row3 {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    align-items: center;
+    min-height: 16px;
+    overflow: hidden;
+  }
+  @media (min-width: 520px) { .zw-cell-row3 { gap: 4px; } }
+  .zw-chip {
+    display: inline-block;
+    font-size: 9.5px;
+    line-height: 1.35;
+    padding: 0 2.5px;
+    border-radius: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (min-width: 520px) {
+    .zw-chip { font-size: 11px; padding: 0 5px; }
+  }
+  .zw-chip-yang { background: var(--zw-red); color: #ffffff; }
+  .zw-chip-ji { background: var(--zw-red-soft); color: var(--zw-red); border: 1px solid var(--zw-red-line); }
+  .zw-chip-lu { background: var(--zw-green-soft); color: var(--zw-green); }
+  .zw-chip-quan { background: var(--zw-amber-soft); color: var(--zw-amber); }
+  .zw-chip-ke { background: var(--zw-blue-soft); color: var(--zw-blue); }
+  .zw-chip-tuo { background: var(--zw-amber-soft); color: var(--zw-amber); }
+  .zw-chip-luan { background: var(--zw-subtle); color: var(--zw-ink-muted); }
+  .zw-rel-tag {
+    font-size: 9.5px;
+    color: var(--zw-ink-muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* 2x2 中宫仪表盘 */
+  .zw-center {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    background: var(--zw-surface);
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    line-height: 1.42;
+  }
+  @media (min-width: 520px) { .zw-center { padding: 13px 15px; } }
+  .zw-c-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 1px solid var(--zw-line);
+    padding-bottom: 5px;
+  }
+  .zw-c-name { font-size: 13.5px; font-weight: 700; }
+  @media (min-width: 520px) { .zw-c-name { font-size: 15.5px; } }
+  .zw-c-film { font-size: 11px; font-weight: 600; color: var(--zw-blue); }
+  .zw-c-mid { margin: 5px 0; font-size: 11.5px; }
+  .zw-c-focus-val { font-size: 12.5px; font-weight: 700; line-height: 1.35; margin-top: 1px; }
+  @media (min-width: 520px) { .zw-c-focus-val { font-size: 14px; } }
+  .zw-c-sihua {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 6px;
+    font-size: 10.5px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--zw-line);
+  }
+  @media (min-width: 520px) { .zw-c-sihua { font-size: 11.5px; } }
+  .zw-c-foot {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--zw-ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .zw-legend-dot {
+    display: inline-block;
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    margin-right: 2px;
+    vertical-align: middle;
+  }
+
+  /* 五大切入口单行标签栏 */
+  .zw-entry-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-bottom: 1px solid var(--zw-line);
+    margin-top: 4px;
+  }
+  .zw-etab {
+    border: 0;
+    background: transparent;
+    color: var(--zw-ink-muted);
+    padding: 9px 2px 8px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  @media (min-width: 520px) {
+    .zw-etab { font-size: 13.5px; padding: 11px 4px 9px; }
+  }
+  .zw-etab:hover { color: var(--foreground, #171717); }
+  .zw-etab-sub {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--zw-ink-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zw-etab.active[data-entry="yang"] { color: var(--zw-red); box-shadow: inset 0 -2.5px 0 var(--zw-red); }
+  .zw-etab.active[data-entry="tuo"] { color: var(--zw-amber); box-shadow: inset 0 -2.5px 0 var(--zw-amber); }
+  .zw-etab.active[data-entry="lu"] { color: var(--zw-green); box-shadow: inset 0 -2.5px 0 var(--zw-green); }
+  .zw-etab.active[data-entry="sihua"] { color: var(--zw-blue); box-shadow: inset 0 -2.5px 0 var(--zw-blue); }
+  .zw-etab.active[data-entry="cell"] { color: var(--foreground, #171717); box-shadow: inset 0 -2.5px 0 var(--foreground, #171717); }
+  .zw-etab.active .zw-etab-sub { color: inherit; opacity: 0.85; }
+
+  /* 看表说话四步发散区 */
+  .zw-article { padding-top: 4px; }
+  .zw-sec {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--zw-line);
+  }
+  .zw-sec:last-of-type { border-bottom: 0; }
+  .zw-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 8px;
+    margin-bottom: 7px;
+  }
+  .zw-sec-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .zw-sec-coord { font-size: 12px; font-weight: 600; }
+  .c-red { color: var(--zw-red); }
+  .c-amber { color: var(--zw-amber); }
+  .c-green { color: var(--zw-green); }
+  .c-blue { color: var(--zw-blue); }
+
+  .zw-prompt-q {
+    font-size: 13px;
+    color: var(--zw-ink-muted);
+    margin: 0 0 6px;
+    padding-left: 10px;
+    border-left: 2px solid var(--zw-line);
+  }
+  .zw-ans-wrap { margin-top: 4px; }
+  .zw-blind-mask {
+    border: 1px dashed var(--zw-line);
+    background: var(--zw-surface);
+    color: var(--zw-blue);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  .zw-blind-mask:hover { background: var(--zw-subtle); }
+
+  .zw-lead {
+    margin: 0 0 8px;
+    padding-left: 11px;
+    border-left: 3px solid var(--zw-red);
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .zw-lead.amber { border-left-color: var(--zw-amber); }
+  .zw-lead.green { border-left-color: var(--zw-green); }
+  .zw-lead.blue { border-left-color: var(--zw-blue); }
+
+  .zw-p {
+    margin: 0 0 7px;
+    font-size: 14.5px;
+    line-height: 1.78;
+  }
+  .zw-p:last-child { margin-bottom: 0; }
+  .zw-p mark {
+    background: var(--zw-mark);
+    color: inherit;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+
+  .zw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.62;
+    margin-top: 4px;
+  }
+  .zw-table th, .zw-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 6px;
+    border-bottom: 1px solid var(--zw-line);
+  }
+  .zw-table th { font-size: 11.5px; font-weight: 600; color: var(--zw-ink-muted); }
+  .zw-table td:first-child { width: 88px; font-weight: 600; white-space: nowrap; }
+  @media (min-width: 520px) { .zw-table td:first-child { width: 112px; } }
+
+  /* 双栏工作台布局：宽屏左盘右笔记常驻，窄屏右侧滑出抽屉 */
+  .zw-root {
+    padding: 8px 12px 28px;
+  }
+  @media (min-width: 1200px) {
+    .zw-root {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+  }
+  .zw-top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .zw-side-toggle-btn {
+    border: 1px solid var(--zw-line);
+    background: var(--zw-surface);
+    color: var(--foreground, #171717);
+    border-radius: var(--radius, 6px);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zw-side-toggle-btn:hover { background: var(--zw-subtle); }
+  .zw-side-toggle-btn.has-notes {
+    border-color: var(--zw-amber);
+    color: var(--zw-amber);
+    background: var(--zw-amber-soft);
+  }
+
+  .zw-workspace {
+    display: block;
+    position: relative;
+  }
+  @media (min-width: 920px) {
+    .zw-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+      align-items: start;
+    }
+    .zw-workspace.side-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .zw-workspace.side-collapsed .zw-sidebar {
+      display: none;
+    }
+  }
+
+  .zw-backdrop {
+    display: none;
+  }
+  @media (max-width: 919px) {
+    .zw-backdrop.open {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      z-index: 90;
+    }
+    .zw-sidebar {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 350px);
+      background: var(--background, #ffffff);
+      border-left: 1px solid var(--zw-line);
+      padding: 12px 13px 18px;
+      z-index: 100;
+      overflow-y: auto;
+      box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
+    }
+    .zw-sidebar.drawer-open {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  @media (min-width: 920px) {
+    .zw-sidebar {
+      position: sticky;
+      top: 10px;
+      border-left: 1px solid var(--zw-line);
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .zw-drawer-close {
+      display: none !important;
+    }
+  }
+
+  .zw-sb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--zw-line);
+    margin-bottom: 10px;
+  }
+  .zw-sb-tabs {
+    display: flex;
+    gap: 14px;
+  }
+  .zw-sb-tab {
+    border: 0;
+    background: transparent;
+    color: var(--zw-ink-muted);
+    padding: 7px 2px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .zw-sb-tab.active {
+    color: var(--zw-red);
+    box-shadow: inset 0 -2.5px 0 var(--zw-red);
+  }
+  .zw-drawer-close {
+    border: 0;
+    background: transparent;
+    color: var(--zw-ink-muted);
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+
+  .zw-sb-scope {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .zw-sb-coord {
+    font-weight: 700;
+    color: var(--foreground, #171717);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .zw-sb-mode-switch {
+    display: inline-flex;
+    border: 1px solid var(--zw-line);
+    border-radius: 5px;
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+  .zw-sb-mbtn {
+    border: 0;
+    background: var(--background, #ffffff);
+    color: var(--zw-ink-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    cursor: pointer;
+  }
+  .zw-sb-mbtn.active {
+    background: var(--zw-blue-soft);
+    color: var(--zw-blue);
+  }
+
+  .zw-sb-tpl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .zw-sb-tbtn {
+    border: 1px solid var(--zw-line);
+    background: var(--zw-surface);
+    color: var(--zw-ink-muted);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .zw-sb-tbtn:hover {
+    color: var(--foreground, #171717);
+    background: var(--zw-subtle);
+  }
+
+  .zw-sb-textarea {
+    width: 100%;
+    min-height: 250px;
+    border: 1px solid var(--zw-line);
+    border-radius: 6px;
+    background: var(--zw-surface);
+    color: var(--foreground, #171717);
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  .zw-sb-textarea:focus {
+    outline: none;
+    border-color: var(--zw-blue);
+  }
+
+  .zw-sb-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--zw-ink-muted);
+    margin: 5px 0 8px;
+  }
+
+  .zw-sb-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .zw-sb-abtn {
+    flex: 1 1 auto;
+    border: 1px solid var(--zw-line);
+    background: var(--zw-surface);
+    color: var(--foreground, #171717);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .zw-sb-abtn:hover { background: var(--zw-subtle); }
+  .zw-sb-abtn.primary {
+    color: var(--zw-blue);
+    border-color: var(--zw-blue);
+    background: var(--zw-blue-soft);
+  }
+  .zw-sb-abtn.danger {
+    color: var(--zw-red);
+  }
+
+  .zw-sb-search {
+    width: 100%;
+    border: 1px solid var(--zw-line);
+    border-radius: 5px;
+    background: var(--zw-surface);
+    color: var(--foreground, #171717);
+    padding: 6px 9px;
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+  .zw-sb-list {
+    max-height: 360px;
+    overflow-y: auto;
+    border-top: 1px solid var(--zw-line);
+    margin-bottom: 10px;
+  }
+  .zw-sb-item {
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--zw-line);
+    cursor: pointer;
+  }
+  .zw-sb-item:hover { background: var(--zw-subtle); }
+  .zw-sb-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .zw-sb-item-time {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--zw-ink-muted);
+    white-space: nowrap;
+  }
+  .zw-sb-item-prev {
+    font-size: 12px;
+    color: var(--zw-ink-muted);
+    line-height: 1.45;
+    margin-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .zw-sb-empty {
+    padding: 22px 8px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--zw-ink-muted);
+  }
+
+  .zw-footnote {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--zw-line);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--zw-ink-muted);
+  }
+</style>
+</head>
+<body>
+<div class="zw-root" id="zwRoot">
+  <header class="zw-top">
+    <div class="zw-title-blk">
+      <div class="zw-eyebrow">12 张固定骨架底图 × 十天干投射 × 切入口看表说话</div>
+      <h1 class="zw-title">紫微「一图多切」看盘发散训练器</h1>
+    </div>
+    <div class="zw-top-actions">
+      <button type="button" class="zw-blind-btn" id="btnBlind">盲练自测：关</button>
+      <button type="button" class="zw-side-toggle-btn" id="btnToggleSide">笔记栏 (0)</button>
+    </div>
+  </header>
+
+  <div class="zw-workspace" id="zwWorkspace">
+    <div class="zw-main-col">
+  <!-- 第 1 层：唯一不变的 12 张基本盘骨架 -->
+  <section class="zw-ctrl-sec">
+    <div class="zw-ctrl-row-head">
+      <span class="zw-ctrl-lbl">① 选底图骨架（12 基本盘 · 十四主星锁死不动）</span>
+      <span class="zw-ctrl-hint" id="baseHint">当前：紫微在子盘</span>
+    </div>
+    <div class="zw-strip-12" id="baseStrip"></div>
+  </section>
+
+  <!-- 第 2 层：十天干胶片（同时甩出四化 + 禄羊陀） -->
+  <section class="zw-ctrl-sec">
+    <div class="zw-ctrl-row-head">
+      <span class="zw-ctrl-lbl">② 投射天干（四化发散 + 禄羊陀发散）</span>
+      <div class="zw-presets" id="presetBar">
+        <button type="button" class="zw-pbtn" data-stem="2" data-branch="6">26丙午</button>
+        <button type="button" class="zw-pbtn active" data-stem="3" data-branch="7">27丁未</button>
+        <button type="button" class="zw-pbtn" data-stem="4" data-branch="8">28戊申</button>
+        <button type="button" class="zw-pbtn" data-stem="5" data-branch="9">29己酉</button>
+        <button type="button" class="zw-pbtn" data-stem="6" data-branch="10">30庚戌</button>
+      </div>
+    </div>
+    <div class="zw-strip-10" id="stemStrip"></div>
+  </section>
+
+  <!-- 第 3 层：流年/运限命宫地支（可选纯底图或 12 地支） -->
+  <section class="zw-ctrl-sec">
+    <div class="zw-ctrl-row-head">
+      <span class="zw-ctrl-lbl">③ 扣运限/流年命宫地支（定流年十二宫与鸾喜）</span>
+      <span class="zw-ctrl-hint" id="ganzhiHint">丁未年：上丁阴火 · 下未燥土（火生燥土）</span>
+    </div>
+    <div class="zw-strip-13" id="branchStrip"></div>
+  </section>
+
+  <!-- 唯一主角：4x4 方盘 -->
+  <section class="zw-board" id="zwBoard" aria-label="十二宫看图说话方盘"></section>
+
+  <!-- 切入口标签：同一张图，换切入口往外发散说话 -->
+  <nav class="zw-entry-tabs" id="entryTabs" aria-label="看图说话切入口">
+    <button type="button" class="zw-etab active" data-entry="yang">
+      <span>擎羊切入</span>
+      <span class="zw-etab-sub" id="subYang">未宫</span>
+    </button>
+    <button type="button" class="zw-etab" data-entry="tuo">
+      <span>陀罗切入</span>
+      <span class="zw-etab-sub" id="subTuo">巳宫</span>
+    </button>
+    <button type="button" class="zw-etab" data-entry="lu">
+      <span>禄存切入</span>
+      <span class="zw-etab-sub" id="subLu">午宫</span>
+    </button>
+    <button type="button" class="zw-etab" data-entry="sihua">
+      <span>四化链切入</span>
+      <span class="zw-etab-sub" id="subSihua">忌→权→科→禄</span>
+    </button>
+    <button type="button" class="zw-etab" data-entry="cell">
+      <span>点选单宫</span>
+      <span class="zw-etab-sub" id="subCell">未宫</span>
+    </button>
+  </nav>
+
+  <!-- 看图说话四步发散输出 -->
+  <article class="zw-article" id="zwArticle"></article>
+    </div>
+    <div class="zw-backdrop" id="zwBackdrop"></div>
+    <aside class="zw-sidebar" id="zwSidebar" aria-label="看盘研习笔记侧边栏">
+      <div class="zw-sb-head">
+        <div class="zw-sb-tabs" id="sbTabs">
+          <button type="button" class="zw-sb-tab active" data-sbtab="edit">当前盘笔记</button>
+          <button type="button" class="zw-sb-tab" data-sbtab="list" id="sbListTabBtn">已记目录 (0)</button>
+        </div>
+        <button type="button" class="zw-drawer-close" id="btnCloseDrawer" title="收起笔记栏">×</button>
+      </div>
+      <div id="sbEditPane">
+        <div class="zw-sb-scope">
+          <span class="zw-sb-coord" id="noteCoordLabel">紫微在子 × 丁未年</span>
+          <div class="zw-sb-mode-switch" id="noteScopeSwitch">
+            <button type="button" class="zw-sb-mbtn active" data-nscope="chart">绑当前盘</button>
+            <button type="button" class="zw-sb-mbtn" data-nscope="global">全局心得</button>
+          </div>
+        </div>
+        <div class="zw-sb-tpl-bar">
+          <button type="button" class="zw-sb-tbtn" id="btnTpl4Step">+ 插入四步模板</button>
+          <button type="button" class="zw-sb-tbtn" id="btnTplStamp">+ 插入当前坐标</button>
+        </div>
+        <textarea class="zw-sb-textarea" id="noteInput" placeholder="边看左侧 4×4 方盘，边在这里随手记下推演思路、疑问或口诀心得（自动保存在本地浏览器）..."></textarea>
+        <div class="zw-sb-status">
+          <span id="noteSaveHint">本地自动保存</span>
+          <span id="noteCharCount">0 字</span>
+        </div>
+        <div class="zw-sb-foot">
+          <button type="button" class="zw-sb-abtn primary" id="btnCopyNote">复制 Markdown</button>
+          <button type="button" class="zw-sb-abtn danger" id="btnClearNote">清空本页</button>
+        </div>
+      </div>
+      <div id="sbListPane" style="display:none">
+        <input type="text" class="zw-sb-search" id="noteSearchInput" placeholder="搜盘名、天干或笔记关键词...">
+        <div class="zw-sb-list" id="noteListContainer"></div>
+        <div class="zw-sb-foot">
+          <button type="button" class="zw-sb-abtn primary" id="btnExportMd">导出全部 (.md)</button>
+          <button type="button" class="zw-sb-abtn" id="btnExportJson">备份 (.json)</button>
+          <button type="button" class="zw-sb-abtn" id="btnImportJson">导入恢复</button>
+          <input type="file" id="noteFilePicker" accept=".json,application/json" style="display:none">
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function() {
+  var BRANCHES = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var BRANCH_WX = ["水","水土","木","木","木土","火","火","火土","金","金","金土","水"];
+  var BRANCH_WX_GROUP = ["水","土","木","木","土","火","火","土","金","金","土","水"];
+  var BRANCH_TERRAIN = [
+    "子位阳水（四桃花地 · 水泄羊金杀伤最低，桃花人缘敏感）",
+    "丑位水土/湿土（四墓库地 · 土生羊金乘旺，湿土藏水偏沉稳内敛）",
+    "寅位阳木（四马地 · 气往外跑主奔波变动，金克木防筋骨四肢碰撞）",
+    "卯位阴木（四桃花地 · 气纯敏感，金克阴木主突发变动与人际摩擦）",
+    "辰位木土/天罗地网（四墓库地 · 土生羊金力强，闷在心里憋到头才爆）",
+    "巳位阴火（四马地 · 奔波求变，火炼金主心里急冒烟脚下迈不开步）",
+    "午位阳火（四桃花地 · 火克金把凶性筑堤压住，平时无事逢忌激烈溃堤）",
+    "未位火土/燥土（四墓库地 · 沙漠燥土生旺羊金，体感干焦紧绷、出手硬朗）",
+    "申位阳金（四马地 · 外出奔波求变，金金同气锋芒毕露、效率极快）",
+    "酉位阴金（四桃花地 · 精致锐利、原则极硬，金金相叠防刚折口舌）",
+    "戌位金土/天罗地网（四墓库地 · 岩石厚土生旺羊金，固执拉锯极久）",
+    "亥位阴水（四马地 · 飘荡变动，水泄金气缓和刚猛、增思虑与智慧）"
+  ];
+  var PAL_NAMES = ["命宫","兄弟","夫妻","子女","财帛","疾厄","迁移","仆役","官禄","田宅","福德","父母"];
+  var PAL_LIU = ["流命","流兄","流夫","流子","流财","流疾","流迁","流仆","流官","流田","流福","流父"];
+  var PAL_DOMAIN = {
+    "流命": "当年自身主姿态、脾气棱角与首要体感",
+    "流兄": "当年手头现金池（现金位）、供应链与近友资金往来",
+    "流夫": "当年伴侣互动与一对一深度绑定的契约合作",
+    "流子": "当年晚辈、徒弟下属、产出项目与合伙分红",
+    "流财": "当年求财手段、报价签约与现金进出方式",
+    "流疾": "当年身体敏感脏器、作息负荷与内里真实状态",
+    "流迁": "当年外部大环境冲击、异地差旅与出门展现",
+    "流仆": "当年外部客源、普通同行人脉圈与散客口碑",
+    "流官": "当年工作执行现场、业务打法与职场话语权",
+    "流田": "当年家宅后院、库房场地、置业装修与财库留存",
+    "流福": "当年精神内耗程度、来财心态与暗处运气底牌",
+    "流父": "当年官方监管、银行授信、牌照文书与长辈大客"
+  };
+  var ANHE = {0:1, 1:0, 2:11, 11:2, 3:10, 10:3, 4:9, 9:4, 5:8, 8:5, 6:7, 7:6};
+
+  // 十天干双轨完整配置（十天干四化与建禄羊刃双轨表）
+  var STEMS = [
+    { name:"甲", wx:"木", nature:"阳木参天破土", luStar:"廉贞", quanStar:"破军", keStar:"武曲", jiStar:"太阳", luB:2, yangB:3, tuoB:1,
+      chain:"起于太阳化忌（大旗权威与精力透支受挫）→ 破军化权（先破后立强行冲锋开新局）→ 武曲化科（亮出硬核财务与执行真本事定名声）→ 终于廉贞化禄（靠灵活交际与规则人脉把资源接回兜里）。" },
+    { name:"乙", wx:"木", nature:"阴木藤蔓借势", luStar:"天机", quanStar:"天梁", keStar:"紫微", jiStar:"太阴", luB:3, yangB:4, tuoB:2,
+      chain:"起于太阴化忌（夜寒失温、对家底存款与归属缺乏安全感）→ 天梁化权（立起老成专业规矩或借长辈大树挡风）→ 紫微化科（攀高枝拿体面品牌背书）→ 终于天机化禄（靠灵活脑筋、快周转点子与小步快跑把钱赚回来）。" },
+    { name:"丙", wx:"火", nature:"阳火烈日晒规", luStar:"天同", quanStar:"天机", keStar:"文昌", jiStar:"廉贞", luB:5, yangB:6, tuoB:4,
+      chain:"起于廉贞化忌（旧潜规则与灰色边界兜不住的紧绷）→ 天机化权（系统强力重算与机制调度）→ 文昌化科（随本命生时文昌位：明文条文、税法合约公开落地压住乱象）→ 终于天同化禄（借享乐、旅行与情绪价值给紧绷松绑）。" },
+    { name:"丁", wx:"火", nature:"阴火暗室点灯", luStar:"太阴", quanStar:"天同", keStar:"天机", jiStar:"巨门", luB:6, yangB:7, tuoB:5,
+      chain:"起于巨门化忌（黑屋发慌、多疑没安全感与口舌卡点）→ 天同化权（逼着温和脾气立起小日子的主见）→ 天机化科（动精细脑筋出方案破题）→ 终于太阴化禄（慢工攒下存款、家底与踏实感，通常晚 30% 到账）。" },
+    { name:"戊", wx:"土", nature:"阳土高山承载", luStar:"贪狼", quanStar:"太阴", keStar:"右弼", jiStar:"天机", luB:5, yangB:6, tuoB:4,
+      chain:"起于天机化忌（机关算尽反聪明误事、方案卡壳焦虑）→ 太阴化权（停止瞎折腾，攥紧账本现金与家底控盘权）→ 右弼化科（随本命生月右弼位：借女性/副手跨界协力曝光）→ 终于贪狼化禄（在多线实务交际与新欲望赛道里打开财源）。" },
+    { name:"己", wx:"土", nature:"阴土田园实耕", luStar:"武曲", quanStar:"贪狼", keStar:"天梁", jiStar:"文曲", luB:6, yangB:7, tuoB:5,
+      chain:"起于文曲化忌（随本命生时文曲位：情绪表达拧巴、口头承诺或细碎文书走样）→ 贪狼化权（收起风花雪月，强力抓牢业务资源与欲望主线）→ 天梁化科（靠厚道专业口碑立信）→ 终于武曲化禄（一分耕耘一分真金白银实打实落袋）。" },
+    { name:"庚", wx:"金", nature:"阳金铁斧改制", luStar:"太阳", quanStar:"武曲", keStar:"天同", jiStar:"天相", luB:8, yangB:9, tuoB:7,
+      chain:"起于天相化忌（旧印章、旧契约与既有规则体系崩解重洗）→ 武曲化权（靠硬核实力与真金白银强行接管话语权）→ 天同化科（用温和文创教育或怀柔姿态缓冲摩擦）→ 终于太阳化禄（重新树起公开透明的新招牌与多头并立格局）。" },
+    { name:"辛", wx:"金", nature:"阴金手术小刀", luStar:"巨门", quanStar:"太阳", keStar:"文曲", jiStar:"文昌", luB:9, yangB:10, tuoB:8,
+      chain:"起于文昌化忌（随本命生时文昌位：死条文、旧合同或账目规矩割手卡壳）→ 太阳化权（抢占公开台面话语权定调）→ 文曲化科（随生时文曲位：靠跳出死规矩的才情与差异化表达出圈）→ 终于巨门化禄（凭一针见血的专业嘴皮子与深度内容变现）。" },
+    { name:"壬", wx:"水", nature:"阳水大江奔涌", luStar:"天梁", quanStar:"紫微", keStar:"左辅", jiStar:"武曲", luB:11, yangB:0, tuoB:10,
+      chain:"起于武曲化忌（硬通货紧缺、资金链吃紧或觉得缺钱焦虑）→ 紫微化权（头部权威集中控场、攥紧核心筹码）→ 左辅化科（随本命生月左辅位：同辈团队台面帮腔造势）→ 终于天梁化禄（靠老本余荫、医疗宗教服务、品牌庇荫或长线资产回血）。" },
+    { name:"癸", wx:"水", nature:"阴水冬末暗流", luStar:"破军", quanStar:"巨门", keStar:"太阴", jiStar:"贪狼", luB:0, yangB:1, tuoB:11,
+      chain:"起于贪狼化忌（旧赛道欲望填不满、多线消耗却落空的焦渴）→ 巨门化权（暗处抓死专业话语权、说话一锤定音）→ 太阴化科（留足温和体面与家庭账面缓冲）→ 终于破军化禄（干脆砸碎旧摊子，在大破大立的换代升级里抢到头啖汤）。" }
+  ];
+
+  var SHORT_STAR = {
+    "紫微":"紫","天机":"机","太阳":"阳","武曲":"武","天同":"同","廉贞":"廉",
+    "天府":"府","太阴":"阴","贪狼":"贪","巨门":"巨","天相":"相","天梁":"梁","七杀":"杀","破军":"破"
+  };
+  var BRIGHT_MAP = {
+    "紫微": ["旺","旺","得","旺","庙","庙","旺","旺","得","旺","平","庙"],
+    "天机": ["得","旺","利","平","庙","陷","得","旺","利","平","庙","陷"],
+    "太阳": ["旺","庙","旺","旺","旺","得","得","平","不","陷","陷","不"],
+    "武曲": ["得","利","庙","平","旺","庙","得","利","庙","平","旺","庙"],
+    "天同": ["利","平","平","庙","陷","不","旺","平","平","庙","旺","不"],
+    "廉贞": ["庙","平","利","陷","平","利","庙","平","利","陷","平","利"],
+    "天府": ["庙","得","庙","得","旺","庙","得","旺","庙","得","庙","庙"],
+    "太阴": ["旺","陷","陷","陷","不","不","利","旺","旺","庙","庙","庙"],
+    "贪狼": ["平","利","庙","陷","旺","庙","平","利","庙","陷","旺","庙"],
+    "巨门": ["庙","庙","陷","旺","旺","不","庙","庙","陷","旺","旺","不"],
+    "天相": ["庙","陷","得","得","庙","得","庙","陷","得","得","庙","庙"],
+    "天梁": ["庙","庙","庙","陷","庙","旺","陷","得","庙","陷","庙","旺"],
+    "七杀": ["庙","旺","庙","平","旺","庙","庙","旺","庙","平","旺","庙"],
+    "破军": ["得","陷","旺","平","庙","旺","得","陷","旺","平","庙","旺"]
+  };
+
+  // 六十星系核心性质速查表（按主星组合与对宫关系提炼）
+  var STAR_DNA = {
+    "紫微": "孤高帝星（仰面朝斗），对拱贪狼解孤，极看重排面与团队辅佐，三方廉府武相怕煞忌。",
+    "紫微+破军": "皇帝亲率敢死队（无吉凶恶胥吏），大破大立不按旧规，极需后方财库兜底，看对宫天相印章。",
+    "紫微+天府": "双帝同临，面子里子全要，格局端重但若无禄存辅弼易眼高手低、内心拉扯。",
+    "紫微+贪狼": "极居卯酉桃花帝王，欲望多、点子活、懂交际排面，喜专业百工或跨界拓展。",
+    "紫微+天相": "造反之局（帝王捧印），平时守序体面，一旦逢煞忌入墓库则极想推翻旧主自己定规。",
+    "天机": "灵动阴木小灌木（子午脆弱郭嘉/丑未天才赌徒/巳亥花美男），脑快善算多变，逢羊防急变擦撞与脊椎劳损。",
+    "天机+太阴": "机月同梁聪慧奶娃，在四马地边跑动边动脑，细腻精算、重人缘与稳健现金。",
+    "天机+巨门": "机巨评论家，才华高、逻辑尖锐但多疑爱挑刺，最防一张巧嘴无心把人得罪光。",
+    "天机+天梁": "善谈兵的智多星参谋，一个善算一个老成，孤刑偏清高，点子极多但落地需推力。",
+    "太阳": "发光发热照顾人之星（旺位博爱争牌面、陷位默默付出反背劳碌），重名声与公开话语权，留心眼目心火。",
+    "太阳+太阴": "日月同宫一明一暗交替，天生多变动或双轨跨界；逢太阴得禄反善敛虚名为实利家底。",
+    "太阳+巨门": "异族外语与传播明灯，在四马地对外能言善道、内心藏巨门不安，防争对错惹口舌。",
+    "太阳+天梁": "日照天门/清高招牌，最重羽毛口碑、公益教导与正规秩序，不屑暗箱小动作。",
+    "武曲": "刚毅求财阴金（百工技术硬实力），对拱贪狼能赚能花，讲效率重现款，嫌拖泥带水。",
+    "武曲+天相": "刚金配印章，做事按章算账极实在，但逢煞忌易起财务契约纠纷。",
+    "武曲+七杀": "双金刚猛（逢擎羊为因财持刀），赚钱执行力狠辣果断，忌孤注一掷硬碰硬。",
+    "武曲+贪狼": "丑未百工之人（不发少年时），没见煞时稳重蓄力，一见墓库羊陀立刻打破平静大动搞钱。",
+    "武曲+破军": "刚金配先锋破耗，敢砸锅卖铁拼新局或为浪漫买单，必须锁死预算防财来财去。",
+    "武曲+天府": "第一财星加第一财库，土生金步步为营，铁桶式攒钱守财底盘。",
+    "天同": "赤子福星阳水（博学温和爱享乐），对拱太阴/天梁/巨门各异，最讨厌陀罗同宫磨掉松弛感。",
+    "天同+巨门": "被关进墓库大黑屋的小孩，敏感多思易闹情绪别扭，越没安全感越容易拧着脾气。",
+    "天同+天梁": "小孩外表藏老灵魂（遇难呈祥），聪明博学看得开，但三方会机巨日月其实变动不少。",
+    "天同+太阴": "双水柔和（子宫水澄桂萼），人缘极佳、重生活质感与温和攒粮，得禄权则既有甜头又有主见。",
+    "廉贞": "自律囚笼里的外交交际花（阴火），长于公关周旋与精密规则，压抑过头逢忌煞易爆反弹。",
+    "廉贞+天府": "天府放大器，外柔内刚重体面，天府土稳稳管住廉贞火，喜在熟悉领地安稳掌盘。",
+    "廉贞+贪狼": "街头艺术家（双桃花），多才多艺善交际、商业嗅觉活，巳亥位极易逢陀罗陷入人情利益慢磨。",
+    "廉贞+天相": "宰相印章压廉火（午位逢羊忌为刑忌夹印，子位水泄羊力大减），极重合规条文与契约边界。",
+    "廉贞+七杀": "自定规矩的猛将（古称路上埋尸），阴火配阴金攻坚力极猛，忌刚愎自用与外伤擦撞。",
+    "廉贞+破军": "火水激荡的革新派，不破不立、做事极具狼性与颠覆感，防契约官非与大进大出。",
+    "天府": "南斗禄库王爷（阳土制煞），稳重有城府算盘，平时略懒散保守，见单颗擎羊反添果断狼性。",
+    "太阴": "温柔月亮阴水（财星/田宅家底/女性），旺位月朗天门从容聚财，陷位敏感缺安全感，回利常慢半拍。",
+    "贪狼": "阳木事业心加阴水桃花欲（解厄交际高手），善抓风口人脉，多用阳木拼专业则发、溺于阴水应酬则耗。",
+    "巨门": "暗曜阴水（石中隐玉或暗处研究），目光犀利、善抓漏洞，没安全感时易化为挑刺口舌与多疑。",
+    "天相": "宰相印章阳水（逢相看府），重契约规范与协调体面，未位土火困水，逢羊忌必审印章合同防官非。",
+    "天梁": "阳土老人/医药庇荫星（能制煞化暴），清高重原则，好为人师，逢羊多应快刀决断或筋骨小恙。",
+    "七杀": "边疆大将（阴金带火），独立果决、抗压极强，说干就干绝不啰嗦，守现金位则砍开支铁面无私。",
+    "破军": "先锋敢死队（子息耗星），专为推翻旧局打头阵，大进大出，必须配禄存或天府田宅锁粮。"
+  };
+
+  function getBrightness(star, bIdx) {
+    var arr = BRIGHT_MAP[star];
+    return arr ? (arr[(bIdx - 2 + 12) % 12] || "") : "";
+  }
+  function buildGridStars(zwIdx) {
+    var g = [[],[],[],[],[],[],[],[],[],[],[],[]];
+    function put(i, s) { g[(i + 120) % 12].push(s); }
+    put(zwIdx, "紫微"); put(zwIdx - 1, "天机"); put(zwIdx - 3, "太阳");
+    put(zwIdx - 4, "武曲"); put(zwIdx - 5, "天同"); put(zwIdx + 4, "廉贞");
+    var tf = (4 - zwIdx + 12) % 12;
+    put(tf, "天府"); put(tf + 1, "太阴"); put(tf + 2, "贪狼"); put(tf + 3, "巨门");
+    put(tf + 4, "天相"); put(tf + 5, "天梁"); put(tf + 6, "七杀"); put(tf + 10, "破军");
+    return g;
+  }
+
+  // 天地干支五行生克一句话气机自动推算（流年干支天地生克法）
+  var WX_GEN = {"木":"火", "火":"土", "土":"金", "金":"水", "水":"木"};
+  var WX_KE = {"木":"土", "土":"水", "水":"火", "火":"金", "金":"木"};
+  function describeGanZhi(stemObj, bIdx) {
+    if (bIdx === -1) {
+      return stemObj.name + "干单轨练习（" + stemObj.nature + "）：四化【" +
+        stemObj.luStar + "禄·" + stemObj.quanStar + "权·" + stemObj.keStar + "科·" + stemObj.jiStar + "忌】｜" +
+        BRANCHES[stemObj.luB] + "禄·" + BRANCHES[stemObj.yangB] + "羊·" + BRANCHES[stemObj.tuoB] + "陀";
+    }
+    var sWx = stemObj.wx;
+    var bWx = BRANCH_WX_GROUP[bIdx];
+    var rel = "";
+    if (sWx === bWx) rel = "天地同气共振，心气与地面环境同频放大";
+    else if (WX_GEN[sWx] === bWx) rel = "天干生地支（上" + stemObj.name + sWx + "生下" + BRANCHES[bIdx] + BRANCH_WX[bIdx] + "），天时风向持续烘烤催化地面现实";
+    else if (WX_GEN[bWx] === sWx) rel = "地支生天干（下" + BRANCHES[bIdx] + BRANCH_WX[bIdx] + "生上" + stemObj.name + sWx + "），地面物质现实倒逼人心制度转向";
+    else if (WX_KE[sWx] === bWx) rel = "天干克地支（上" + sWx + "制下" + BRANCH_WX[bIdx] + "），顶层风向强力压制改造地面旧局";
+    else rel = "地支克天干（下" + BRANCH_WX[bIdx] + "逆克上" + sWx + "），地面现实阻力顶着上层预期拉锯";
+    return stemObj.name + BRANCHES[bIdx] + "年（" + stemObj.nature + "）：" + rel;
+  }
+
+  var DINGWEI_BESPOKE = [
+    {
+      zw: 0,
+      shortWei: "同巨",
+      badge: "未宫权忌羊同度",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "同权+巨忌+羊",
+        lead: "天同化权、巨门化忌与流年擎羊三颗硬筹码全撞进未宫燥土，越发慌越要硬撑主见。",
+        s1: "本盘未宫坐<strong>天同 + 巨门</strong>，原本就像把赤子天同关进巨门黑屋，敏感多思。2027 年未宫火土生旺擎羊金，又把丁干的<mark>巨门化忌（失安）与天同化权（争主见）全叠在同一格</mark>：巨门阴水在燥土里被烤得焦躁没底，天同权偏不肯服软，擎羊直接把这份别扭推成带刺的自卫反击。",
+        s2: "对宫丑位（流迁）为空宫借本宫同巨，向外没有现成靠山可躲；三合流财卯宫为空宫（无煞阻断时借酉宫太阳天梁，靠专业口碑与照顾服务进财），真正的解药在三合流官亥宫<strong>天机化科</strong>（水生木乘旺），工作台面上靠严密逻辑与方案露脸，能把命宫的蛮火导流成专业产出。",
+        s3: "未宫流命与隔壁午宫流兄（<strong>贪狼 + 禄存</strong>）地支六合暗合。表面上你在前线紧绷硬扛，台面下其实暗合着一笔很活络的业务现金池与熟人资源，底牌并不空。",
+        rows: [
+          ["叠本命命迁", "今年个性棱角全开，极易因一句话不对付就改道掀桌；通勤出行戒抢道急躁。"],
+          ["叠本命夫官", "职场争主导权火药味浓；感情里嘴硬心虚，忌拿分手辞职当气话试探。"],
+          ["叠本命财福", "总觉得钱不够花而焦虑折腾，忌赌气式加仓，宜收稳当的专业顾问费。"],
+          ["叠本命子田", "家里气氛偏燥，装修搬迁或长辈同住琐事易起争执；严禁新绑一家人式合伙。"],
+          ["叠本命父疾", "重点防肠胃痉挛、咽喉支气管发炎或拔牙微创；对上级客户忌正面顶牛。"],
+          ["叠本命兄仆", "合伙人或核心同辈脾气急、要权又要利，合作条件必须事前白纸黑字。"]
+        ]
+      },
+      tuo: {
+        sub: "太阴禄+陀罗",
+        lead: "太阴在巳火地化禄成水火既济，撞上流陀变成“嘴上磨叽拧巴、手里真给实利”。",
+        s1: "巳宫（流夫）坐<strong>太阴化禄 + 陀罗</strong>。按地支五行与星情联动分析这格：太阴阴水落巳火地原本落陷无力，一旦化禄反而水火既济；只是同宫丁干陀罗在巳火里受炼，伴侣或一对一搭档绝不会痛痛快快一步到位，而是心里急、嘴上磨、行动慢半拍，但最后给你的钱和照顾都是实打实的。",
+        s2: "对宫亥官<strong>天机化科</strong>与本宫太阴化禄构成「科禄相照」，伴侣或深度合作方磨出来的方案直接利好你的事业名声；三合酉福太阳天梁稳住精神底线，丑迁空宫借入未宫权忌则提醒异地签约多留耐心。",
+        s3: "巳与申地支六合，流夫巳宫（太阴禄+陀）台面下暗合流父申宫（<strong>武曲天相 + 红鸾</strong>）。这意味着感情承诺或商业合作只要走正规契约、长辈见证或官方流程（武相红鸾），磨蹭反而能磨成铁板钉钉的好合同。",
+        rows: [
+          ["叠本命命迁", "自己今年做事偏谨慎慢热，边犹豫边把钱攒下（太阴禄晚 30% 到账）。"],
+          ["叠本命夫官", "伴侣或搭档虽爱挑小毛病磨进度，却是你今年真正的财神与后盾。"],
+          ["叠本命财福", "回款周期拉长、尾款磨人，但坏账率低，下半年集中落袋。"],
+          ["叠本命子田", "买房租房或家装议价拉锯久，越磨越能拿到划算条款。"],
+          ["叠本命父疾", "留意内分泌、湿气代谢或眼目疲劳等慢毛病，宜慢调不宜猛药。"],
+          ["叠本命兄仆", "女性老友或精细型伙伴合作黏度高，给足耐心就能长线分钱。"]
+        ]
+      },
+      lu: {
+        sub: "贪狼+禄存",
+        lead: "午火木火通明喂旺贪狼事业木，再抱紧丁干禄存，是全盘最活络的现金造血机。",
+        s1: "午宫（流兄·现金位）坐<strong>贪狼 + 禄存</strong>。贪狼阳木入午火成木火通明，主拼事业与高情商交际；丁火建禄在午，火生禄存土，这笔现金底子厚且来路活，即使左右被巳陀、未羊夹住，也是“捂紧口袋精准投向业务交际”，绝非死水。",
+        s2: "对宫子仆<strong>紫微</strong>帝星朝拱，三合寅疾破军（配天喜）、戌田七杀，构成杀破狼全会午禄的格局：外部大客户层次高（子仆紫微），资金周转节奏快、敢在关键节点砸钱换市场空间。",
+        s3: "午与未六合暗合，这笔「贪狼+禄存」的活钱在台面下直接输血给未宫流命（同权巨忌+羊）！每当流命陷入焦虑内耗时，看看午宫厚实的业务现金流和老熟客，心就能定下一大半。",
+        rows: [
+          ["叠本命命迁", "个人公关手腕与搞钱嗅觉极灵，手头随时留有充裕机动资金。"],
+          ["叠本命夫官", "主业现金回流快，靠多线业务拓展与人脉撮合拿高提成。"],
+          ["叠本命财福", "正财之外常有熟人介绍的增量肥单，羊陀夹禄帮你管住乱花钱的手。"],
+          ["叠本命子田", "家庭现金储备上台阶，适合提前备足房贷与刚性备用金。"],
+          ["叠本命父疾", "应酬饭局偏多（贪狼禄存会天喜），注意控糖控酒护肝胃。"],
+          ["叠本命兄仆", "身边核心业务伙伴极能搞钱，抓大放小就能一起把蛋糕做大。"]
+        ]
+      },
+      sihua: {
+        sub: "权忌同命·科禄夫官",
+        lead: "痛点与发力全挤在流命未羊，破题与回补整齐落在夫官线（亥官机科 ↔ 巳夫阴禄）。",
+        s1: "<strong>起点 · 巨门化忌（未宫流命，撞天同权+擎羊）：</strong>不安源头就在自己身上，总觉得局面失控、别人不懂自己，冲照丑宫流迁，导致一出门就带着防御刺。",
+        s2: "<strong>硬撑与破题 · 天同化权（未宫流命）& 天机化科（亥宫流官）：</strong>天同权叠在忌羊里容易变成情绪化拍板；真正的救星是三合亥官的<strong>天机化科</strong>，把嘴上争辩改成拿数据、流程和专业作品说话，立刻化戾气为口碑。",
+        s3: "<strong>回补出口 · 太阴化禄（巳宫流夫，撞陀罗）：</strong>禄随忌走，最终填平你流命巨门忌安全感缺口的，是巳宫流夫的<strong>太阴化禄</strong>（配午兄贪狼禄存暗合）。伴侣的体贴家底或一对一长约客户的慢回款，会在秋冬把账面和心气一起填实。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘<strong>头号主戏码在「未命（权+忌+羊）」与「夫官线（机科照阴禄陀）」的切换</strong>：只要忍住自己当场发作的脾气，交给专业方案（亥官机科）和长线搭档（巳夫阴禄）去慢磨，年底现金池（午禄）与事业名声双丰收。"
+      }
+    },
+    {
+      zw: 1,
+      shortWei: "天相",
+      badge: "单星坐羊 · 契约重刻",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "天相+擎羊",
+        lead: "土火困水里的宰相被架上燥土羊刃，对拱紫破逼着重刻规矩印章、切清模糊旧账。",
+        s1: "本盘（紫微在丑基本盘）未宫坐<strong>天相</strong>。按传统星情要义，天相阳水在丑位水土相合，在未宫则是<strong>「土火困水」</strong>，2027 再踩进一把未土生旺的<strong>流年擎羊</strong>。宰相化气为印，原本爱协调讲人情，被燥土羊刃一逼，今年绝不能再替模糊旧账和稀泥，必须亲手重划规则、重签条款；同时天相逢羊也是标准的契约风控信号，盖章落笔须防条文疏漏招惹官非。",
+        s2: "对宫丑迁<strong>紫微破军</strong>正面催动大环境洗牌，老惯例兜不住了；三合流财卯宫<strong>天府</strong>稳守财库（「逢相看府」，天府得地保证了重立规矩的底气是为了护住真金白银毛利），流官亥宫为空宫（原盘借巳宫廉贪；若个人盘亥宫坐文曲/四煞则阻断借星，工作重在内部规范而非盲目铺摊）。",
+        s3: "未宫流命与隔壁午宫流兄（<strong>巨门化忌 + 禄存</strong>）地支六合暗合！这就是整张盘最妙的咬合：你在台面上重签的每一份协议、砍掉的每一单低毛利业务（未命天相+羊），台面下都直接绑着现金位（午兄）的活钱安全与账期谈判。",
+        rows: [
+          ["叠本命子田", "家庭资产、不动产或内部制度重立新规，适合清理积压旧账、审订长期合同，留意居家器物磕碰。"],
+          ["叠本命命迁", "个人行事作风转硬朗，不再替他人背口头烂账；外出签约逐字核对违约条款。"],
+          ["叠本命夫官", "职场权责与合作架构正式切割重签，一切按章办事；伴侣相处少拿条条框框压人。"],
+          ["叠本命财福", "财务风控大幅收紧，果断砍掉不赚钱的冲量单，死守天府财库毛利红线。"],
+          ["叠本命父疾", "严查税务、银行授信与商标牌照合规；身体留心泌尿皮肤代谢或小擦伤。"],
+          ["叠本命兄仆", "与上下游老熟人、旧合伙关系明算账，口头人情全部落纸签章。"]
+        ]
+      },
+      tuo: {
+        sub: "廉贞贪狼+陀",
+        lead: "街头艺术家廉贪在巳火地缠上陀罗，一对一合作与感情关系里既讲情面又反复磨账。",
+        s1: "巳宫（流夫）坐<strong>廉贞 + 贪狼 + 陀罗</strong>。星系赋文要义点过「巳亥廉贪最易进陀罗」：巳宫火地助旺廉贞阴火，烧着贪狼欲望木再烤着陀罗金。放在流年夫妻宫（兼看一对一深度业务绑定），代表合作方或伴侣诉求多、心思活，想快刀谈拢却总在人情面子与现实利益之间反复拉扯磨蹭。",
+        s2: "对宫亥官空宫受本宫廉贪投射，工作上交际应酬与多线沟通少不了；三合丑迁<strong>紫微破军</strong>想大刀阔斧改、酉福<strong>武曲七杀</strong>算钱又极硬朗（因财持刀底色），夹着巳夫这颗陀罗，提醒合作千万别抹不开面子留糊涂账。",
+        s3: "巳与申六合暗合，流夫巳宫（廉贪+陀）台面下暗合流父申宫（<strong>天同化权 + 天梁 + 红鸾</strong>）！这意味着再难磨的合作条款或家庭协商，只要搬出正规机构标准、银行规则或长辈贵人（申父同梁权+鸾）作见证，拧巴劲就能顺顺当当化开。",
+        rows: [
+          ["叠本命父疾", "与长辈、上级机构或历史遗留文书往来需耐心慢磨，把合规细节理清比急催更有效。"],
+          ["叠本命命迁", "面对外界诱惑容易犹豫拉扯，戒掉拖延症、定了边界就别回头反悔。"],
+          ["叠本命夫官", "伴侣沟通或核心客户谈判周期拉长，少纠结情绪细节，抓大方向即可。"],
+          ["叠本命财福", "防为面子人情或兴趣爱好慢性漏财，笔笔开销设好上限。"],
+          ["叠本命子田", "租约续签、档口场地交接或家里老物件清理容易拖泥带水，宜定死截止日。"],
+          ["叠本命兄仆", "应酬圈热闹但兑现慢，别把酒桌客套话当成真订单。"]
+        ]
+      },
+      lu: {
+        sub: "巨门忌+禄存",
+        lead: "巨门化忌与丁干禄存同坐午宫现金位，又被巳陀未羊夹住：账上有活钱，笔笔都要过筛子。",
+        s1: "午宫（流兄·现金位）是这张盘的胜负手：<strong>巨门化忌 + 禄存</strong>同宫，左右还被巳陀、未羊夹成「羊陀夹忌带禄存」！千万别见忌就喊断粮，午火生禄存土，账上真金白银的流水底子是在的；巨门化忌加羊陀夹，体现为<mark>临近账期或贷款节点时危机感极强，把每一分现金捂在手里反复核对</mark>，绝不肯乱批一笔糊涂钱。",
+        s2: "对宫子仆坐<strong>天机化科</strong>正面照入午兄！巨门忌冲天机科，在供应链、客户对账或同行往来上虽然容易话说得太直、算得太细起小摩擦，但天机化科恰好给你配了最趁手的数字化台账与精算工具；三合戌田太阳、寅疾空宫借申父同梁化权，资金大盘有正规体系护航。",
+        s3: "午与未六合暗合，午兄「巨门忌+禄存」与未命「天相+擎羊」纸对折紧贴：手头现金越紧盯（午宫），越倒逼你把合同条款和毛利红线刻死（未宫），两宫互为因果、互相保护。",
+        rows: [
+          ["叠本命财福", "精神上危机感强、夜间爱反复算细账，但禄存坐守代表手头现金池充裕，周转底气稳固。"],
+          ["叠本命命迁", "说话直来直去但兜里有粮，谈钱不虚，只需注意商务措辞别太冲。"],
+          ["叠本命夫官", "主业流水稳中有进，但合同回款条款扯皮多，需专人盯应收账款。"],
+          ["叠本命财福", "最适合做毛利提纯与现金流蓄水的一年，捂紧钱袋子就是赢。"],
+          ["叠本命子田", "适合归拢家庭备用金、置换优化房贷经营贷结构，防因钱跟家人拌嘴。"],
+          ["叠本命兄仆", "与主力供应商或渠道商边谈账期边长期合作，明算账反而谁也不亏。"]
+        ]
+      },
+      sihua: {
+        sub: "午兄忌禄·辰子阴禄",
+        lead: "午兄现金位巨门忌配禄存逼出精细风控，申父同权红鸾接通机构贵人，辰子太阴禄慢工回补。",
+        s1: "<strong>起点 · 巨门化忌（午宫流兄，同坐禄存，冲子宫流仆天机科）：</strong>全年焦虑点集中在现金流周转、上下游账期与沟通直爽带来的口舌上；因同坐禄存，属“有粮但紧绷精算”，非实质破产亏空。",
+        s2: "<strong>硬撑与破题 · 天同化权（申宫流父+红鸾）& 天机化科（子宫流仆）：</strong>面对机构审批、资质认证或大平台（申父），天同化权配天梁红鸾代表只要主动递交规范材料，就能温和拿稳话语权与贵人绿灯；面对上下游客户（子仆），用天机化科的清晰报表和数据系统替代口头争辩。",
+        s3: "<strong>回补出口 · 太阴化禄（辰宫流子）：</strong>禄随忌走，辰宫流子的<strong>太阴化禄</strong>把前中期精细控盘省下来的利润慢慢攒厚（若个人本命或田宅恰在辰宫，这笔流年太阴禄便直接回补自身根基与家底，下半年踏实感显著回升）。",
+        s4: "<strong>四声部合拢定调：</strong>这张盘 2027 年就干三件具体事：<strong>① 未命天相+羊重签清晰契约、切清含糊旧账；② 午兄巨忌+禄存配子仆机科捂紧现金池、理清规范账目；③ 借申父同权+红鸾顺畅对接机构资质与前辈贵人，入秋坐收辰宫太阴禄回补。</strong>"
+      }
+    },
+    {
+      zw: 2,
+      shortWei: "天梁",
+      badge: "厚土制羊 · 巳夫忌陀",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "天梁+擎羊",
+        lead: "阳土老人星坐进未宫本家厚土，把燥土羊刃压成硬朗原则，外头名利顺遂。",
+        s1: "本盘未宫坐<strong>天梁</strong>。按地支五行与星情联动分析这格：天梁属阳土，落入未宫火土是厚土叠厚土，稳如磐石，且天梁天生能制煞化暴戾。流年<strong>擎羊</strong>踩进来虽受土生旺，但在天梁老长官手里不会变成失控乱砍，而是显化为<strong>行事果决、专业原则极硬、敢在乱局里挑大梁拍板</strong>，唯一小毛病是说话太像教导主任容易噎人。",
+        s2: "三方四正极其漂亮：对宫丑迁<strong>天机化科</strong>照命（在外聪明露脸、有专业名声），三合流财卯宫<strong>太阴化禄</strong>（正财细水长流落袋），流官亥宫太阳（默默照顾全局）。单看命财迁铁三角，名与利都拿得稳稳当当。",
+        s3: "未宫流命与隔壁午宫流兄（<strong>廉贞天相 + 禄存</strong>）六合暗合。午火压住廉贞，禄存喂饱天相印章，台面下有一笔非常守规矩、讲契约的厚实流动资金做你的底气。",
+        rows: [
+          ["叠本命命迁", "专业权威感大增、易得前辈重用出名，但忌好为人师；日常护好颈椎腰椎。"],
+          ["叠本命夫官", "职场能接疑难硬活、靠技术口碑立威；在家里切忌拿领导口吻训伴侣。"],
+          ["叠本命财福", "正财稳步增长，极利顾问、医疗健康、教育或成熟技术服务变现。"],
+          ["叠本命子田", "家中大事或老宅修缮由你拍板定音，干脆利落，少跟晚辈计较细枝末节。"],
+          ["叠本命父疾", "纵有小恙也能遇良医快刀解决（天梁医药星制羊），留心筋骨劳损与燥热上火。"],
+          ["叠本命兄仆", "身边有资深守规矩的伙伴帮衬，只要你不端架子就能顺畅分利。"]
+        ]
+      },
+      tuo: {
+        sub: "巨门忌+陀罗",
+        lead: "全盘最大暗礁锁在巳宫流夫：巨门化忌撞上火炼陀罗，感情或核心搭档最防冷战翻旧账。",
+        s1: "把视线移到顶行最左格巳宫（流夫）：这里同时塞进了丁干痛点<strong>巨门化忌</strong>与流年<strong>陀罗</strong>！巨门忌是多疑不安、话到嘴边变刺，陀罗在巳火里又是烧得心焦却迈不动腿的死缠。任凭你在外头天梁+机科+阴禄多风光，回到一对一亲密关系或深度绑定的合作方跟前，极易陷入<mark>“有话不直说、憋着翻旧账、冷战磨半天”</mark>的泥潭。",
+        s2: "巳夫「巨门忌+陀罗」正面直冲对宫亥官落陷太阳！一旦伴侣闹僵或核心搭档扯皮，负面情绪会直接冲进你的工作现场让你分心疲惫；好在三合丑迁<strong>天机化科</strong>、酉福<strong>天同化权</strong>，只要肯主动理顺逻辑、给自己定下不纠缠的情绪边界，就能止住蔓延。",
+        s3: "巳与申六合暗合，流夫巳宫暗合流父申宫（<strong>七杀 + 红鸾</strong>）。外界上级或大客户的推进节奏其实很快很硬朗（七杀红鸾），容不得你在私下关系里长期内耗拖延。",
+        rows: [
+          ["叠本命命迁", "心里容易藏闷气钻牛角尖，忌把陈年旧怨翻出来折磨自己。"],
+          ["叠本命夫官", "感情与一对一合伙头号预警位！忌冷暴力与猜忌查岗，工作签约防条款暗坑。"],
+          ["叠本命财福", "防因伴侣或合作方口舌纠纷拖慢回款，账目公开透明可破疑心。"],
+          ["叠本命子田", "家里气氛易陷入沉默冷气压，多开窗亮灯、少在卧室谈工作是非。"],
+          ["叠本命父疾", "闷气郁结易伤肠胃消化、咽喉与睡眠，有话摊开写清楚别憋着。"],
+          ["叠本命兄仆", "与搭档有分歧立刻摆上桌面按合同办，拖成陀罗烂账最耗神。"]
+        ]
+      },
+      lu: {
+        sub: "廉贞天相+禄存",
+        lead: "禄存坐进午宫把廉相喂成守规矩的合规现金池，稳稳护住不犯险。",
+        s1: "午宫（流兄·现金位）坐<strong>廉贞 + 天相 + 禄存</strong>。平时大家怕午位廉相逢羊成刑忌夹印，但丁未年午宫坐的是<strong>禄存</strong>（羊去了隔壁未宫）！按地支五行与星情联动分析：禄存同宫会让廉贞变得很有底线、天相印章更守规矩。这笔活钱干干净净、合规稳健。",
+        s2: "对宫子仆破军想冲新路子，三合寅疾<strong>紫微天府</strong>（配天喜）、戌田<strong>武曲</strong>，全是大号财官星拱卫午宫禄存！代表你的资金池既有正规大体系背书，又有硬通货家底支撑，羊陀左右夹着反而帮你看紧了钱包。",
+        s3: "午与未六合暗合，这笔守规矩的「廉相+禄存」现金池直接暗合支撑未命「天梁+擎羊」，让你在外立专业规矩时腰杆极硬，完全不必为五斗米折腰。",
+        rows: [
+          ["叠本命命迁", "用钱极有分寸底线，靠合规信誉就能攒下厚实活钱。"],
+          ["叠本命夫官", "主业资金链健康规范，适合接大机构、长周期正规订单。"],
+          ["叠本命财福", "正财蓄水池极稳，定存、国债或稳健经营现金流表现优异。"],
+          ["叠本命子田", "家庭账目井井有条，房产与大宗资产安全边际高。"],
+          ["叠本命父疾", "身心底气足，舍得为正规体检与高品质生活做合理预算。"],
+          ["叠本命兄仆", "核心财务搭档或老友重诺守信，按章分账零扯皮。"]
+        ]
+      },
+      sihua: {
+        sub: "巳夫忌陀·卯财阴禄",
+        lead: "外圈命财迁科禄双美，内圈巳夫巨门忌撞陀罗：把讲道理留在外面，把太阴禄花回枕边。",
+        s1: "<strong>起点 · 巨门化忌（巳宫流夫，撞流年陀罗，冲亥官太阳）：</strong>全盘唯一的焦虑黑洞就在流年夫妻宫（亲密关系与一对一深度合作），越猜忌越冷战，还容易冲散亥官的工作精力。",
+        s2: "<strong>硬撑与破题 · 天同化权（酉宫流福）& 天机化科（丑宫流迁）：</strong>福德天同化权让你内心其实很有主见、不愿再委曲求全；丑迁天机化科则让你一走出门就有极佳的专业头脑与公开口碑。",
+        s3: "<strong>回补出口 · 太阴化禄（卯宫流财）：</strong>禄随忌走！拿什么去填流夫巳宫「巨门忌+陀罗」那个没安全感的坑？就拿流财卯宫赚回来的<strong>太阴化禄</strong>去补：少跟伴侣或搭档讲冷冰冰的大道理（天梁羊的毛病），直接把赚来的钱花在共同生活品质、居家礼物或让利分润上，真金白银最暖人心。",
+        s4: "<strong>四声部合拢定调：</strong>这张盘明年<strong>对外尽管亮专业名声赚钱（未命天梁羊 + 丑迁机科 + 卯财阴禄 + 午兄廉相禄存），对内严防巳夫「巨门忌+陀罗」后院冷战</strong>；花钱暖人、不争口舌输赢，全年就顺到底了。"
+      }
+    },
+    {
+      zw: 3,
+      shortWei: "廉杀",
+      badge: "双星刚猛 · 寅疾禄科",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "廉贞+七杀+羊",
+        lead: "廉贞火生未燥土、燥土再生七杀金与擎羊金，两把热刀并肩冲阵，攻坚极猛但最忌伤身。",
+        s1: "本盘未宫坐<strong>廉贞 + 七杀</strong>。星系赋文要义写得很透：廉杀同位不是横死路边，而是“规矩我自己定、拼起来不管不顾”。2027 丁未年，廉贞阴火生旺未宫燥土，燥土反手生旺七杀阴金与<strong>流年擎羊</strong>，火烤双刀，执行力和破关狠劲在 12 盘里顶到天花板，最怕刚愎自用、拿肉身和脾气硬撞南墙。",
+        s2: "对宫丑迁<strong>天府</strong>原本想拉住你稳重行事，三合流财卯宫<strong>紫微贪狼</strong>（赚钱路子活、花钱爱排面）、流官亥宫<strong>武曲破军</strong>（工作拼命三郎、不留退路）。整组命财官全是强攻型大星，极利砍掉烂摊子做硬核业务突围，但也最容易用力过猛导致预算超支或擦撞见血。",
+        s3: "好在未宫流命六合暗合隔壁午宫流兄（<strong>天梁 + 禄存</strong>）！前线廉杀羊在拼命冲杀，台面下有一位稳重的天梁老人家抱着禄存现金池替你压阵兜底，关键时刻听老前辈或财务红线一句劝就能避险。",
+        rows: [
+          ["叠本命命迁", "行动力爆表、说干就干，但肝火旺易急躁；行车、运动与用刀用火严防外伤见血。"],
+          ["叠本命夫官", "职场适合带队打硬仗清旧障；感情里切忌霸道命令口气，防争执伤和气。"],
+          ["叠本命财福", "敢拼敢赚也极敢为面子砸钱（卯财紫贪），大额投资先设死止损线。"],
+          ["叠本命子田", "严禁搞不分你我的绑死合伙；居家若有拆改施工，安全防护必须置顶。"],
+          ["叠本命父疾", "头号健康警戒位！防血压心血管波动、急性发炎或微创小刀伤，年初宜主动洗牙体检应象。"],
+          ["叠本命兄仆", "团队狼性足但脾气冲，防因分红权责把得力干将怼走。"]
+        ]
+      },
+      tuo: {
+        sub: "天相+陀罗",
+        lead: "印章星天相在巳火地缠上陀罗，前线工作想猛冲，合同盖章与搭档磨合偏偏慢半拍。",
+        s1: "巳宫（流夫）坐<strong>天相 + 陀罗</strong>。天相阳水落进巳火地本就受烤，再缠上一颗火炼陀罗（《09-天府》笔记特别提醒天相怕汇陀罗）：在伴侣相处或一对一签约合作上，最容易出现“条款翻来覆去改、章就是迟迟盖不下来”的黏糊感。",
+        s2: "看对宫就知道为什么拧巴：对宫亥官是<strong>武曲破军</strong>（恨不得今天立项明天就干完），本宫巳夫却是<strong>天相陀罗</strong>（非得按规矩一条条磨细节）；三合丑迁天府、酉福空宫借卯财紫贪，其实这颗陀罗是在强行帮武破踩刹车，磨慢一点反而少踩合同大坑。",
+        s3: "巳与申六合暗合，流夫巳宫（天相+陀）暗合流父申宫（空宫坐红鸾，顺畅借来寅宫的<strong>天机化科 + 太阴化禄</strong>）！合同卡壳或伴侣别扭时，请有资质的专业第三方、律师或长辈贵人（申父红鸾借科禄）出面协调，一下就能顺过关。",
+        rows: [
+          ["叠本命命迁", "表面风风火火，遇到签字承诺大事反而反复犹豫，定好标准流程别内耗。"],
+          ["叠本命夫官", "伴侣或核心搭档行事偏保守慢热，别用武破的急脾气硬催对方。"],
+          ["叠本命财福", "契约类回款审批流程慢，提前留出账期缓冲。"],
+          ["叠本命子田", "房产过户、租约协议或物业手续易拖延，文件提前备齐双份。"],
+          ["叠本命父疾", "防皮肤湿疹、泌尿代谢偏慢或慢性筋膜紧绷。"],
+          ["叠本命兄仆", "与合作方磨合同虽久，但磨定之后履约稳定性高。"]
+        ]
+      },
+      lu: {
+        sub: "天梁+禄存",
+        lead: "午位庙旺天梁抱紧禄存，三合又拱入机科阴禄成双禄交驰，后方粮草极厚。",
+        s1: "午宫（流兄·现金位）坐<strong>天梁 + 禄存</strong>。午宫是天梁庙旺福厚之位，抱住丁干禄存（天梁带禄常主长辈余荫、老本回馈或稳健保障金），虽被巳陀未羊夹住，反而把这笔钱锁成了谁也撬不动的压舱石。",
+        s2: "三合更是神来之笔：寅疾坐<strong>天机化科 + 太阴化禄 + 天喜</strong>，戌田坐<strong>天同化权</strong>，对宫子仆太阳照入！午宫禄存与寅宫太阴化禄在三合拱成<mark>「双禄交驰」配权科</mark>，代表你手头的现金蓄水池有专业口碑和稳定复购持续注水，底气极足。",
+        s3: "午与未六合暗合，这笔「天梁+禄存」的稳健老本在台面下牢牢拽住未命「廉杀+擎羊」，确保你在前线攻坚时永远留有半年以上的安全粮。",
+        rows: [
+          ["叠本命命迁", "得长辈老客荫庇，手头现金储备稳厚，花钱自带风控意识。"],
+          ["叠本命夫官", "主业有稳固的老客户基本盘持续输血，支撑新业务突围。"],
+          ["叠本命财福", "双禄交驰入现金线，保险、分红、老客续费或稳健理财收获颇丰。"],
+          ["叠本命子田", "家庭财库厚实，置业还贷或赡养家人游刃有余。"],
+          ["叠本命父疾", "舍得花钱做高品质体检、中医调理与运动康复，花钱买健康最值。"],
+          ["叠本命兄仆", "身边有年长厚道、资金实力强的老大哥型伙伴稳住现金大盘。"]
+        ]
+      },
+      sihua: {
+        sub: "辰子巨忌·寅疾禄科",
+        lead: "流子辰宫巨门忌防下属晚辈口舌，流疾寅宫禄科双美提醒必须主动慢下来养身护体。",
+        s1: "<strong>起点 · 巨门化忌（辰宫流子，冲戌宫流田天同权）：</strong>全年最闹心的缺口在流年子女宫（晚辈、徒弟下属、下游分销或合伙分红），容易出现下属瞒报、执行走样或家里为孩子/家宅安排争执口舌。",
+        s2: "<strong>硬撑与破题 · 天同化权（戌宫流田）& 天机化科（寅宫流疾+天喜）：</strong>流田天同化权代表家庭内部与公司大后方你必须温和立起主心骨；寅宫天机化科（照申父红鸾）则提示靠清晰的制度手册和专业复盘去替代对下属的口头咆哮。",
+        s3: "<strong>回补出口 · 太阴化禄（寅宫流疾，与天机科同宫）：</strong>注意运限疾厄看四化的核心法则！太阴禄+天机科落在流疾，一方面与午兄天梁禄存拱成双禄，借去申父能转化成极佳的文书贵人实利；另一方面疾厄见四化说明身体对过劳极敏感，必须把钱和时间花在调养睡眠、保养脾胃肺系上，身体养好了财禄才接得住。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘<strong>前线未命廉杀+羊猛冲、后方午兄天梁禄存双禄托底</strong>，唯独要管住两头：<strong>一是辰子巨门忌别跟下属晚辈硬吵，二是寅疾见四化配未羊绝不熬夜拼肉身</strong>，收放有度就能大胜。"
+      }
+    },
+    {
+      zw: 4,
+      shortWei: "空·禁日月",
+      badge: "空宫坐羊 · 阻断借日月",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "空宫坐羊·禁借日月",
+        lead: "流羊踩入未宫把借星大门当场焊死，对面的太阳太阴化禄借不进来，原地干急不如出门接粮。",
+        s1: "本盘未宫是<strong>空宫</strong>，对宫丑迁坐「太阳 + 太阴化禄」。按空宫阻断借星法则，<mark>空宫踩进流年擎羊，当场阻断不可借对宫主星</mark>！丑宫那颗甜美的太阴化禄被挡在门外，流命未宫只剩一把被燥土喂旺的<strong>擎羊独坐</strong>，最容易产生“心里空落落没着落、表面却急吼吼想折腾点动静”的焦躁感。",
+        s2: "既然借不进命宫，就看三方四正怎么救场：正对宫丑位（流迁）明明摆着<strong>太阳 + 太阴化禄</strong>，只要你别闷在家里死磕，主动买票出差、跑异地市场、接触外部新客群，人一走到流迁就能直接吃上太阴化禄！三合流官亥宫<strong>天同化权</strong>（坐官禄轻巧掌权），流财卯宫则是<strong>天机化科 + 巨门化忌</strong>同度，赚钱全拼硬核方案与嘴皮子，防合同口舌。",
+        s3: "未宫流命六合暗合隔壁午宫流兄（<strong>七杀 + 禄存</strong>）。午火克制七杀金，七杀又死死抱住禄存现金库，代表你虽然心里发慌，但台面下手头现金纪律极严，关键备用金攥得很牢。",
+        rows: [
+          ["叠本命命迁", "闷在原地必焦躁内耗！今年宜高频出差、拓外地渠道或做跨区业务，出门即见太阴禄。"],
+          ["叠本命夫官", "工作上没现成老路可抄，靠服务协调（亥官同权）立稳；外部市场与伴侣反能给实利。"],
+          ["叠本命财福", "求财忌急功近利，卯财机巨科忌提示报价签约字字核清，防口头误会损财。"],
+          ["叠本命子田", "在家里坐不住，置业装修切忌因心急仓促定案，多跑几家外部比价。"],
+          ["叠本命父疾", "思虑紧绷易偏头痛、上火失眠，多到户外散步晒太阳可泄掉未宫燥羊之气。"],
+          ["叠本命兄仆", "同伴作风硬朗务实（午兄七杀禄存），合作只看结果与明账，少谈虚情怀。"]
+        ]
+      },
+      tuo: {
+        sub: "天梁+陀罗",
+        lead: "潇洒天梁在巳宫缠上陀罗，对拱亥官天同化权，伴侣或搭档之间易变成“老道理慢磨”对上“我要做主”。",
+        s1: "巳宫（流夫）坐<strong>天梁 + 陀罗</strong>。巳位落陷天梁原本偏潇洒随性，缠上火炼陀罗后，容易变成爱翻老黄历、端着原则反复碎碎念；在感情或一对一合作里，推进速度偏慢，总想把所有风险都唠叨十遍才肯动。",
+        s2: "对宫亥官坐<strong>天同化权</strong>（你想在事业上立主见、快点定方案），三合丑迁<strong>太阳太阴化禄</strong>（外部市场机会很好）、酉福空宫借入卯财的<strong>天机科 + 巨门忌</strong>。看懂这组三方就明白：搭档的慢磨（天梁陀）和挑刺（借机巨）虽然烦人，但结合丑迁太阴禄，其实是在帮你筛掉外部隐患。",
+        s3: "巳与申六合暗合，流夫巳宫（天梁+陀）暗合流父申宫（<strong>廉贞 + 红鸾</strong>）。申金受廉火锻炼又带红鸾桃花人缘，面对上级或官方客户时身段放软、礼数周到，能帮慢热的合作关系打开突破口。",
+        rows: [
+          ["叠本命命迁", "遇事容易先摆老经验自我设限，少钻牛角尖、借丑迁日月禄走出去就通了。"],
+          ["叠本命夫官", "伴侣或老搭档爱唠叨旧事，顺着毛哄两句、用亥官天同权的柔性主见拍板即可。"],
+          ["叠本命财福", "长线顾问约或续费单谈判周期长，耐心磨完条款后留存率很高。"],
+          ["叠本命子田", "家里长辈对房屋家事意见多、爱拖延，宜分步微调别硬顶。"],
+          ["叠本命父疾", "留意慢性肠胃脾虚、肩背酸痛，适合艾灸、慢跑或中医慢调。"],
+          ["叠本命兄仆", "年长合作伙伴作风谨慎慢热，留足提前量就能稳妥配合。"]
+        ]
+      },
+      lu: {
+        sub: "七杀+禄存",
+        lead: "边疆大将七杀在午火地抱紧禄存，对拱子仆武曲天府大财库，现金风控铁面无私。",
+        s1: "午宫（流兄·现金位）坐<strong>七杀 + 禄存</strong>。午宫阳火恰能制衡七杀刚金，七杀又抱住丁干禄存，再加上左右巳陀未羊夹守：对待手头现金流就像将军守粮仓，砍冗余开支毫不手软，一分冤枉钱都别想从兜里溜走。",
+        s2: "对宫子仆<strong>武曲天府</strong>双财星正面照入午宫禄存！三合寅疾贪狼（配天喜）、戌田破军。虽然三合杀破狼齐聚代表业务端免不了更新换代的花销，但有对宫武府配本宫禄存镇守，大账底盘极硬。",
+        s3: "午与未六合暗合，午兄「七杀+禄存」暗合未命「空宫擎羊」：正因为流命空宫没主星压阵，全靠隔壁这尊铁面抱禄存的七杀将军在台面下替你锁死资金红线，防住了盲目冲动破财。",
+        rows: [
+          ["叠本命命迁", "花钱果断克制、绝不拖泥带水，应急现金储备锁得极牢。"],
+          ["叠本命夫官", "砍亏损线、抓现金回款执行力极强，适合做预算瘦身提效。"],
+          ["叠本命财福", "与实力派大客户（子仆武府）资金往来厚实，重现款现货少赊账。"],
+          ["叠本命子田", "家里大额支出有严格预算纪律，若换房装修也是先备足粮再动手。"],
+          ["叠本命父疾", "防肺系燥热、咽喉干痛或运动拉伤，饮食清润降午火。"],
+          ["叠本命兄仆", "核心盟友讲义气但算账硬朗，按业绩说话合作最痛快。"]
+        ]
+      },
+      sihua: {
+        sub: "卯财科忌·丑迁阴禄",
+        lead: "流财卯宫机巨科忌拼专业防口舌，流命未羊阻断借星，必须亲自走出门去丑迁摘太阴禄。",
+        s1: "<strong>起点 · 巨门化忌（卯宫流财，与天机化科同宫，冲酉宫流福）：</strong>全年最核心的焦虑点在求财报价、合同细则与现金进账上。机巨在卯位科忌同度，脑子极精明，但也极容易因心急算太细、说话带刺在谈钱时惹出口舌是非，连带冲得酉福精神紧绷。",
+        s2: "<strong>硬撑与破题 · 天同化权（亥宫流官）& 天机化科（卯宫流财）：</strong>亥官天同化权让你在工作执行上能温和控场；卯财天机化科则给你指明了破题法：谈钱别靠嘴吵，全靠公开透明的方案、技术壁垒与数据报价单（化科）去服人。",
+        s3: "<strong>回补出口 · 太阴化禄（丑宫流迁）：</strong>最关键的一步！太阴化禄在流迁丑宫，因为流命未宫坐擎羊阻断借星，这笔禄不会自动掉进家里，必须“禄随忌走”由你主动往外跑市场、接异地单、拓外部新客群去接回来填补卯财巨门忌的缺口。",
+        s4: "<strong>四声部合拢定调：</strong>这张盘 2027 年的行动口令极其清晰：<strong>① 别闷在家里空耗（未命空宫羊阻断借星），迈开腿去外地/外部市场接丑迁太阴禄；② 谈钱签约用卯财天机科的专业文档压住巨门忌口舌；③ 靠午兄七杀禄存守死现金红线。</strong>"
+      }
+    },
+    {
+      zw: 5,
+      shortWei: "空·禁武贪",
+      badge: "空宫坐羊 · 府相托底",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "空宫坐羊·府相拱",
+        lead: "流命虽是空宫坐羊阻断借武贪，但三合府相朝垣稳稳架住台子，是三张空宫羊里底盘最稳的一张。",
+        s1: "本盘未宫也是<strong>空宫坐流年擎羊</strong>，按空宫阻断法则，正对宫丑位的「武曲 + 贪狼」被擎羊焊死在门外借不过来。单看未宫本宫，难免会有心里没谱、看到外面热闹赚钱机会（丑迁武贪）就心急冒火的毛躁感。",
+        s2: "但一看三方四正立马心安：三合流财卯宫坐<strong>天相</strong>、流官亥宫坐<strong>天府</strong>，「府相朝垣」一左一右把空宫流命托得稳稳当当！不需要你去冒武贪的险，只要照着天府天相的成熟规矩、老客契约稳步履约，事业和正财大框架纹丝不动。",
+        s3: "再看六合暗合更亮眼：未宫流命暗合隔壁午宫流兄（空宫独坐<strong>禄存</strong>，无煞阻断，直接借来对宫子仆的<strong>天同化权 + 太阴化禄</strong>）！表面上你自己心里发虚，台面下客源现金池却是双禄加权往你怀里涌。",
+        rows: [
+          ["叠本命命迁", "承认自己今年容易心急没主意，少拍脑袋跨界，照着成熟制度（府相）走最稳。"],
+          ["叠本命夫官", "主业靠稳健履约与大平台背书吃饱喝足，忌眼红外部暴利（丑迁武贪）盲目跳槽。"],
+          ["叠本命财福", "正财契约收入极稳，管住自己想冲动消费买排面的手即可。"],
+          ["叠本命子田", "家庭备用金充裕，居家置业或资产配置一律走银行正规稳健渠道。"],
+          ["叠本命父疾", "配合流疾寅宫巨门忌，严防因心急熬夜引发支气管、咽喉与肠胃暗疾。"],
+          ["叠本命兄仆", "人脉客源极旺，你在沟通中只需收起擎羊的急脾气，多听少怼就能坐收红利。"]
+        ]
+      },
+      tuo: {
+        sub: "紫微七杀+陀",
+        lead: "帝星带将星在巳宫被陀罗缠住脚，感情与一对一合作里既要绝对面子又拧巴拉不下脸。",
+        s1: "巳宫（流夫）坐<strong>紫微 + 七杀 + 陀罗</strong>。紫杀同宫原本是帝王化杀为权、说一不二的霸道组合，落进巳宫火地再缠上陀罗金，就变成了“明明心里在乎合作或伴侣，表面偏要端着架子硬撑，谁也不肯先递台阶”的冷僵局。",
+        s2: "对宫亥官<strong>天府</strong>稳重守库，三合丑迁武曲贪狼、酉福廉贞破军。注意酉福廉破与巳夫紫杀陀会合，代表内心其实有很多想突破现状的念头，如果跟伴侣或核心搭档硬拼谁说了算，极易伤了和气又拖慢业务进度。",
+        s3: "巳与申六合暗合，流夫巳宫（紫杀+陀）台面下暗合流父申宫（空宫坐红鸾，借来寅疾的<strong>太阳 + 巨门化忌</strong>）！这提醒一对一签约或家庭大事，防因长辈介入、旧文书瑕疵或好面子争对错（借阳巨忌）而卡壳。",
+        rows: [
+          ["叠本命命迁", "自尊心极强又爱暗自较劲，学会主动给台阶能省掉八成内耗。"],
+          ["叠本命夫官", "伴侣或核心合作方气场强势且固执，分工划清各自领地比绑在一起管更顺。"],
+          ["叠本命财福", "大单签约前谈判拉锯硬，守住天府底线利润即可，不必争口头高低。"],
+          ["叠本命子田", "家里谁当家做主别较真，大件采买提前商量好预算。"],
+          ["叠本命父疾", "防心火过旺、血压紧绷与脾胃积滞，少生闷气。"],
+          ["叠本命兄仆", "与强势大牌伙伴合作，丑话与权责提前写进天相契约里最省心。"]
+        ]
+      },
+      lu: {
+        sub: "空宫禄存·借同阴禄权",
+        lead: "午宫空宫独坐禄存未被阻断，顺畅借入子仆天同权+太阴禄，嘴上喊慌、账上双禄加权。",
+        s1: "午宫（流兄·现金位）是<strong>空宫独坐禄存</strong>，左右被巳陀未羊夹住。按基础四化与借星法则：空宫独坐禄存被羊陀夹，天生容易对钱没安全感；但因为午宫没有四煞昌曲阻断，<mark>可以顺畅借入对宫子仆的「天同化权 + 太阴化禄」，变成隐性没安全感、实则双禄加权的厚实金库</mark>！",
+        s2: "对宫子仆（客户、粉丝、平辈人脉圈）坐着丁干最舒展的「天同权 + 太阴禄」，直接照进午宫禄存；三合戌田空宫借辰子<strong>天机化科 + 天梁</strong>，寅疾太阳 + 巨门化忌（配天喜）。代表这笔厚实的活钱完全靠口碑客源与聪明策划源源不断汇入，只是赚得越多身体越累（寅疾巨门忌）。",
+        s3: "午与未六合暗合，这笔借来双禄加权的现金池直接暗合喂给未命空宫羊，哪怕你自己今年偶尔犯急没方向，充沛的客源现金流也会推着你稳稳往前走。",
+        rows: [
+          ["叠本命命迁", "总担心钱不够用而拼命攒钱，结果年底一盘账比谁都存得多。"],
+          ["叠本命夫官", "客源复购与外部渠道回款极旺，现金流成为今年最大护城河。"],
+          ["叠本命财福", "双禄加权汇入资金池，非常适合稳健储蓄与定投攒厚家底。"],
+          ["叠本命子田", "有充足活钱改善居住品质或增厚家庭安全垫（戌田借机科天梁）。"],
+          ["叠本命父疾", "客源越忙越要盯防寅疾巨门忌，切忌拿嗓子与睡眠过度换钱。"],
+          ["叠本命兄仆", "平辈朋友与老客户群是今年头号贵人，多做真诚服务回馈必有厚报。"]
+        ]
+      },
+      sihua: {
+        sub: "子仆禄权·寅疾巨忌",
+        lead: "流仆子宫禄权同度喂饱午兄禄存，唯一痛点在流疾寅宫巨门化忌，保住嗓子睡眠就是全赢。",
+        s1: "<strong>起点 · 巨门化忌（寅宫流疾，与太阳同度配天喜，照申宫流父红鸾）：</strong>全盘唯一的焦虑与消耗点落在流年疾厄宫！外头客源人脉越热闹，身体暗处的透支越明显，尤其防咽喉支气管、肠胃胀气、眼目干涩或神经紧绷失眠，借去申父也提醒文书细节别因疲劳出错。",
+        s2: "<strong>硬撑与破题 · 天同化权（子宫流仆）& 天机化科（辰宫流子）：</strong>子仆天同化权代表客户与社群主动帮你撑场面；流子辰宫天机化科配天梁，代表带下属、做产品研发或输出内容极有章法口碑（还被戌田借去稳住后方）。",
+        s3: "<strong>回补出口 · 太阴化禄（子宫流仆，与天同权同宫照午兄禄存）：</strong>禄随忌走！拿子仆与午兄双禄加权赚来的充裕活钱，主动去给寅宫流疾“买健康、买轻松”（请得力帮手分担杂活、改善睡眠环境、定期体检理疗），用太阴禄的从容去化解巨门忌的紧绷。",
+        s4: "<strong>四声部合拢定调：</strong>这张盘明年<strong>财官府相托底、客源现金（子仆午兄双禄加权）极旺</strong>，根本不用自己瞎折腾（管住未命空宫羊和巳夫紫杀陀的面子脾气），<strong>全年唯一硬任务就是护好流疾寅宫的身体与作息</strong>。"
+      }
+    },
+    {
+      zw: 6,
+      shortWei: "空·吃忌冲",
+      badge: "空宫坐羊 · 吃丑迁忌冲",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "空宫坐羊·吃忌冲",
+        lead: "流命空宫坐羊没主星护体，对面丑迁天同权+巨门忌还迎面直冲过来，今年在外硬刚必吃亏。",
+        s1: "本盘未宫是<strong>空宫坐流年擎羊</strong>，按空宫阻断法则当场阻断借星；雪上加霜的是正对宫丑位（流迁）坐着<strong>天同化权 + 巨门化忌</strong>。借不过来不说，反而变成<mark>对宫巨门忌携天同权正面直冲流命未羊</mark>（按基础四化与借星法则忌冲破坏力远大于坐忌本宫）：外界一有风吹草动或流言挑衅，流命空宫的擎羊极易应激拔刀，一冲动就撞枪口。",
+        s2: "救命牌全在三合财官：流官亥宫是鼎鼎大名的<strong>亥位太阴庙旺（「月朗天门」）拿到丁干化禄</strong>，流财卯宫又是光明稳重的<strong>太阳天梁</strong>（「日照天门」）！外面江湖（丑迁）是非凶险，退回自己的专业主业大本营（亥官月朗天门化禄），却是月朗风清、回报极厚。",
+        s3: "未宫流命六合暗合隔壁午宫流兄（<strong>紫微 + 禄存</strong>）。「仰面朝斗」庙旺紫微帝星抱着禄存现金库在台面下撑住你，核心老本与实力派老友都在，完全没必要去外头争一时口舌。",
+        rows: [
+          ["叠本命命迁", "切忌盲目外迁、远行冒险或当街与人争执；通勤驾驶留足安全距离，守熟不守生。"],
+          ["叠本命夫官", "外部客户挑剔难缠，但沉下心打磨本职主业（亥官阴禄），年底业绩反而亮眼。"],
+          ["叠本命财福", "严禁听信外头小道消息跟风投机，靠透明合规的专业服务（卯财阳梁）稳赚。"],
+          ["叠本命子田", "不宜大动干戈异地买房或折腾远迁，把自家收拾安稳就是最强避风港。"],
+          ["叠本命父疾", "出差与换季严防水土不服、突发感冒及交通小擦碰，少看负面资讯耗神。"],
+          ["叠本命兄仆", "泛泛社交圈口舌多，真正能兜底的只有午兄（紫微禄存）里少数几位实力老大哥。"]
+        ]
+      },
+      tuo: {
+        sub: "天机科+陀罗",
+        lead: "花美男天机在巳宫拿化科又坐陀罗，对拱亥官月朗天门化禄，慢工细磨出精品好方案。",
+        s1: "巳宫（流夫）坐<strong>天机化科 + 陀罗</strong>。天机阴木生巳火，拿到丁干化科脑子极灵光、重体面；同宫火炼陀罗虽然让伴侣沟通或合作敲定显得慢吞吞、翻来覆去改细节，但天机科配陀罗恰恰是“慢工出细活”的研究型配置。",
+        s2: "对宫亥官<strong>太阴庙旺化禄</strong>与本宫巳夫<strong>天机化科</strong>构成极漂亮的「科禄相照」！伴侣或参谋型搭档帮你反复推敲出来的方案（巳夫机科陀），直接喂肥你的核心事业（亥官阴禄）；唯三合丑迁权忌同度，提醒对外发布前务必把漏洞审严。",
+        s3: "巳与申六合暗合，流夫巳宫（机科+陀）暗合流父申宫（<strong>破军 + 红鸾</strong>）。台面下有破军红鸾的革新贵人推一把，磨熟的方案一旦递交上级或大客户，往往能打破僵局拿到新机会。",
+        rows: [
+          ["叠本命命迁", "想问题极细、容易反复纠结方案细节，定下截稿日就能拿出高口碑作品。"],
+          ["叠本命夫官", "伴侣或核心参谋是你的智囊，虽爱抠字眼慢磨，但能帮你躲开大坑。"],
+          ["叠本命财福", "靠技术专利、精细策划或长线顾问约变现，越打磨越值钱。"],
+          ["叠本命子田", "家里软装、书房或智能化布置慢工细活，住着极舒心。"],
+          ["叠本命父疾", "用脑过度易肩颈僵硬、手指手腕酸痛或睡眠多梦，注意定时歇脑。"],
+          ["叠本命兄仆", "适合与技术流、学术型伙伴结盟，慢热但长期靠谱。"]
+        ]
+      },
+      lu: {
+        sub: "紫微+禄存",
+        lead: "仰面朝斗庙旺紫微在午宫抱紧禄存，群臣拱卫现金池，给你退守主业最硬的底气。",
+        s1: "午宫（流兄·现金位）坐<strong>紫微 + 禄存</strong>。午位是紫微庙旺极佳的「仰面朝斗格」，再抱住午火生旺的丁干禄存，虽左右被巳陀未羊夹住，反而像皇宫金库外头站了两个带刀侍卫，现金池端庄厚重、只许正道进出。",
+        s2: "三方群臣整齐：三合寅疾<strong>武曲天相</strong>（配天喜）、戌田<strong>廉贞天府</strong>，对宫子仆贪狼朝拱（「紫府武相」百官朝拱午宫禄存）！代表手头流动资金完全由稳健的主业体系、不动产家底与优质大客户支撑。",
+        s3: "午与未六合暗合，这尊「紫微+禄存」的大金库在台面下暗合托住未命空宫羊：正因为兜里有紫微禄存撑腰，面对丑迁巨门忌的外界挑衅时，你完全有资本笑着转身不接招。",
+        rows: [
+          ["叠本命命迁", "用钱讲格调重品质，手头现金储备稳健，绝不自降身价赚烂钱。"],
+          ["叠本命夫官", "主业资金盘有大品牌或大平台背书，现金流抗风险力极强。"],
+          ["叠本命财福", "正财与核心资产收益稳厚，羊陀夹紫禄帮你滤掉了杂乱投机。"],
+          ["叠本命子田", "家庭财务由大局观强的人统筹（戌田廉府），家底稳固。"],
+          ["叠本命父疾", "舍得为高品质医疗保养投入，注意脾胃消化别吃太精太补。"],
+          ["叠本命兄仆", "核心人脉贵不可言，关键周转有实力长辈或行业龙头帮衬。"]
+        ]
+      },
+      sihua: {
+        sub: "丑迁权忌冲·亥官阴禄",
+        lead: "丑迁权忌直冲未命羊是外头风浪，退回亥官月朗天门化禄配巳夫机科才是稳赢主场。",
+        s1: "<strong>起点 · 巨门化忌（丑宫流迁，与天同化权同度，直冲未宫流命空宫羊）：</strong>全盘最大风浪在门外！外部市场政策变动、异地差旅波折或外界口舌挑衅迎面冲向流命，若顺着未宫擎羊冲出去对骂硬刚，必吃暗亏。",
+        s2: "<strong>硬撑与破题 · 天同化权（丑宫流迁）& 天机化科（巳宫流夫+陀罗）：</strong>丑迁天同权让外界对手态度强硬；破题全靠巳夫的<strong>天机化科</strong>（慢磨精算方案），不逞一时口舌之勇，关起门来把产品方案打磨到无可挑剔。",
+        s3: "<strong>回补出口 · 太阴化禄（亥宫流官，月朗天门）：</strong>禄随忌走！外头流迁受的气、缺的安全感，全靠<strong>流官亥宫庙旺太阴化禄</strong>来填满。把八成精力收回来深耕本职主业、核心技术与老客交付，太阴禄给的事业进账又稳又厚。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘记住八个字：<strong>「外头避冲，退守官禄」</strong>。丑迁权忌冲未命空宫羊，出门绝不斗气；家里有巳夫机科当参谋、午兄紫微禄存当粮仓、亥官月朗天门化禄当主业发动机，低头做实事就是大赢家。"
+      }
+    },
+    {
+      zw: 7,
+      shortWei: "紫破",
+      badge: "紫破坐羊 · 巳夫空陀阻断",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "紫微+破军+羊",
+        lead: "皇帝带着敢死队又提上燥土羊刃，大破大立掀旧局，后方戌田太阴旺禄稳兜家底。",
+        s1: "本盘未宫坐<strong>紫微 + 破军</strong>。按传统星情要义，未宫火土生紫微阴土、土生破军金水又回克火土，不算引通之局，骨子里本就憋着一股掀翻旧摊子的劲；2027 再踩进未土生旺的<strong>流年擎羊</strong>，改革换新、砍旧业务、重塑个人定位的魄力极猛，最忌孤军裸冲耗光老本。",
+        s2: "对宫丑迁<strong>天相</strong>提醒你再怎么破旧立新也得守住外部契约体面；三合流财卯宫<strong>武曲七杀</strong>（求财果断狠辣，防因财持刀式冒进）、流官亥宫<strong>廉贞贪狼</strong>（事业多线拓展、交际手腕灵活）。整条命财官都是狼性进攻牌。",
+        s3: "最妙的刹车片在六合暗合：未宫流命（紫破+羊）暗合隔壁午宫流兄（<strong>天机化科 + 禄存</strong>）！前线皇帝敢死队想冲锋，台面下恰好坐着一位抱着禄存金库的精算军师（郭嘉天机科），先算清预算再挥刀就不会翻船。",
+        rows: [
+          ["叠本命命迁", "人生赛道大换血之年，极想跳出旧框重起炉灶；必须先留足午宫半年现金再动手。"],
+          ["叠本命夫官", "主业产品线或管理权责大洗牌，利砍亏损老线推新拳头；对外留足天相契约体面。"],
+          ["叠本命财福", "能赚更敢花（卯财武杀配未命紫破羊），进账须第一时间划入戌田固定家底锁住。"],
+          ["叠本命子田", "高概率出现房屋置换、大装修或办公场地搬迁，盯紧施工预算与器物安全。"],
+          ["叠本命父疾", "高强度连轴转防心火血压波动与筋骨外伤；寅疾同梁化权配天喜，有恙找专科名医。"],
+          ["叠本命兄仆", "配合子仆巨门忌，严禁今年跟普通熟人搞口头合伙，人员更替办清书面交接。"]
+        ]
+      },
+      tuo: {
+        sub: "空宫坐陀·禁借廉贪",
+        lead: "十二盘里唯一一张「巳宫空宫坐陀罗阻断借星」，感情与一对一合作宜留白独立、忌强求。",
+        s1: "注意顶行最左格巳宫（流夫）：原盘为空宫，对宫亥官坐廉贞贪狼。按空宫阻断借星法则，<mark>丁未年流年陀罗一脚踩进巳宫空宫，当场阻断不可借对宫廉贪</mark>！流年夫妻宫只剩一颗火炼陀罗独坐，伴侣互动或一对一绑定合作最容易陷入“想沟通却摸不着门道、使不上劲”的闷磨状态。",
+        s2: "好在看三合：丑迁坐<strong>天相</strong>、酉福坐<strong>天府</strong>，「府相朝垣」一左一右稳住了巳宫空陀的底线！虽然缺乏廉贪的热烈浪漫（借不过来），但只要照着天府天相的责任规矩各司其职、保持礼貌边界，关系大盘根本不会散。",
+        s3: "巳与申六合暗合，流夫巳宫（空宫坐陀）暗合流父申宫（空宫坐红鸾，顺畅借入寅疾的<strong>天同化权 + 天梁</strong>）。遇到家庭或合作僵局，请年长前辈或专业第三方（借同梁权+红鸾）温和斡旋即可化开。",
+        rows: [
+          ["叠本命命迁", "面对亲密关系或深度绑定签约容易犹豫空转，今年适合独立拍板少依赖他人。"],
+          ["叠本命夫官", "伴侣各自忙事业反倒清净和睦；商业上宜走标准上下游甲乙方合同，忌绑死独家搭档。"],
+          ["叠本命财福", "涉及合资分成的款项结算慢，账目独立核算最清爽。"],
+          ["叠本命子田", "家里装修或置业别等伴侣拿主意，按戌田太阴禄的稳健方案直接推进。"],
+          ["叠本命父疾", "防闷气积郁引发肠胃蠕动慢或睡眠浅，多运动出汗排解。"],
+          ["叠本命兄仆", "一对一谈合作若久磨不决，说明时机未到，果断搁置别死耗。"]
+        ]
+      },
+      lu: {
+        sub: "天机科+禄存",
+        lead: "午宫军师天机化科抱紧禄存，算盘打得精妙绝伦，唯防对宫子仆巨门忌来借钱扯皮。",
+        s1: "午宫（流兄·现金位）坐<strong>天机化科 + 禄存</strong>。天机木生午火，拿到丁干化科又抱住禄存，左右巳陀未羊夹守：代表今年你的现金流管理极聪明、账表清晰透明，擅长靠周转调配与技术溢价把活钱盘活。",
+        s2: "三合更是锦上添花：戌田坐<strong>太阴旺位化禄</strong>，寅疾坐<strong>天同化权 + 天梁 + 天喜</strong>！午宫禄存与戌田太阴化禄在三合拱成<mark>「双禄会权科」</mark>的黄金财库线！唯一要盯死的是正对宫子仆坐<strong>巨门化忌</strong>直冲午兄：外头普通朋友、同行或下游客户极易在钱账上跟你起口舌或开口借钱。",
+        s3: "午与未六合暗合，午兄「天机科+禄存」在台面下给未命「紫破+擎羊」当精算军师：前线每冲一步，后方账本实时算清盈亏，把赚来的活钱源源不断转进戌田太阴禄大财库。",
+        rows: [
+          ["叠本命命迁", "财务头脑清醒，极善用数字化工具与精细预算管住现金流。"],
+          ["叠本命夫官", "主业现金周转效率高，靠技术方案与轻巧调度就能省下大笔成本。"],
+          ["叠本命财福", "双禄拱照现金线，正财落袋与资产增值表现亮眼，严禁外借资金给朋友（防子仆巨忌）。"],
+          ["叠本命子田", "买房还贷、置办家产资金链极顺，精打细算买到高性价比资产。"],
+          ["叠本命父疾", "算账用脑多防神经紧绷失眠，寅疾同梁权护体总体安稳。"],
+          ["叠本命兄仆", "内部核心财务得力，对外界同行熟人哭穷借钱一律按制度婉拒。"]
+        ]
+      },
+      sihua: {
+        sub: "子仆巨忌·戌田阴禄",
+        lead: "子仆巨门忌防外人钱账口舌，午兄机科禄存精算护航，戌田太阴旺禄把破军冲劲沉淀成厚实家底。",
+        s1: "<strong>起点 · 巨门化忌（子宫流仆，直冲午宫流兄天机科+禄存）：</strong>全年不安全感与是非源头在流年仆役宫（外部同行、普通朋友、离职人员或散客口舌），最怕别人拿人情绑架来借钱赊账，一沾就冲乱午兄现金池。",
+        s2: "<strong>硬撑与破题 · 天同化权（寅宫流疾+天喜）& 天机化科（午宫流兄+禄存）：</strong>午兄天机化科就是专门用来挡子仆巨门忌的盾牌：一切资金往来按公开透明的财务制度办，不靠嘴吵；寅疾天同化权配天梁则提醒高强度大动干戈之年必须主动掌控作息节奏。",
+        s3: "<strong>回补出口 · 太阴化禄（戌宫流田，日月并明旺位）：</strong>禄随忌走！前线未命紫破+羊打下来的江山、午兄禄存攒下的活钱，最终全部汇入<strong>流田戌宫太阴化禄</strong>（置产、还贷、增厚公司与家庭净资产），把破军的消耗属性彻底锁进保险箱。",
+        s4: "<strong>四声部合拢定调：</strong>这张盘 2027 年<strong>前有未命紫破羊开疆、旁有午兄机科禄存精算、后有戌田太阴旺禄收粮</strong>；只要<strong>不跟子仆巨门忌的外人赊账合伙、不在巳夫空宫陀里强求黏人关系</strong>，就是大破大立、家底暴涨的好年。"
+      }
+    },
+    {
+      zw: 8,
+      shortWei: "天机科",
+      badge: "擎羊破土 · 天机科急变",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "天机科+擎羊",
+        lead: "平时克不动未宫硬燥土的小灌木，被擎羊一铲子破开了土，脑力成名与剧烈变动齐飞。",
+        s1: "这是地支五行与星曜互动的典型样本：天机属阴木（小灌木），在未宫干硬燥土里平时扎不动根，想变变不了；<mark>2027 流年擎羊踩进来破开燥土，天机同时拿到丁干化科</mark>！一旦靠煞星破土才发动，它的转向就来得又快又猛，同时化科把你的聪明点子、技术方案推上台面高调曝光。",
+        s2: "对宫丑迁<strong>天梁</strong>在内心替你压住老成底线；三合流财卯宫<strong>天同化权</strong>（求财有主见、不必卖苦力），流官亥宫坐<strong>巨门化忌</strong>。亥官巨门忌代表工作现场总有难啃的技术黑箱或挑刺声音，恰好倒逼流命天机科+羊拿出硬核创新方案一战成名。",
+        s3: "未宫流命六合暗合隔壁午宫流兄（<strong>破军 + 禄存</strong>）。台面下现金位坐着敢砸钱换新装备的破军配禄存，意味着你今年的大胆转型和工具升级，手头是有真金白银支撑的。",
+        rows: [
+          ["叠本命命迁", "转型、学新招或公开出圈极快；天机科坐羊必守交通行车安全，护好颈椎腰椎与睡眠。"],
+          ["叠本命夫官", "高概率调岗、上新项目或技术破圈；职场口舌（亥官巨忌）靠可视化方案（机科）直接封口。"],
+          ["叠本命财福", "靠算法研发、策划咨询或教学变现顺畅，切忌自恃聪明玩高杠杆短线赌博。"],
+          ["叠本命子田", "极易触发搬家、换工作室或家居数字化大改造，说搬就搬动作快。"],
+          ["叠本命父疾", "神经紧绷早醒、肩颈脊椎僵痛或四肢小磕碰高发，每周固定有氧运动泄燥气。"],
+          ["叠本命兄仆", "合作圈节奏极快、人员流动大，项目按里程碑分段结算最稳。"]
+        ]
+      },
+      tuo: {
+        sub: "太阳+陀罗",
+        lead: "巳位旺太阳缠上陀罗又吃亥官巨门忌直冲，感情与合作里最忌死要面子硬扛闷气。",
+        s1: "巳宫（流夫）坐<strong>太阳 + 陀罗</strong>。巳火助旺太阳，原本热心敞亮、爱照顾伴侣或搭档；但同宫缠上火炼陀罗，就会变成“明明累得够呛还死撑面子大包大揽，心里却憋屈磨叽”。",
+        s2: "压力源在正对宫：亥官<strong>巨门化忌</strong>迎面直冲巳夫太阳陀罗！工作上的口舌压力、专业质疑很容易被你带回家里或转嫁到合作关系上；好在三合丑迁天梁老成、酉福<strong>太阴旺位化禄</strong>（日月并明式的福德底气），只要肯卸下面子柔和沟通，福德太阴禄立刻能抚平毛躁。",
+        s3: "巳与申六合暗合，流夫巳宫（太阳+陀）暗合流父申宫（<strong>紫微天府 + 红鸾</strong>）！申宫紫府帝王财库配红鸾暗合过来，说明伴侣或核心搭档背后其实连着很优质的官方/大平台长辈贵人资源，千万别因一时赌气把贵人怼跑。",
+        rows: [
+          ["叠本命命迁", "好面子又爱替人操心，学会放下救世主情结就能松快一大截。"],
+          ["叠本命夫官", "别把职场巨门忌的怨气撒在伴侣身上；合作签约防因好面子答应超负荷条款。"],
+          ["叠本命财福", "防为撑场面或替伴侣搭档兜底而慢性耗财，量力而行。"],
+          ["叠本命子田", "家里采光照明保持明亮，男性长辈或配偶健康多留心眼目与心血管。"],
+          ["叠本命父疾", "重点防偏头痛、眼睛干涩充血与心火焦虑。"],
+          ["叠本命兄仆", "与男性伙伴或大牌甲方磨合需耐心，借申父紫府红鸾按大规矩办就顺。"]
+        ]
+      },
+      lu: {
+        sub: "破军+禄存",
+        lead: "先锋破军在午宫抱住禄存：现金大进大出搞升级，禄存替破军锁住了不破底的安全垫。",
+        s1: "午宫（流兄·现金位）坐<strong>破军 + 禄存</strong>。单颗破军在现金位原本花钱如流水、爱砸锅卖铁试新路；妙就妙在同宫坐进午火生旺的<strong>丁干禄存</strong>，左右再由巳陀未羊夹住，等于给敢死队长配了财务总监，敢花钱投新生产力，但绝不会把老底掏空。",
+        s2: "对宫子仆<strong>廉贞天相</strong>用契约规矩约束破军，三合寅疾七杀（配天喜）、戌田贪狼。整组杀破狼会齐午宫禄存，代表资金流动速度极快，钱不是躺在账上睡大觉，而是在设备更新、新产品打样与市场周转里滚雪球。",
+        s3: "午与未六合暗合，午兄「破军+禄存」暗合未命「天机科+擎羊」：你脑子里冒出的新点子（未命机科羊），隔壁马上能掏出专项活钱（午兄破军禄存）让你落地试跑，知行合一极快。",
+        rows: [
+          ["叠本命命迁", "手头活钱周转快，舍得为生产力工具与自我升级掏真金白银。"],
+          ["叠本命夫官", "主业适合做产品换代与新渠道试水，有禄存托底试错成本可控。"],
+          ["叠本命财福", "先破后立之财，旧业务回笼的钱及时转投高毛利新线最划算。"],
+          ["叠本命子田", "适合添置新家电硬件或翻新工作空间（戌田贪狼），设好预算上限即可。"],
+          ["叠本命父疾", "工作节奏快（寅疾七杀天喜），注意劳逸结合防免疫透支。"],
+          ["叠本命兄仆", "合伙盟友敢拼敢投，用对宫子仆廉相的书面预算框住就能共赢。"]
+        ]
+      },
+      sihua: {
+        sub: "亥官巨忌·财福权禄",
+        lead: "流官亥宫巨门忌倒逼专业破题，流命未羊天机科亮剑成名，流财同权配流福阴禄稳收红利。",
+        s1: "<strong>起点 · 巨门化忌（亥宫流官，直冲巳宫流夫太阳陀罗）：</strong>全年焦虑发动机在工作台面（行业门槛变高、专业细节被挑刺、职场跨部门扯皮），且容易冲到巳夫影响下班后的伴侣情绪。",
+        s2: "<strong>硬撑与破题 · 天同化权（卯宫流财）& 天机化科（未宫流命+擎羊）：</strong>流命直接拿到<strong>天机化科</strong>，专门治亥官巨门忌！别人越质疑挑刺，你越用快准狠的专业干货、公开文章或系统工具（机科+羊）说话；卯财天同化权则让你在定价与服务收费上稳拿主动权。",
+        s3: "<strong>回补出口 · 太阴化禄（酉宫流福，照卯宫流财）：</strong>禄随忌走！酉宫流福庙旺太阴化禄，一方面与卯财天同化权构成「财福禄权对拱」，把聪明名声稳稳变现成存款；另一方面福德拿太阴禄让你精神底层有静气，晚上泡茶读书就能把白天的巨门忌燥气化掉。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘是<strong>标准的技术/脑力破圈年</strong>：借亥官巨门忌的难题逼出未命「天机科+羊」的代表作，靠「卯财同权 + 酉福阴禄 + 午兄破军禄存」收割商业回报；<strong>唯二铁律是不把工作怨气带回巳夫家里、出门行车与护脊椎警钟长鸣。</strong>"
+      }
+    },
+    {
+      zw: 9,
+      shortWei: "天府",
+      badge: "王爷制羊 · 申父禄科鸾",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "天府+擎羊",
+        lead: "阳土王爷坐未宫本家土库稳制擎羊，去除了天府的懒散保守，掌盘既有城府又有狼性。",
+        s1: "本盘未宫坐<strong>天府</strong>。天府阳土入未宫火土得地相合，且天府天生能制煞（地支五行生克法则）。平时天府最大的短板是太爱惜羽毛、端着王爷架子懒得冲；2027 流年<strong>擎羊</strong>踩进来，非但伤不到天府财库，反而逼出了对宫廉杀的决断力，变成<strong>“算盘打得精、出手还不留情”</strong>的强势控盘手。",
+        s2: "对宫丑迁<strong>廉贞七杀</strong>让你看清外部市场弱肉强食，绝不天真；三合流官亥宫<strong>天相</strong>（「府相朝垣」，制度与管理秩序极稳），流财卯宫空宫借酉福<strong>紫微贪狼</strong>（赚钱门路广、讲究高品质高溢价）。",
+        s3: "未宫流命六合暗合隔壁午宫流兄（<strong>太阳 + 禄存</strong>），右手又紧挨流父申宫（<strong>天机科 + 太阴禄 + 红鸾</strong>）！左有正午烈日抱禄存给足敞亮现金流，右有官方长辈科禄红鸾开绿灯，王爷今年的牌面极硬。",
+        rows: [
+          ["叠本命命迁", "控场掌权气势足，守得住底盘又敢争核心利益；回家记得卸下王爷架子。"],
+          ["叠本命夫官", "极利统筹管理岗、经营主理人或大B端业务拓展，制度抓得牢。"],
+          ["叠本命财福", "正财库稳固，花钱偏爱名贵耐用的硬通货，预算掌控精准。"],
+          ["叠本命子田", "配合戌田巨门忌，置业装修紧盯合同产权与隔音管线，防邻里物业扯皮。"],
+          ["叠本命父疾", "燥土天府叠羊易脾胃积热、便秘或牙龈上火，饮食七分饱最养生。"],
+          ["叠本命兄仆", "上靠申父贵人、旁有午兄太阳禄存盟友，大方分利就能一呼百应。"]
+        ]
+      },
+      tuo: {
+        sub: "武曲破军+陀",
+        lead: "巳宫武曲破军缠上火炼陀罗，感情或搭档关系里最防冲动砸钱与烂账拖延，好在暗合申父科禄解围。",
+        s1: "巳宫（流夫）坐<strong>武曲 + 破军 + 陀罗</strong>。星系赋文要义提醒巳位武破“爱花钱制造浪漫、处理不当易败家”；武曲金在巳火受克，破军想掀桌重来，偏偏陀罗死死缠在脚上，在伴侣相处或一对一项目合作里，极易出现“账没算清就赌气投入、出了问题又拖着不止损”的拧巴局面。",
+        s2: "对宫亥官<strong>天相</strong>拿印章规矩盯着巳夫武破陀，三合丑迁廉贞七杀、酉福紫微贪狼。全是欲望强、个性硬的大星会进夫官线，提醒今年跟伴侣或业务搭档千万别靠情绪拍板花大钱，一切用亥官天相的预算合同框死。",
+        s3: "全靠六合暗合救大驾：巳与申六合，流夫巳宫（武破+陀）台面下直接暗合流父申宫（<strong>天机化科 + 太阴化禄 + 红鸾</strong>）！这意味着伴侣或搭档只要肯听从长辈贵人、专业财务顾问或正规平台规则（申父机科阴禄鸾）的引导，乱账立刻能理成顺水财。",
+        rows: [
+          ["叠本命命迁", "花钱与做决定易在冲动（破军）和纠结（陀罗）间摇摆，大额支出强制走天相审批。"],
+          ["叠本命夫官", "配偶或执行搭档今年折腾劲大、开销猛，提前划清财务权限可保和睦。"],
+          ["叠本命财福", "合作项目防超支烂尾，按申父天机科的里程碑分期拨款最安全。"],
+          ["叠本命子田", "家里老旧电器管线若坏了直接换新（武破），别凑合修补反反复复。"],
+          ["叠本命父疾", "留意肺系呼吸、拔牙骨骼或运动扭伤，动作放缓。"],
+          ["叠本命兄仆", "与冲锋型搭档合作，你管天府账袋子、他跑前线，绝不把账本交出去。"]
+        ]
+      },
+      lu: {
+        sub: "太阳+禄存",
+        lead: "日丽中天旺太阳在午宫抱住禄存，现金流水敞亮体面，唯防好面子替人买单或被戌田杂事分流。",
+        s1: "午宫（流兄·现金位）坐<strong>太阳 + 禄存</strong>。午宫是太阳最旺的「日丽中天」位，火生禄存土，现金流光明正大、进账体面充沛；左右巳陀未羊夹守，正好帮爱散财照顾人的午宫太阳收住口袋，不至于无底线外流。",
+        s2: "对宫子仆<strong>天梁</strong>老成清高，三合寅疾空宫借申父<strong>天机化科 + 太阴化禄</strong>（配天喜，与午宫禄存遥拱成双禄会科！），唯三合戌田坐<strong>巨门化忌</strong>：说明主业与贵人渠道进来的活钱非常旺，漏水口主要在家里琐事维修或人情面子买单上。",
+        s3: "午与未六合暗合，午兄「太阳+禄存」暗合未命「天府+擎羊」：外面太阳禄存负责敞亮吸金撑牌面，里面天府王爷负责把钱锁进金库，一放一收配合极佳。",
+        rows: [
+          ["叠本命命迁", "手头资金敞亮充裕，乐于照顾身边人，记住救急不救穷。"],
+          ["叠本命夫官", "品牌声誉与公开渠道回款极佳，适合做阳光透明的标杆业务。"],
+          ["叠本命财福", "双禄会科拱照资金线，正规大单与长辈机构订单现金回流稳。"],
+          ["叠本命子田", "专门划出一笔居家修缮备用金应付戌田巨门忌，不动主金库。"],
+          ["叠本命父疾", "午火太阳旺，留心血压、心火与眼目保养。"],
+          ["叠本命兄仆", "男性同辈或业界前辈（对宫天梁）能带来优质现金合作。"]
+        ]
+      },
+      sihua: {
+        sub: "申父禄科鸾·戌田巨忌",
+        lead: "流父申宫太阴禄+天机科+红鸾齐聚是头号金矿，唯一痛点在流田戌宫巨门忌，外顺内防拌嘴。",
+        s1: "<strong>起点 · 巨门化忌（戌宫流田，冲辰宫流子天同化权）：</strong>全盘唯一的焦虑点落在流年田宅宫！外头事业贵人再顺，回到家容易嫌家里吵闹、跟家人晚辈顶嘴（冲辰子同权），或是碰到邻居装修噪音、物业漏水、库房租约口舌。",
+        s2: "<strong>硬撑与破题 · 天同化权（辰宫流子）& 天机化科（申宫流父+红鸾）：</strong>辰子天同化权代表对下属团队或孩子教育要温和立规矩；破题王牌在<strong>流父申宫天机化科</strong>（配太阴禄+红鸾），凡事借正规官方资质、行业牌照、大机构背书或专业顾问发力，一路绿灯。",
+        s3: "<strong>回补出口 · 太阴化禄（申宫流父，与天机科、红鸾同宫）：</strong>禄随忌走！拿申父大平台、大客户或官方资质赚回来的<strong>太阴化禄</strong>（配午兄太阳禄存），花点小钱把戌宫流田的居家隔音、家电修缮或家人福利安排妥帖，家里立马消停。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘<strong>核心打法就是「向上借大树、向内稳后院」</strong>：未命天府+羊掌盘，猛攻申父「机科+阴禄+红鸾」拿牌照授信与大B端订单，午兄太阳禄存收现金；只要框住巳夫武破陀的乱花钱冲动、安抚好戌田巨门忌的家庭琐事，全年稳赢。"
+      }
+    },
+    {
+      zw: 10,
+      shortWei: "日月禄",
+      badge: "日月禄坐羊 · 午兄武府禄",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "太阳+太阴禄+羊",
+        lead: "流命未宫把太阴化禄和燥土擎羊一把揣进怀里，汗水伴着真金白银落袋，是典型的劳碌大进财格。",
+        s1: "本盘未宫坐<strong>太阳 + 太阴</strong>，2027 年直接拿到<strong>太阴化禄 + 流年擎羊</strong>同坐流命！按传统星情要义，日月同宫在未宫一明一暗主奔波多变，当太阴拿到化禄时，极善于把虚名面子转化成实打实的存款家产；同宫擎羊受未土生旺，不是让你白挨刀，而是催着你事必躬亲、挽起袖子用勤奋拼抢把太阴禄啃下来。",
+        s2: "对宫丑迁为空宫借本宫日月禄（出差跑外同样多劳多得）；三合流官亥宫坐稳重的<strong>天梁</strong>（靠老牌口碑与专业实力护航），流财卯宫空宫借入酉福的<strong>天机化科 + 巨门化忌</strong>，代表赚钱必须精打细算、靠专业脑力方案定价。",
+        s3: "再看六合暗合简直富得流油：未宫流命（日月太阴禄+羊）直接暗合隔壁午宫流兄（<strong>武曲 + 天府 + 禄存</strong>）！两大正牌财星抱着丁干禄存暗合命宫太阴化禄，双禄叠双财星，明年现金落袋厚度稳居十二盘顶尖行列。",
+        rows: [
+          ["叠本命命迁", "闲不住的劳碌获利年，亲力亲为把存款推上新台阶；防昼夜颠倒与眼目干涩疲劳。"],
+          ["叠本命夫官", "主业或国内外跨时差双线业务（日月主双轨）进账丰厚，多劳多得极实在。"],
+          ["叠本命财福", "钱袋子鼓得快，但脑子受酉福机巨科忌影响爱瞎操心，别为几百块小账失眠。"],
+          ["叠本命子田", "极利买房置产、提前还贷或增厚家庭硬资产，跑手续虽累但结果超值。"],
+          ["叠本命父疾", "日月同宫逢燥土羊，重点护眼、调理睡眠节律与内分泌代谢。"],
+          ["叠本命兄仆", "与资金实力雄厚的伙伴（午兄武府禄存）合作吃肉，明算账少斗嘴即可。"]
+        ]
+      },
+      tuo: {
+        sub: "天同权+陀罗",
+        lead: "享乐小孩天同在巳宫拿化权却踩进最讨厌的陀罗，伴侣或搭档关系里“嘴上要当家、脚下慢吞吞”。",
+        s1: "巳宫（流夫）坐<strong>天同化权 + 陀罗</strong>。星系赋文要义第一条就写明“天同不要陀罗星”：巳宫庙旺天同拿到丁干化权，原本温顺的人突然在感情或合作里要争话语权、立规矩，偏偏同宫火炼陀罗拖后腿，变成嘴上态度很硬、实际行动却黏糊磨蹭。",
+        s2: "对宫亥官<strong>天梁</strong>像老长辈一样稳稳看着巳夫天同权陀，三合丑迁借未命日月禄、酉福坐<strong>天机化科 + 巨门化忌</strong>！之所以在伴侣或合作里闹别扭磨叽，根子往往是酉福机巨科忌想太多、爱挑刺，传到巳夫变成了拧巴较劲。",
+        s3: "巳与申六合暗合，流夫巳宫（天同权+陀）暗合流父申宫（<strong>贪狼 + 红鸾</strong>）。贪狼配红鸾极具人情世故与生活情趣，夫妻或搭档卡壳时，吃顿好饭、送点贴心小礼（借申父贪狼红鸾的巧劲）比在家里干瞪眼管用百倍。",
+        rows: [
+          ["叠本命命迁", "想立主见又怕麻烦而拖延，定下简单可执行的小目标就别反复改。"],
+          ["叠本命夫官", "伴侣今年脾气偏拗且慢热，把小事决定权让给对方（满足天同权），你就省心了。"],
+          ["叠本命财福", "生活享乐或服务类签约磨合期长，耐心敲定后复购很稳。"],
+          ["叠本命子田", "家里软装或日常家务分工别斤斤计较，花小钱请家政直接化解陀罗磨蹭。"],
+          ["叠本命父疾", "天同主福气甜食，逢权陀留心血糖体重、湿热与肠胃消化。"],
+          ["叠本命兄仆", "服务型搭档需要哄着推着走，用亥官天梁的清晰节点验收即可。"]
+        ]
+      },
+      lu: {
+        sub: "武曲天府+禄存",
+        lead: "第一财星武曲加第一财库天府在午宫同抱禄存，铁桶金库只进不出，暗合命宫太阴禄。",
+        s1: "午宫（流兄·现金位）坐<strong>武曲 + 天府 + 禄存</strong>！武曲求财执行力第一，天府守财库第一，在午火地虽火克武金略显保守呆板（地支五行生克法则），但抱上丁干禄存再加羊陀左右夹守，恰恰成了全 12 盘里最密不透风的<strong>铁桶现金库</strong>。",
+        s2: "对宫子仆七杀冲劲足，三合戌田<strong>紫微天相</strong>、寅疾廉贞（配天喜）。紫府武相全会进午宫现金线，代表你手头的每一笔流动资金都有扎实主业、硬核资产与正规契约护航，抗风险等级拉满。",
+        s3: "午与未六合暗合，午兄「武府+禄存」与未命「日月太阴禄+擎羊」纸对折紧贴：命宫在外头奔波赚回太阴化禄（且太阴禄下半年加速到账），转手就锁进隔壁午宫的武府禄存大铁库里，一分都不漏。",
+        rows: [
+          ["叠本命命迁", "攒钱守财能力登峰造极，银行卡安全垫厚得让人踏实。"],
+          ["叠本命夫官", "主业现金回笼极扎实，重现款高毛利，绝不陪人烧钱赚吆喝。"],
+          ["叠本命财福", "双禄叠武府财库，极利大额定存、稳健收息或购置保值硬资产。"],
+          ["叠本命子田", "家庭财库充盈（会戌田紫相），置业换房或提前清偿高息贷款底气十足。"],
+          ["叠本命父疾", "手头宽裕但别抠门亏待身体，按时体检休假。"],
+          ["叠本命兄仆", "合作伙伴重诺守财、家底厚实，强强联手稳赚正财。"]
+        ]
+      },
+      sihua: {
+        sub: "酉福科忌·未命阴禄",
+        lead: "真金白银全在未命太阴禄与午兄武府禄存兜里，唯一的没安全感只是酉福机巨科忌在脑内空转。",
+        s1: "<strong>起点 · 巨门化忌（酉宫流福，与天机化科同宫，照卯宫流财）：</strong>这张盘最幽默的地方就在这儿：你明明手里有未命太阴禄+午兄武府禄存两座金山，却因为<strong>巨门化忌落在流年福德宫</strong>，总在夜深人静时胡思乱想、算细账焦虑，觉得钱还不够稳、合同还有隐患（纯属精神内耗大于现实风险）。",
+        s2: "<strong>硬撑与破题 · 天同化权（巳宫流夫+陀罗）& 天机化科（酉宫流福，借入卯财）：</strong>酉福天机化科借入卯财，让你把脑内焦虑转化成极其严密的财务风控模型与专业方案；巳夫天同化权则提醒在伴侣或合作方跟前适当放权，别啥事都一个人扛。",
+        s3: "<strong>回补出口 · 太阴化禄（未宫流命+擎羊，暗合午兄武府禄存）：</strong>禄随忌走！流年太阴化禄直接坐进你自己的<strong>流年命宫</strong>，又暗合午兄武府禄存。现实里源源不断落袋的存款和资产增量（尤其秋冬太阴禄完全兑现时），就是治愈酉福巨门忌胡思乱想的最好良药。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘是<strong>实打实的「闷声发财劳碌年」</strong>：未命「日月太阴禄+羊」拼命干活收粮，午兄「武府+禄存」铁桶锁钱；<strong>只要晚上十点后关掉酉福「机巨科忌」的脑内算盘机、少催促巳夫「同权陀」的慢搭档，钱和安稳全在你兜里。</strong>"
+      }
+    },
+    {
+      zw: 11,
+      shortWei: "武贪",
+      badge: "武贪坐羊 · 午兄双禄权头牌",
+      cite: "《紫微斗数全书》安星四化古诀、十二地支五行生克制化、空宫逢四煞昌曲阻断借星法则、四化「起于忌终于禄」与六合暗合倒叠法。",
+      yang: {
+        sub: "武曲+贪狼+羊",
+        lead: "平时稳重的丑未武贪被燥土擎羊一激，搞钱野心与专业手艺全醒了，商业爆发力极强。",
+        s1: "压轴第 12 张盘（紫微在亥），未宫坐<strong>武曲 + 贪狼</strong>。按地支五行与星情联动分析：武贪在丑未没见煞时很稳，但<mark>一旦踩进四墓地的擎羊，未土生旺武曲金与擎羊金，平静立刻被打破</mark>！武曲是算账硬核财星，贪狼是懂交际有野心的事业木，被擎羊一催，今年绝不甘心原地踏步，搞钱、拓荒、亮专业绝活（百工之人）的冲劲爆棚。",
+        s2: "对宫丑迁空宫借本宫武贪（往外跑市场全是商业机会）；三合流官亥宫<strong>紫微七杀</strong>（工作气场霸道、敢接大盘硬仗），流财卯宫<strong>廉贞破军</strong>（赚钱路子猛、砸钱扩新摊手笔也极大，必须控住烧钱冲动）。",
+        s3: "最硬的底牌在六合暗合：未宫流命（武贪+羊）直接暗合隔壁午宫流兄（<strong>天同化权 + 太阴化禄 + 丁干禄存</strong>）！十二盘里唯一的「双禄加权」超级现金池就在你枕边暗合输血，前线武贪羊冲锋完全不缺弹药。",
+        rows: [
+          ["叠本命命迁", "商业野心与专业技术大爆发，搞钱效率极高；切忌财大气粗顶撞官方或前辈。"],
+          ["叠本命夫官", "主业跨上新台阶（亥官紫杀），极利技术变现与新市场拓荒；严控卯财廉破的扩张杠杆。"],
+          ["叠本命财福", "正财偏财嗅觉敏锐、现金流水大，赚到手立刻锁进午兄金库，忌满仓梭哈。"],
+          ["叠本命子田", "有实力置换升级居住或办公场地（戌田机梁科），规划井井有条。"],
+          ["叠本命父疾", "配合申父阳巨忌照寅疾，严防合规文书瑕疵，身体留心血压、眼目与上火。"],
+          ["叠本命兄仆", "核心盟友与客源资金实力冠绝十二盘（午兄双禄权），重义守账即可大赢。"]
+        ]
+      },
+      tuo: {
+        sub: "天府+陀罗",
+        lead: "天府王爷在巳火地得火生土稳制陀罗，伴侣或搭档算账极精、慢磨条款帮你踩住刹车。",
+        s1: "巳宫（流夫）坐<strong>天府 + 陀罗</strong>。天府阳土落巳火地得火生土乘旺，且天府天生制煞（地支五行生克法则）：这颗陀罗在天府脚下根本掀不起风浪，反而让伴侣或一对一合作方表现出“捂紧账本、慢条斯理一条条抠风险”的稳重劲。",
+        s2: "对宫亥官<strong>紫微七杀</strong>想大刀阔斧冲，三合丑迁借未命武贪、酉福坐<strong>天相</strong>（「府相朝垣」稳住夫福线）！当你在未命武贪羊和卯财廉破里杀红眼想砸大钱时，巳夫这尊带陀罗的天府王爷慢吞吞踩一脚刹车，恰恰救你免于盲目烧钱。",
+        s3: "唯独要盯紧六合暗合：巳与申六合，流夫巳宫（天府+陀）台面下暗合流父申宫（<strong>太阳 + 巨门化忌 + 红鸾</strong>）！说明合作签约或家庭大事背后，容易牵扯到官方监管条款、税务合规或长辈上司的挑剔意见，手续千万别图快走捷径。",
+        rows: [
+          ["叠本命命迁", "外冲内稳，关键签约关头自带天府式的谨慎慢算盘。"],
+          ["叠本命夫官", "伴侣或核心搭档是稳健守财派，虽磨叽但能帮你看住后方大账。"],
+          ["叠本命财福", "长约合作回款稳健，府相护持下契约违约风险低。"],
+          ["叠本命子田", "置业安家或资产配置偏爱稳妥核心地段，慢挑细选不吃亏。"],
+          ["叠本命父疾", "脾胃消化偏慢、易积食腹胀，饮食清淡定时。"],
+          ["叠本命兄仆", "与稳重型大平台或老牌伙伴磨合虽慢，一旦签定就是长线铁饭碗。"]
+        ]
+      },
+      lu: {
+        sub: "同权+阴禄+禄存",
+        lead: "太阴化禄、天同化权与丁干禄存三宝齐聚午宫现金位，十二基本盘里的头号现金流霸主。",
+        s1: "午宫（流兄·现金位）是整张盘最耀眼的明珠：<mark>太阴化禄 + 天同化权 + 丁干禄存三颗重磅筹码同坐一格</mark>，左右巳陀未羊夹守！子午「天同太阴」本就是丁干最舒展的禄权同度组合，再叠午火生旺的建禄禄存，活钱造血力、融资调度力与话语权在 12 盘里独占鳌头。",
+        s2: "对宫子仆空宫全盘借去这组「同权+阴禄」（客户人脉圈同样消费力爆棚），三合戌田坐<strong>天机化科 + 天梁</strong>（双禄会权科！后方资产规划极聪明），唯三合寅疾空宫借入申父的<strong>太阳 + 巨门化忌</strong>（配天喜），提醒现金越旺越要守法合规、护好身体。",
+        s3: "午与未六合暗合，午兄「双禄加权」直接暗合喂给未命「武曲贪狼+擎羊」：既有武贪羊的前线狼性抓机会，又有午兄双禄权的超级金库供粮，只要不犯申父官非口舌，今年财运上限极高。",
+        rows: [
+          ["叠本命命迁", "手头现金流极其宽裕且掌控自如，说话办事底气十足。"],
+          ["叠本命夫官", "主业营收与现金回款双旺，客户付费爽快、复购黏度极高。"],
+          ["叠本命财福", "双禄加权会天机科，正财经营与稳健资产配置迎来丰收期。"],
+          ["叠本命子田", "购置家产、升级办公场地或增厚家庭储备金轻而易举（会戌田机梁科）。"],
+          ["叠本命父疾", "钱多活忙切忌透支身体（寅疾借阳巨忌），防过劳上火与眼目心血管负担。"],
+          ["叠本命兄仆", "身边盟友、老客与上下游全是实力派财神，和气生财共赢大局。"]
+        ]
+      },
+      sihua: {
+        sub: "午兄双禄权·申父巨忌",
+        lead: "午兄双禄加权把现金池推到顶峰，全盘唯一高压线在申父太阳巨门忌：在规则与大客面前收刀低头。",
+        s1: "<strong>起点 · 巨门化忌（申宫流父，与太阳、红鸾同度，照寅宫流疾天喜）：</strong>唯一能给这张豪华盘下绊子的，就是紧挨着未命右边的<strong>流父申宫太阳+巨门化忌</strong>！父母宫代表国家法规、税务监管、平台审核、长辈与大甲方。武贪坐羊加午兄双禄的人一顺起来最容易嫌规矩烦、说话太冲顶撞上级或监管方，一旦硬顶就会引爆文书官非（且借入寅疾伤身）。",
+        s2: "<strong>硬撑与破题 · 天同化权（午宫流兄+禄存）& 天机化科（戌宫流田+天梁）：</strong>午兄天同化权让你在商务现金谈判里稳握主动权；戌田<strong>天机化科</strong>则是专门化解申父巨门忌的合规法宝：把公司内部账目、票据与家庭资产台账整理得清清楚楚、阳光透明。",
+        s3: "<strong>回补出口 · 太阴化禄（午宫流兄，与天同权、禄存同宫）：</strong>禄随忌走！用午兄双禄加权的充裕资金，老老实实缴清合规成本、请专业法务财税把关、给大客户与长辈做足礼数（配申父红鸾人缘），巨门忌的雷就彻底哑火了。",
+        s4: "<strong>四声部合拢定调：</strong>明年这张盘手握<strong>「未命武贪羊拓荒 + 午兄双禄加权现金王牌 + 巳夫天府陀稳守 + 戌田机科理账」</strong>的王炸好牌；<strong>全年唯一铁律就是在申父「太阳巨门忌」的法规、税账与大客户面前绝不逞口舌之快，合规谦逊就能把整桶金稳稳抱回家。</strong>"
+      }
+    }
+  ];
+
+  var BOARD_ORDER = [5, 6, 7, 8, 4, "CENTER", 9, 3, 10, 2, 1, 0, 11];
+  var state = {
+    zwIdx: 0,       // 默认打开第 1 张「紫微在子」底图，12 盘随时一键切
+    stemIdx: 3,     // 默认「丁」干
+    liuBranch: 7,   // 默认「未」年（即 2027 丁未年）；-1 代表不套流年宫名纯看底图
+    entry: "yang",  // yang | tuo | lu | sihua | cell
+    tappedBranch: 7,
+    blindMode: false,
+    revealedSteps: {},
+    sbTab: "edit",
+    noteScope: "chart",
+    sideCollapsed: false,
+    drawerOpen: false,
+    clearArmed: false,
+    searchQuery: ""
+  };
+
+  function getPalLabel(bIdx) {
+    if (state.liuBranch === -1) return BRANCHES[bIdx] + "宫";
+    var offset = (state.liuBranch - bIdx + 12) % 12;
+    return PAL_LIU[offset];
+  }
+
+  function getStarSihuaMap(stemObj) {
+    var m = {};
+    m[stemObj.luStar] = "禄";
+    m[stemObj.quanStar] = "权";
+    m[stemObj.keStar] = "科";
+    m[stemObj.jiStar] = "忌";
+    return m;
+  }
+
+  function formatPalStars(gStars, bIdx, stemObj, sihuaMap) {
+    var stars = gStars[bIdx];
+    var oppIdx = (bIdx + 6) % 12;
+    var oppStars = gStars[oppIdx];
+    var isBlocked = (stars.length === 0) && (bIdx === stemObj.yangB || bIdx === stemObj.tuoB);
+    if (stars.length > 0) {
+      return {
+        isEmpty: false,
+        isBlocked: false,
+        key: stars.join("+"),
+        fullText: stars.map(function(s) {
+          var b = getBrightness(s, bIdx);
+          var h = sihuaMap[s] ? "【化" + sihuaMap[s] + "】" : "";
+          return s + (b ? "(" + b + ")" : "") + h;
+        }).join(" + ")
+      };
+    }
+    var oppTxt = oppStars.map(function(s) {
+      var h = sihuaMap[s] ? "[化" + sihuaMap[s] + "]" : "";
+      return s + h;
+    }).join("+");
+    return {
+      isEmpty: true,
+      isBlocked: isBlocked,
+      key: "空宫",
+      oppTxt: oppTxt,
+      fullText: isBlocked
+        ? ("空宫（踩入" + stemObj.name + "干" + (bIdx === stemObj.yangB ? "擎羊" : "陀罗") + "，按空宫阻断法则当场阻断不可借对宫" + oppTxt + "）")
+        : ("空宫（本轮羊陀未踩入，可借对宫" + BRANCHES[oppIdx] + "位 " + oppTxt + "；若个人盘坐四煞昌曲则阻断）")
+    };
+  }
+
+  // 看表说话四步动态发散生成器（适用于全部 12 盘 × 10 天干 × 13 地支 × 任意切入口）
+  function generateSpeakingSteps(gStars, stemObj, sihuaMap, targetBranch, chipMode) {
+    var bIdx = targetBranch;
+    var oppIdx = (bIdx + 6) % 12;
+    var tri1 = (bIdx + 4) % 12;
+    var tri2 = (bIdx + 8) % 12;
+    var ahIdx = ANHE[bIdx];
+    var prevIdx = (bIdx - 1 + 12) % 12;
+    var nextIdx = (bIdx + 1) % 12;
+
+    var curInfo = formatPalStars(gStars, bIdx, stemObj, sihuaMap);
+    var oppInfo = formatPalStars(gStars, oppIdx, stemObj, sihuaMap);
+    var t1Info = formatPalStars(gStars, tri1, stemObj, sihuaMap);
+    var t2Info = formatPalStars(gStars, tri2, stemObj, sihuaMap);
+    var ahInfo = formatPalStars(gStars, ahIdx, stemObj, sihuaMap);
+
+    var palName = getPalLabel(bIdx);
+    var domDesc = PAL_DOMAIN[palName] ? ("（主掌" + PAL_DOMAIN[palName] + "）") : "";
+    var dna = curInfo.isEmpty
+      ? (curInfo.isBlocked
+          ? "空宫大门被羊陀焊死，对宫主星进不来，全宫由这颗煞曜唱主角，最易显出心里没底又本能应激的状态。"
+          : ("原局空宫无羊陀阻断，把对宫「" + oppInfo.key + "」连同四化一起借过来当半个主人用：" + (STAR_DNA[oppInfo.key] || "")))
+      : (STAR_DNA[curInfo.key] || "");
+
+    // 芯片碰撞分析
+    var chipCollision = [];
+    if (bIdx === stemObj.yangB) {
+      var yWx = BRANCH_WX_GROUP[bIdx];
+      var yReact = yWx === "土" ? "四墓地土生羊金，环境把这把刀喂得最硬最猛，打破墓库原本的平静" :
+                   (bIdx === 6 ? "午火克羊金，平时凶性被压住，一旦叠忌则激烈溃堤" :
+                   (bIdx === 0 ? "子水泄羊金，刀锋杀伤力大幅柔化疏导" :
+                   (yWx === "金" ? "申酉金地助旺羊刃，锋芒极快极刚" : "羊刃踏入四马/桃花地，主快刀行动、竞争与外伤擦碰警惕")));
+      chipCollision.push("<strong>" + stemObj.name + "干擎羊坐守：</strong>" + yReact + "。");
+    }
+    if (bIdx === stemObj.tuoB) {
+      var tReact = BRANCH_WX_GROUP[bIdx] === "火" ? "火炼陀罗金，心里急得冒烟、脚底下却黏糊迈不开步" :
+                   (BRANCH_WX_GROUP[bIdx] === "土" ? "墓库土生陀罗金，闷在肚子里反复纠缠拉锯极久" : "陀罗入驻主慢磨、拖延与暗处反复推敲");
+      chipCollision.push("<strong>" + stemObj.name + "干陀罗坐守：</strong>" + tReact + "。");
+    }
+    if (bIdx === stemObj.luB) {
+      chipCollision.push("<strong>" + stemObj.name + "干禄存坐守：</strong>建禄老家厚实俸禄入宫，且前格" + BRANCHES[stemObj.yangB] + "羊、后格" + BRANCHES[stemObj.tuoB] + "陀左右夹守（羊陀夹禄），兜里有真金白银活水，但捂得极紧不肯乱撒。");
+    }
+    if (state.liuBranch !== -1) {
+      var luanB = (3 - state.liuBranch + 12) % 12;
+      var xiB = (luanB + 6) % 12;
+      if (bIdx === luanB) chipCollision.push("<strong>流年红鸾同度：</strong>增添人缘好感、公开喜庆或契约贵人缓冲（若在疾厄叠羊亦留意见血微创应象）。");
+      if (bIdx === xiB) chipCollision.push("<strong>流年天喜同度：</strong>带来人际热闹与喜讯催化。");
+    }
+
+    // 检查本宫是否撞上当前天干四化
+    var hitHua = [];
+    gStars[bIdx].forEach(function(s) {
+      if (sihuaMap[s]) hitHua.push(s + "化" + sihuaMap[s]);
+    });
+    if (hitHua.length) {
+      chipCollision.push("<mark>双轨同宫撞车：" + hitHua.join("、") + "直接落入本宫</mark>，星曜四化与地支位置正面共振，这是看图说话必须优先拎出来的重音！");
+    }
+
+    var step1 = "<strong>坐标：</strong>" + BRANCHES[bIdx] + "宫 · " + palName + domDesc + " ｜ " + BRANCH_TERRAIN[bIdx] + "。<br>" +
+      "<strong>坐星底色：</strong>" + curInfo.fullText + "。" + dna + "<br>" +
+      (chipCollision.length ? chipCollision.join(" ") : "本宫无流年禄羊陀直踩，纯以本宫星曜脾气承接三方四正之气。");
+
+    // 对宫是否有化忌直冲
+    var oppHasJi = gStars[oppIdx].some(function(s) { return sihuaMap[s] === "忌"; });
+    var step2 = "<strong>对宫照冲（" + BRANCHES[oppIdx] + "·" + getPalLabel(oppIdx) + "）：</strong>" + oppInfo.fullText + "。" +
+      (oppHasJi
+        ? "<mark>注意对宫带" + stemObj.jiStar + "化忌正面直冲本宫</mark>（忌冲破坏力大于坐忌本宫），外部环境或对向关系容易突然甩来压力与口舌，切忌当场硬顶。"
+        : "对宫是本宫的内心投射与外在镜子，解本宫必须把对宫星性合参进来。") + "<br>" +
+      "<strong>三合会照：</strong>一翼是 <strong>" + BRANCHES[tri1] + "·" + getPalLabel(tri1) + "</strong>（" + t1Info.fullText + "），另一翼是 <strong>" + BRANCHES[tri2] + "·" + getPalLabel(tri2) + "</strong>（" + t2Info.fullText + "）。三方四正开会合在一起，决定了这格行动时的资源后盾与手段风格。";
+
+    // 六合暗合与夹宫
+    var ahChips = [];
+    if (ahIdx === stemObj.luB) ahChips.push("禄存");
+    if (ahIdx === stemObj.yangB) ahChips.push("擎羊");
+    if (ahIdx === stemObj.tuoB) ahChips.push("陀罗");
+    var jiaNote = "";
+    if ((prevIdx === stemObj.tuoB && nextIdx === stemObj.yangB) || (prevIdx === stemObj.yangB && nextIdx === stemObj.tuoB)) {
+      jiaNote = " 同时左右邻宫（" + BRANCHES[prevIdx] + "、" + BRANCHES[nextIdx] + "）恰好构成<strong>羊陀夹本宫</strong>，外部边界收得很紧，行动处处受制衡但也锁住了底盘。";
+    }
+    var step3 = "<strong>纸对折六合暗合（" + BRANCHES[bIdx] + "↔" + BRANCHES[ahIdx] + "·" + getPalLabel(ahIdx) + "）：</strong>暗合宫坐 " + ahInfo.fullText +
+      (ahChips.length ? ("（带<strong>" + ahChips.join("/") + "</strong>）") : "") + "。叠宫是台面上的明因，暗合是台面下悄悄牵动的暗线：本宫表面上的动作，私底下一直受 " + BRANCHES[ahIdx] + "宫（" + getPalLabel(ahIdx) + "）的利益、心态或资源牵引。" + jiaNote;
+
+    // 倒叠个人盘六线看表说话模板
+    var coreAct = bIdx === stemObj.yangB ? "快刀破旧、竞争摩擦或硬扛立规" :
+                  (bIdx === stemObj.tuoB ? "慢工细磨、反复拉锯或心结纠缠" :
+                  (bIdx === stemObj.luB ? "捂紧现金池、稳健蓄水与资源托底" : "星曜本色发挥与三方联动"));
+    var starTag = curInfo.isEmpty ? (curInfo.isBlocked ? "空宫独坐煞星" : ("借" + oppInfo.key)) : curInfo.key;
+    var rows = [
+      ["叠个人命迁线", "把「" + starTag + "」推到个人台前，今年自身脾气与对外姿态直接显出【" + coreAct + "】的特征，出行与重大转向皆由此起。"],
+      ["叠个人夫官线", "工作打法或伴侣合作撞上「" + starTag + "」，在职场权责或亲密互动里围绕【" + coreAct + "】展开重整。"],
+      ["叠个人财福线", "现金进出与理财心态受「" + starTag + "」主导，求财方式与精神内耗点紧扣【" + coreAct + "】。"],
+      ["叠个人子田线", "家宅资产、库房场地或晚辈合伙底盘踩进「" + starTag + "」，居家变动与财库留存按【" + coreAct + "】应象。"],
+      ["叠个人父疾线", "文书牌照、上级机构往来或身体脏器负荷感应「" + starTag + "」，合规审查与日常作息须顺应其五行收放。"],
+      ["叠个人兄仆线", "上下游供应链、手头活钱与平辈朋友圈落入「" + starTag + "」，人际分账与合作边界呈现【" + coreAct + "】。"]
+    ];
+
+    return {
+      coordTitle: BRANCHES[bIdx] + "宫 · " + palName + "（" + curInfo.key + "）",
+      oppTitle: "对:" + BRANCHES[oppIdx] + getPalLabel(oppIdx) + " ｜ 合:" + BRANCHES[tri1] + getPalLabel(tri1) + "·" + BRANCHES[tri2] + getPalLabel(tri2),
+      ahTitle: BRANCHES[bIdx] + "↔" + BRANCHES[ahIdx] + "（" + getPalLabel(ahIdx) + "）",
+      s1: step1,
+      s2: step2,
+      s3: step3,
+      rows: rows
+    };
+  }
+
+  function renderControls() {
+    // 1. 十二基本盘条
+    var bHtml = "";
+    for (var i = 0; i < 12; i++) {
+      var g = buildGridStars(i);
+      var weiS = g[7].length ? g[7].map(function(x){return SHORT_STAR[x];}).join("") : "空";
+      var act = i === state.zwIdx ? " act-base" : "";
+      bHtml += '<button type="button" class="zw-sbtn' + act + '" data-zw="' + i + '">' +
+        '<span class="zw-sbtn-main">紫在' + BRANCHES[i] + '</span>' +
+        '<span class="zw-sbtn-sub">' + ("未:" + weiS) + '</span>' +
+      '</button>';
+    }
+    document.getElementById("baseStrip").innerHTML = bHtml;
+    document.getElementById("baseHint").textContent =
+      "当前骨架：" + (state.zwIdx + 1) + "/12 紫微在" + BRANCHES[state.zwIdx] + "盘";
+
+    // 2. 十天干条
+    var sHtml = "";
+    var AUX_SHORT = {"文昌":"昌","文曲":"曲","左辅":"左","右弼":"右"};
+    STEMS.forEach(function(st, idx) {
+      var act = idx === state.stemIdx ? " act-stem" : "";
+      var jShort = SHORT_STAR[st.jiStar] || AUX_SHORT[st.jiStar] || st.jiStar[0];
+      var lShort = SHORT_STAR[st.luStar] || AUX_SHORT[st.luStar] || st.luStar[0];
+      sHtml += '<button type="button" class="zw-sbtn' + act + '" data-stem="' + idx + '">' +
+        '<span class="zw-sbtn-main">' + st.name + '</span>' +
+        '<span class="zw-sbtn-sub">' + jShort + '忌·' + lShort + '禄</span>' +
+      '</button>';
+    });
+    document.getElementById("stemStrip").innerHTML = sHtml;
+
+    // 3. 流年地支条（含“纯底图”）
+    var lHtml = '<button type="button" class="zw-sbtn' + (state.liuBranch === -1 ? " act-branch" : "") + '" data-branch="-1">' +
+      '<span class="zw-sbtn-main">纯底图</span><span class="zw-sbtn-sub">不套流宫</span></button>';
+    for (var bi = 0; bi < 12; bi++) {
+      var actB = bi === state.liuBranch ? " act-branch" : "";
+      lHtml += '<button type="button" class="zw-sbtn' + actB + '" data-branch="' + bi + '">' +
+        '<span class="zw-sbtn-main">' + BRANCHES[bi] + '年</span>' +
+        '<span class="zw-sbtn-sub">' + BRANCH_WX[bi] + '</span>' +
+      '</button>';
+    }
+    document.getElementById("branchStrip").innerHTML = lHtml;
+
+    // 预设高亮与干支气机提示
+    var pBtns = document.querySelectorAll(".zw-pbtn");
+    for (var pi = 0; pi < pBtns.length; pi++) {
+      var ps = parseInt(pBtns[pi].getAttribute("data-stem"), 10);
+      var pb = parseInt(pBtns[pi].getAttribute("data-branch"), 10);
+      pBtns[pi].classList.toggle("active", ps === state.stemIdx && pb === state.liuBranch);
+    }
+    document.getElementById("ganzhiHint").textContent = describeGanZhi(STEMS[state.stemIdx], state.liuBranch);
+  }
+
+  function renderBoardAndOutput() {
+    var gStars = buildGridStars(state.zwIdx);
+    var stemObj = STEMS[state.stemIdx];
+    var sihuaMap = getStarSihuaMap(stemObj);
+    var luanB = state.liuBranch !== -1 ? ((3 - state.liuBranch + 12) % 12) : -1;
+    var xiB = luanB !== -1 ? ((luanB + 6) % 12) : -1;
+
+    // 定位四化落宫（辅星标注“随生时/生月”）
+    var sihuaLoc = { "禄": -1, "权": -1, "科": -1, "忌": -1 };
+    for (var bi = 0; bi < 12; bi++) {
+      gStars[bi].forEach(function(s) {
+        if (sihuaMap[s]) sihuaLoc[sihuaMap[s]] = bi;
+      });
+    }
+    function locText(hType, starName) {
+      var loc = sihuaLoc[hType];
+      if (loc !== -1) return BRANCHES[loc] + "·" + getPalLabel(loc);
+      if (starName === "文昌" || starName === "文曲") return "随生时" + starName + "(无流曜)";
+      return "随生月" + starName + "(无流曜)";
+    }
+
+    // 计算当前切入口对应的目标宫位与几何高亮
+    var anchorB = -1;
+    if (state.entry === "yang") anchorB = stemObj.yangB;
+    else if (state.entry === "tuo") anchorB = stemObj.tuoB;
+    else if (state.entry === "lu") anchorB = stemObj.luB;
+    else if (state.entry === "cell") anchorB = state.tappedBranch;
+
+    var focusMap = {};
+    var relMap = {};
+    if (anchorB !== -1) {
+      focusMap[anchorB] = state.entry === "yang" ? "focus-red" :
+                          (state.entry === "tuo" ? "focus-amber" :
+                          (state.entry === "lu" ? "focus-green" : "focus-blue"));
+      relMap[(anchorB + 6) % 12] = { cls: "rel-opp", txt: "对宫" };
+      relMap[(anchorB + 4) % 12] = { cls: "rel-tri", txt: "三合" };
+      relMap[(anchorB + 8) % 12] = { cls: "rel-tri", txt: "三合" };
+      relMap[ANHE[anchorB]] = { cls: "rel-anhe", txt: "暗合" };
+    } else {
+      if (sihuaLoc["禄"] !== -1) focusMap[sihuaLoc["禄"]] = "focus-green";
+      if (sihuaLoc["权"] !== -1) focusMap[sihuaLoc["权"]] = "focus-amber";
+      if (sihuaLoc["科"] !== -1) focusMap[sihuaLoc["科"]] = "focus-blue";
+      if (sihuaLoc["忌"] !== -1) {
+        focusMap[sihuaLoc["忌"]] = "focus-red";
+        var jOpp = (sihuaLoc["忌"] + 6) % 12;
+        if (!focusMap[jOpp]) relMap[jOpp] = { cls: "rel-opp", txt: "忌冲" };
+      }
+    }
+
+    // 更新切入口副标题
+    var ySt = gStars[stemObj.yangB].length ? gStars[stemObj.yangB].map(function(x){return SHORT_STAR[x];}).join("") : "空阻";
+    var tSt = gStars[stemObj.tuoB].length ? gStars[stemObj.tuoB].map(function(x){return SHORT_STAR[x];}).join("") : "空阻";
+    var lSt = gStars[stemObj.luB].length ? gStars[stemObj.luB].map(function(x){return SHORT_STAR[x];}).join("") : "空借";
+    document.getElementById("subYang").textContent = BRANCHES[stemObj.yangB] + getPalLabel(stemObj.yangB) + "·" + ySt;
+    document.getElementById("subTuo").textContent = BRANCHES[stemObj.tuoB] + getPalLabel(stemObj.tuoB) + "·" + tSt;
+    document.getElementById("subLu").textContent = BRANCHES[stemObj.luB] + getPalLabel(stemObj.luB) + "·" + lSt;
+    document.getElementById("subSihua").textContent = stemObj.jiStar + "忌→" + stemObj.luStar + "禄";
+    document.getElementById("subCell").textContent = BRANCHES[state.tappedBranch] + "·" + getPalLabel(state.tappedBranch);
+
+    var eTabs = document.querySelectorAll(".zw-etab");
+    for (var ei = 0; ei < eTabs.length; ei++) {
+      eTabs[ei].classList.toggle("active", eTabs[ei].getAttribute("data-entry") === state.entry);
+    }
+
+    // 渲染 4x4 方盘
+    var filmLabel = state.liuBranch === -1
+      ? (stemObj.name + "干投射（纯底图）")
+      : (stemObj.name + BRANCHES[state.liuBranch] + "流年盘");
+    var focusHeadline = anchorB !== -1
+      ? ("切入口：" + BRANCHES[anchorB] + "宫" + getPalLabel(anchorB) + "（" + formatPalStars(gStars, anchorB, stemObj, sihuaMap).key + "）")
+      : ("切入口：" + stemObj.name + "干四化全链（起忌终禄）");
+
+    var boardHtml = "";
+    BOARD_ORDER.forEach(function(item) {
+      if (item === "CENTER") {
+        boardHtml += '<div class="zw-center">' +
+          '<div>' +
+            '<div class="zw-c-top">' +
+              '<span class="zw-c-name">紫微在' + BRANCHES[state.zwIdx] + '底图</span>' +
+              '<span class="zw-c-film">' + filmLabel + '</span>' +
+            '</div>' +
+            '<div class="zw-c-mid">' +
+              '<span style="color:var(--zw-ink-muted)">' + stemObj.name + '干神煞：' +
+                BRANCHES[stemObj.luB] + '禄 · ' + BRANCHES[stemObj.yangB] + '羊 · ' + BRANCHES[stemObj.tuoB] + '陀</span>' +
+              '<div class="zw-c-focus-val" style="color:var(--zw-red)">' + focusHeadline + '</div>' +
+            '</div>' +
+            '<div class="zw-c-sihua">' +
+              '<span><strong style="color:var(--zw-green)">' + stemObj.luStar + '禄</strong>→' + locText("禄", stemObj.luStar) + '</span>' +
+              '<span><strong style="color:var(--zw-amber)">' + stemObj.quanStar + '权</strong>→' + locText("权", stemObj.quanStar) + '</span>' +
+              '<span><strong style="color:var(--zw-blue)">' + stemObj.keStar + '科</strong>→' + locText("科", stemObj.keStar) + '</span>' +
+              '<span><strong style="color:var(--zw-red)">' + stemObj.jiStar + '忌</strong>→' + locText("忌", stemObj.jiStar) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="zw-c-foot">' +
+            '<span>' +
+              '<i class="zw-legend-dot" style="background:var(--zw-blue)"></i>对宫/冲 ' +
+              '<i class="zw-legend-dot" style="background:var(--zw-green)"></i>三合 ' +
+              '<i class="zw-legend-dot" style="background:var(--zw-amber)"></i>暗合' +
+            '</span>' +
+            '<span>点任意宫格或下方切入口看表发散</span>' +
+          '</div>' +
+        '</div>';
+        return;
+      }
+
+      var bIdx = item;
+      var stars = gStars[bIdx];
+      var oppStars = gStars[(bIdx + 6) % 12];
+      var cls = ["zw-cell"];
+      if (focusMap[bIdx]) cls.push(focusMap[bIdx]);
+      else if (relMap[bIdx]) cls.push(relMap[bIdx].cls);
+
+      var pLbl = getPalLabel(bIdx);
+      var isMing = (state.liuBranch !== -1 && bIdx === state.liuBranch);
+
+      var row2 = "";
+      if (stars.length > 0) {
+        row2 = '<div class="zw-stars">' + stars.map(function(s) {
+          var b = getBrightness(s, bIdx);
+          return '<span>' + s + (b ? '<sub class="zw-star-b">' + b + '</sub>' : '') + '</span>';
+        }).join(" ") + '</div>';
+      } else {
+        var isBlk = (bIdx === stemObj.yangB || bIdx === stemObj.tuoB);
+        var oppS = oppStars.length === 2 ? (SHORT_STAR[oppStars[0]] + SHORT_STAR[oppStars[1]]) : oppStars.join("");
+        row2 = isBlk
+          ? '<span class="zw-empty-line blocked">空·禁借' + oppS + '</span>'
+          : '<span class="zw-empty-line">空·借' + oppS + '</span>';
+      }
+
+      var chips = "";
+      var cCount = 0;
+      stars.forEach(function(s) {
+        var h = sihuaMap[s];
+        if (!h) return;
+        var sShort = SHORT_STAR[s] || s[0];
+        if (h === "禄") { chips += '<span class="zw-chip zw-chip-lu">' + sShort + '禄</span>'; cCount++; }
+        if (h === "权") { chips += '<span class="zw-chip zw-chip-quan">' + sShort + '权</span>'; cCount++; }
+        if (h === "科") { chips += '<span class="zw-chip zw-chip-ke">' + sShort + '科</span>'; cCount++; }
+        if (h === "忌") { chips += '<span class="zw-chip zw-chip-ji">' + sShort + '忌</span>'; cCount++; }
+      });
+      if (bIdx === stemObj.yangB) { chips += '<span class="zw-chip zw-chip-yang">擎羊</span>'; cCount++; }
+      if (bIdx === stemObj.luB) { chips += '<span class="zw-chip zw-chip-lu">禄存</span>'; cCount++; }
+      if (bIdx === stemObj.tuoB) { chips += '<span class="zw-chip zw-chip-tuo">陀罗</span>'; cCount++; }
+      if (bIdx === luanB) { chips += '<span class="zw-chip zw-chip-luan">红鸾</span>'; cCount++; }
+      if (bIdx === xiB) { chips += '<span class="zw-chip zw-chip-luan">天喜</span>'; cCount++; }
+      if (relMap[bIdx] && cCount <= 1) {
+        chips += '<span class="zw-rel-tag">' + relMap[bIdx].txt + '</span>';
+      }
+
+      boardHtml += '<div class="' + cls.join(" ") + '" data-branch="' + bIdx + '">' +
+        '<div class="zw-cell-row1">' +
+          '<span class="zw-pal-name' + (isMing ? ' is-ming' : '') + '">' + pLbl + '</span>' +
+          '<span class="zw-branch-wx">' + BRANCHES[bIdx] + '·' + BRANCH_WX[bIdx] + '</span>' +
+        '</div>' +
+        '<div class="zw-cell-row2">' + row2 + '</div>' +
+        '<div class="zw-cell-row3">' + chips + '</div>' +
+      '</div>';
+    });
+    document.getElementById("zwBoard").innerHTML = boardHtml;
+
+    // 盲练包装器
+    function wrapAnswer(stepKey, innerHtml) {
+      if (!state.blindMode || state.revealedSteps[stepKey]) {
+        return '<div class="zw-ans-wrap">' + innerHtml + '</div>';
+      }
+      return '<div class="zw-ans-wrap">' +
+        '<button type="button" class="zw-blind-mask" data-reveal="' + stepKey + '">先看着上方方盘默想一遍 → 点击展开本步核对 ▾</button>' +
+      '</div>';
+    }
+
+    // 渲染看表说话四步发散内容（2027 丁未年启用全套手写精解样本，其余干支走动态推演引擎）
+    var artHtml = "";
+    var isDingWeiBespoke = (state.stemIdx === 3 && state.liuBranch === 7 && (state.entry === "yang" || state.entry === "tuo" || state.entry === "lu" || state.entry === "sihua"));
+    if (isDingWeiBespoke) {
+      var dwChart = DINGWEI_BESPOKE[state.zwIdx];
+      if (state.entry !== "sihua") {
+        var d = dwChart[state.entry];
+        var bF = state.entry === "yang" ? 7 : (state.entry === "tuo" ? 5 : 6);
+        var bO = (bF + 6) % 12, bT1 = (bF + 4) % 12, bT2 = (bF + 8) % 12, bA = ANHE[bF];
+        var leadC = state.entry === "yang" ? "" : (state.entry === "tuo" ? " amber" : " green");
+        var rHtml = d.rows.map(function(r){ return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+        artHtml =
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第一步 · 看本宫（2027 丁未精解样本）</h2><span class="zw-sec-coord c-red">' + BRANCHES[bF] + getPalLabel(bF) + ' · ' + d.sub + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：这格是什么五行？主星是什么底色（空宫阻断借星没有）？跟当前羊/陀/禄与四化撞出什么反应？</p>' +
+          wrapAnswer("dw1", '<p class="zw-lead' + leadC + '">' + d.lead + '</p><p class="zw-p">' + d.s1 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第二步 · 拉三方四正（对宫照冲 + 三合两翼）</h2><span class="zw-sec-coord c-blue">对:' + BRANCHES[bO] + getPalLabel(bO) + ' ｜ 合:' + BRANCHES[bT1] + getPalLabel(bT1) + '·' + BRANCHES[bT2] + getPalLabel(bT2) + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：蓝线对宫是谁在照或带忌直冲？绿线三合两翼给的是什么后盾？</p>' +
+          wrapAnswer("dw2", '<p class="zw-p">' + d.s2 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第三步 · 折六合暗合与夹邻（台面下暗线）</h2><span class="zw-sec-coord c-amber">' + BRANCHES[bF] + '↔' + BRANCHES[bA] + '（' + getPalLabel(bA) + '）</span></div>' +
+          '<p class="zw-prompt-q">看图自问：把方盘沿中轴线左右对折，琥珀线暗合哪一宫？台面下牵着哪笔钱或哪股力？</p>' +
+          wrapAnswer("dw3", '<p class="zw-p">' + d.s3 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第四步 · 叠个人盘六线开口说（上面看事 · 下面看根）</h2><span class="zw-sec-coord c-green">2027 丁未六线显化</span></div>' +
+          '<p class="zw-prompt-q">看图自问：这格压在个人盘命迁、夫官、财福、子田、父疾、兄仆六条线上，各应什么具体事？</p>' +
+          wrapAnswer("dw4", '<table class="zw-table"><thead><tr><th>叠入个人宫线</th><th>2027 丁未年具体显化颗粒度</th></tr></thead><tbody>' + rHtml + '</tbody></table>') +
+          '<div class="zw-footnote">本盘出处：' + dwChart.cite + '</div></section>';
+      } else {
+        var sh = dwChart.sihua;
+        artHtml =
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第一步 · 起点空缺：巨门化忌（2027 丁未精解样本）</h2><span class="zw-sec-coord c-red">落 ' + locText("忌", "巨门") + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：巨门化忌落在哪一宫、直冲对面谁？有没有撞上未羊、巳陀或午禄？</p>' +
+          wrapAnswer("dws1", '<p class="zw-lead blue">' + sh.lead + '</p><p class="zw-p">' + sh.s1 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第二步 · 发力与破题：天同化权 & 天机化科</h2><span class="zw-sec-coord c-blue">权:' + locText("权", "天同") + ' ｜ 科:' + locText("科", "天机") + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：哪一宫在立主见掌权？哪一宫靠动脑或明文方案解扣？</p>' +
+          wrapAnswer("dws2", '<p class="zw-p">' + sh.s2 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第三步 · 回补出口：太阴化禄（禄随忌走）</h2><span class="zw-sec-coord c-green">落 ' + locText("禄", "太阴") + '</span></div>' +
+          '<p class="zw-prompt-q">看图自问：太阴化禄从哪一宫慢工回补？与午宫禄存有没有形成双禄联动？</p>' +
+          wrapAnswer("dws3", '<p class="zw-p">' + sh.s3 + '</p>') + '</section>' +
+          '<section class="zw-sec"><div class="zw-sec-head"><h2 class="zw-sec-title">第四步 · 四声部合拢定调（羊 · 陀 · 禄 · 四化合参）</h2><span class="zw-sec-coord c-amber">紫微在' + BRANCHES[state.zwIdx] + ' × 2027 丁未年</span></div>' +
+          '<p class="zw-prompt-q">看图自问：把四个切入口合回这张图，明年真正唱主角的是哪一两件事？</p>' +
+          wrapAnswer("dws4", '<p class="zw-p">' + sh.s4 + '</p>') +
+          '<div class="zw-footnote">本盘出处：' + dwChart.cite + '</div></section>';
+      }
+    } else if (anchorB !== -1) {
+      var sp = generateSpeakingSteps(gStars, stemObj, sihuaMap, anchorB, state.entry);
+      var rowsHtml = sp.rows.map(function(r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+      }).join("");
+
+      artHtml =
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第一步 · 看本宫（地支五行 × 主星底色 × 筹码阻断）</h2>' +
+            '<span class="zw-sec-coord c-red">' + sp.coordTitle + '</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：这格是什么五行土/火/水/木/金？主星是什么脾气（若空宫被羊陀焊死借星没有）？有四化同宫撞车吗？</p>' +
+          wrapAnswer("s1", '<p class="zw-p">' + sp.s1 + '</p>') +
+        '</section>' +
+
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第二步 · 拉三方四正（对宫镜子/忌冲 + 三合两翼）</h2>' +
+            '<span class="zw-sec-coord c-blue">' + sp.oppTitle + '</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：蓝线对宫是谁在照或带忌直冲？绿线三合两翼拿的是财库府相、机月同梁还是杀破狼？</p>' +
+          wrapAnswer("s2", '<p class="zw-p">' + sp.s2 + '</p>') +
+        '</section>' +
+
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第三步 · 折六合暗合与夹邻（台面下暗线）</h2>' +
+            '<span class="zw-sec-coord c-amber">' + sp.ahTitle + '</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：把方盘沿中轴线左右对折，琥珀线暗合的是哪一宫？带不带禄存或化忌？左右有没有被羊陀夹住？</p>' +
+          wrapAnswer("s3", '<p class="zw-p">' + sp.s3 + '</p>') +
+        '</section>' +
+
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第四步 · 叠个人六线开口说（上面看事 · 下面看根）</h2>' +
+            '<span class="zw-sec-coord c-green">一格推六线</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：如果这格压在某人本命/大限的命迁、夫官、财福、子田、父疾、兄仆上，分别讲哪件具体事？</p>' +
+          wrapAnswer("s4",
+            '<table class="zw-table">' +
+              '<thead><tr><th>叠入个人宫线</th><th>看表发散开口切入点</th></tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>'
+          ) +
+          '<div class="zw-footnote">算理依据：六十星系同对宫合参法、十二地支五行生克（四墓地土生羊金）、空宫逢羊陀阻断借星法则、六合暗合与分轨倒叠法。</div>' +
+        '</section>';
+    } else {
+      // 四化链切入：起于忌 -> 权/科 -> 终于禄 + 双轨撞车点自动盘点
+      var jiB = sihuaLoc["忌"];
+      var luB = sihuaLoc["禄"];
+      var quanB = sihuaLoc["权"];
+      var keB = sihuaLoc["科"];
+
+      var jiStep = "";
+      if (jiB !== -1) {
+        var jiOpp = (jiB + 6) % 12;
+        var jiAh = ANHE[jiB];
+        var jiHits = [];
+        if (jiB === stemObj.yangB) jiHits.push("直接撞上<strong>擎羊</strong>（焦虑变硬刚冲突）");
+        if (jiB === stemObj.tuoB) jiHits.push("直接撞上<strong>陀罗</strong>（双暗磨，冷战纠结拉锯）");
+        if (jiB === stemObj.luB) jiHits.push("与<strong>禄存同宫</strong>（羊陀夹忌带禄，有粮但紧盯精算）");
+        jiStep = "<strong>" + stemObj.jiStar + "化忌</strong>落入 <strong>" + BRANCHES[jiB] + "·" + getPalLabel(jiB) + "</strong>（" + formatPalStars(gStars, jiB, stemObj, sihuaMap).fullText + "），" +
+          "正面<strong>忌冲对宫 " + BRANCHES[jiOpp] + "·" + getPalLabel(jiOpp) + "</strong>，台面下<strong>暗合 " + BRANCHES[jiAh] + "·" + getPalLabel(jiAh) + "</strong>。" +
+          (jiHits.length ? ("<mark>双轨共振：" + jiHits.join("，") + "</mark>！") : "本宫未与羊陀同度，重点防被忌直冲的对宫受挫求安慰。");
+      } else {
+        jiStep = "<strong>" + stemObj.jiStar + "化忌</strong>属于辅星四化（<strong>无流曜，随个人本命生时" + stemObj.jiStar + "落宫</strong>发作）：在个人盘上先抓生时" + stemObj.jiStar + "所在宫位定文书/情绪空缺，并查看其对冲宫是否撞上今年的" + BRANCHES[stemObj.yangB] + "羊或" + BRANCHES[stemObj.tuoB] + "陀。";
+      }
+
+      var qkParts = [];
+      if (quanB !== -1) {
+        qkParts.push("<strong>发力掌权（" + stemObj.quanStar + "化权 → " + BRANCHES[quanB] + "·" + getPalLabel(quanB) + "）：</strong>" + formatPalStars(gStars, quanB, stemObj, sihuaMap).fullText +
+          (quanB === stemObj.yangB ? "（叠擎羊，推进极强势果断）" : (quanB === stemObj.tuoB ? "（叠陀罗，嘴上要权行动慢磨）" : "")) + "。");
+      }
+      if (keB !== -1) {
+        qkParts.push("<strong>台面破题（" + stemObj.keStar + "化科 → " + BRANCHES[keB] + "·" + getPalLabel(keB) + "）：</strong>" + formatPalStars(gStars, keB, stemObj, sihuaMap).fullText + "，靠公开方案、名声或明文规矩解扣。");
+      } else {
+        qkParts.push("<strong>台面破题（" + stemObj.keStar + "化科）：</strong>随个人本命生时/生月" + stemObj.keStar + "落宫显化贵人名声与明文条理。");
+      }
+
+      var luStep = "";
+      if (luB !== -1) {
+        var luHits = [];
+        if (luB === stemObj.luB) luHits.push("与<strong>" + BRANCHES[stemObj.luB] + "宫禄存同度成双禄同宫</strong>（现金流头牌爆发位！）");
+        if ((luB + 6) % 12 === stemObj.luB || (luB + 4) % 12 === stemObj.luB || (luB + 8) % 12 === stemObj.luB) luHits.push("与<strong>" + BRANCHES[stemObj.luB] + "宫禄存三方对拱成双禄交驰</strong>");
+        if (ANHE[luB] === stemObj.luB) luHits.push("与<strong>" + BRANCHES[stemObj.luB] + "宫禄存六合暗合成明暗双禄</strong>");
+        if (luB === stemObj.yangB) luHits.push("同坐<strong>擎羊</strong>（劳碌拼抢得财，汗水换厚利）");
+        if (luB === stemObj.tuoB) luHits.push("同坐<strong>陀罗</strong>（慢磨得财，回款虽慢底子实）");
+        luStep = "<strong>" + stemObj.luStar + "化禄</strong>落入 <strong>" + BRANCHES[luB] + "·" + getPalLabel(luB) + "</strong>（" + formatPalStars(gStars, luB, stemObj, sihuaMap).fullText + "）。" +
+          (luHits.length ? ("<mark>" + luHits.join("；") + "</mark>。") : "") +
+          "按「禄随忌走」铁律，要用这格多出来的资源与顺遂感，去填补<strong>化忌本宫</strong>的空缺（绝不拿禄去补被忌冲的对宫）。";
+      }
+
+      // 第四步：自动扫描全盘“四化 × 禄羊陀”双轨撞车点，合拢定主次
+      var collisions = [];
+      [stemObj.yangB, stemObj.tuoB, stemObj.luB].forEach(function(sb) {
+        var sLabel = sb === stemObj.yangB ? "擎羊" : (sb === stemObj.tuoB ? "陀罗" : "禄存");
+        var hits = [];
+        gStars[sb].forEach(function(st) { if (sihuaMap[st]) hits.push(st + "化" + sihuaMap[st]); });
+        var isEmptyBlk = gStars[sb].length === 0 && (sb === stemObj.yangB || sb === stemObj.tuoB);
+        var oppJi = gStars[(sb + 6) % 12].some(function(st) { return sihuaMap[st] === "忌"; });
+        if (hits.length) {
+          collisions.push("<li><strong>" + BRANCHES[sb] + "·" + getPalLabel(sb) + "：</strong>" + sLabel + "与<strong>" + hits.join("+") + "</strong>正面同宫撞车（全盘头号重音）</li>");
+        } else if (isEmptyBlk) {
+          collisions.push("<li><strong>" + BRANCHES[sb] + "·" + getPalLabel(sb) + "：</strong>空宫踩入<strong>" + sLabel + "</strong>当场阻断借星" + (oppJi ? "，且迎面吃对宫化忌直冲（高危风控位）" : "") + "</li>");
+        } else if (oppJi) {
+          collisions.push("<li><strong>" + BRANCHES[sb] + "·" + getPalLabel(sb) + "：</strong>" + sLabel + "受对宫<strong>" + stemObj.jiStar + "化忌直冲</strong>（防外部突发冲击）</li>");
+        }
+      });
+      if (!collisions.length) {
+        collisions.push("<li>本轮四化与禄羊陀分落不同宫格（未同宫撞车），主线优先抓<strong>" + locText("忌", stemObj.jiStar) + "的化忌空缺</strong>与<strong>" + BRANCHES[stemObj.yangB] + getPalLabel(stemObj.yangB) + "擎羊</strong>两处。</li>");
+      }
+
+      artHtml =
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第一步 · 抓起点空缺（化忌在哪、冲谁、撞没撞羊陀）</h2>' +
+            '<span class="zw-sec-coord c-red">' + stemObj.jiStar + '化忌 → ' + locText("忌", stemObj.jiStar) + '</span>' +
+          '</div>' +
+          '<p class="zw-lead blue">' + stemObj.name + '干总心路：' + stemObj.chain + '</p>' +
+          '<p class="zw-prompt-q">看图自问：红标化忌落在哪个格子、直冲对面谁？有没有跟羊/陀/禄撞在同一格？</p>' +
+          wrapAnswer("sh1", '<p class="zw-p">' + jiStep + '</p>') +
+        '</section>' +
+
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第二步 · 找发力点与破题招（化权 × 化科）</h2>' +
+            '<span class="zw-sec-coord c-blue">权:' + locText("权", stemObj.quanStar) + ' ｜ 科:' + locText("科", stemObj.keStar) + '</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：为了应付上面那颗忌，哪一宫在硬撑拿主意（权）？哪一宫靠专业名声或条文公开解扣（科）？</p>' +
+          wrapAnswer("sh2", '<p class="zw-p">' + qkParts.join("<br>") + '</p>') +
+        '</section>' +
+
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第三步 · 找禄随忌走出口（化禄 × 禄存交汇）</h2>' +
+            '<span class="zw-sec-coord c-green">' + stemObj.luStar + '化禄 → ' + locText("禄", stemObj.luStar) + '</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：绿标化禄从哪一宫生出来去补化忌本宫？跟 ' + BRANCHES[stemObj.luB] + '宫禄存有没有构成同宫、三合或暗合双禄？</p>' +
+          wrapAnswer("sh3", '<p class="zw-p">' + luStep + '</p>') +
+        '</section>' +
+
+        '<section class="zw-sec">' +
+          '<div class="zw-sec-head">' +
+            '<h2 class="zw-sec-title">第四步 · 全图双轨撞车合拢（一眼定主戏码）</h2>' +
+            '<span class="zw-sec-coord c-amber">紫微在' + BRANCHES[state.zwIdx] + ' × ' + filmLabel + '</span>' +
+          '</div>' +
+          '<p class="zw-prompt-q">看图自问：把羊、陀、禄、四化合回这一张图，哪一两格是今年真正响的主戏码？</p>' +
+          wrapAnswer("sh4", '<ul style="margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.75">' + collisions.join("") + '</ul>') +
+          '<div class="zw-footnote">算理依据：十天干星曜四化轨与建禄羊陀轨双轨交汇法则、四化「起于忌，终于禄」及禄随忌走（禁拿禄补被忌冲对宫）。</div>' +
+        '</section>';
+    }
+
+    document.getElementById("zwArticle").innerHTML = artHtml;
+    syncSidebarUI();
+  }
+
+  var NOTE_INDEX_KEY = "zw_trainer_notes_v2";
+  function loadAllNotes() {
+    var map = {};
+    try {
+      if (typeof localStorage !== "undefined") {
+        var raw = localStorage.getItem(NOTE_INDEX_KEY);
+        if (raw) map = JSON.parse(raw) || {};
+        // 兼容迁移旧版单条 zw_note_*
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("zw_note_") === 0) {
+            var val = localStorage.getItem(k);
+            if (val && val.trim() && !map[k]) {
+              var parts = k.split("_");
+              map[k] = {
+                text: val,
+                zwIdx: parseInt(parts[2], 10),
+                stemIdx: parseInt(parts[3], 10),
+                liuBranch: parseInt(parts[4], 10),
+                updatedAt: "已存笔记"
+              };
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  function saveAllNotes(map) {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(NOTE_INDEX_KEY, JSON.stringify(map));
+      }
+    } catch (e) {}
+  }
+
+  function currentNoteKey() {
+    if (state.noteScope === "global") return "global_pad";
+    return "zw_note_" + state.zwIdx + "_" + state.stemIdx + "_" + state.liuBranch;
+  }
+
+  function formatNoteTitle(k, item) {
+    if (k === "global_pad") return "全局通用研习心得";
+    var z = (item && typeof item.zwIdx === "number") ? item.zwIdx : 0;
+    var s = (item && typeof item.stemIdx === "number") ? item.stemIdx : 0;
+    var b = (item && typeof item.liuBranch === "number") ? item.liuBranch : -1;
+    var stName = STEMS[s] ? STEMS[s].name : "";
+    var film = b === -1 ? (stName + "干纯底图") : (stName + BRANCHES[b] + "年");
+    return "紫微在" + BRANCHES[z] + " × " + film;
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    var p = function(n){ return n < 10 ? "0" + n : "" + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function syncSidebarUI() {
+    var all = loadAllNotes();
+    var keys = Object.keys(all).filter(function(k){ return all[k] && all[k].text && all[k].text.trim().length > 0; });
+    var count = keys.length;
+
+    var toggleBtn = document.getElementById("btnToggleSide");
+    if (toggleBtn) {
+      var isWide = (typeof window !== "undefined" && window.innerWidth >= 920);
+      var prefix = (isWide && !state.sideCollapsed) ? "收起笔记栏" : "笔记栏";
+      toggleBtn.textContent = prefix + " (" + count + ")";
+      toggleBtn.classList.toggle("has-notes", count > 0);
+    }
+    var listTabBtn = document.getElementById("sbListTabBtn");
+    if (listTabBtn) listTabBtn.textContent = "已记目录 (" + count + ")";
+
+    var ws = document.getElementById("zwWorkspace");
+    if (ws) ws.classList.toggle("side-collapsed", !!state.sideCollapsed);
+    var sb = document.getElementById("zwSidebar");
+    var bd = document.getElementById("zwBackdrop");
+    if (sb) sb.classList.toggle("drawer-open", !!state.drawerOpen);
+    if (bd) bd.classList.toggle("open", !!state.drawerOpen);
+
+    var editPane = document.getElementById("sbEditPane");
+    var listPane = document.getElementById("sbListPane");
+    if (editPane && listPane) {
+      editPane.style.display = state.sbTab === "edit" ? "" : "none";
+      listPane.style.display = state.sbTab === "list" ? "" : "none";
+    }
+    var sbTabBtns = document.querySelectorAll("[data-sbtab]");
+    for (var i = 0; i < sbTabBtns.length; i++) {
+      sbTabBtns[i].classList.toggle("active", sbTabBtns[i].getAttribute("data-sbtab") === state.sbTab);
+    }
+
+    var scopeBtns = document.querySelectorAll("[data-nscope]");
+    for (var j = 0; j < scopeBtns.length; j++) {
+      scopeBtns[j].classList.toggle("active", scopeBtns[j].getAttribute("data-nscope") === state.noteScope);
+    }
+
+    var stObj = STEMS[state.stemIdx];
+    var fLbl = state.liuBranch === -1 ? (stObj.name + "干纯底图") : (stObj.name + BRANCHES[state.liuBranch] + "年");
+    var coordEl = document.getElementById("noteCoordLabel");
+    if (coordEl) {
+      coordEl.textContent = state.noteScope === "global"
+        ? "全局通用研习心得（跨盘通用）"
+        : ("紫微在" + BRANCHES[state.zwIdx] + " × " + fLbl);
+    }
+
+    var curKey = currentNoteKey();
+    var curEntry = all[curKey];
+    var txt = (curEntry && curEntry.text) ? curEntry.text : "";
+    var inp = document.getElementById("noteInput");
+    if (inp && inp.value !== txt) inp.value = txt;
+    var cntEl = document.getElementById("noteCharCount");
+    if (cntEl) cntEl.textContent = txt.length + " 字";
+    var hintEl = document.getElementById("noteSaveHint");
+    if (hintEl) hintEl.textContent = (curEntry && curEntry.updatedAt) ? ("已存 · " + curEntry.updatedAt) : "输入即自动保存在本地";
+
+    if (state.sbTab === "list") renderNoteList(all, keys);
+  }
+
+  function renderNoteList(all, keys) {
+    var box = document.getElementById("noteListContainer");
+    if (!box) return;
+    var q = (state.searchQuery || "").trim().toLowerCase();
+    var filtered = keys.filter(function(k) {
+      if (!q) return true;
+      var title = formatNoteTitle(k, all[k]).toLowerCase();
+      var body = (all[k].text || "").toLowerCase();
+      return title.indexOf(q) !== -1 || body.indexOf(q) !== -1;
+    });
+    filtered.sort(function(a, b) {
+      if (a === "global_pad") return -1;
+      if (b === "global_pad") return 1;
+      return ((all[b].updatedAt || "") > (all[a].updatedAt || "")) ? 1 : -1;
+    });
+    if (!filtered.length) {
+      box.innerHTML = '<div class="zw-sb-empty">' + (q ? "没有匹配的笔记" : "还没有记下笔记，切到「当前盘笔记」随手写几句吧") + '</div>';
+      return;
+    }
+    box.innerHTML = filtered.map(function(k) {
+      var item = all[k];
+      var title = formatNoteTitle(k, item);
+      var safePrev = (item.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return '<div class="zw-sb-item" data-jumpkey="' + k + '">' +
+        '<div class="zw-sb-item-top"><span>' + title + '</span><span class="zw-sb-item-time">' + (item.updatedAt || "") + '</span></div>' +
+        '<div class="zw-sb-item-prev">' + safePrev + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // 事件绑定
+  document.getElementById("btnBlind").addEventListener("click", function() {
+    state.blindMode = !state.blindMode;
+    state.revealedSteps = {};
+    this.classList.toggle("on", state.blindMode);
+    this.textContent = state.blindMode ? "盲练自测：开" : "盲练自测：关";
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("baseStrip").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-zw]");
+    if (!btn) return;
+    state.zwIdx = parseInt(btn.getAttribute("data-zw"), 10);
+    state.revealedSteps = {};
+    renderControls();
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("stemStrip").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-stem]");
+    if (!btn) return;
+    state.stemIdx = parseInt(btn.getAttribute("data-stem"), 10);
+    state.revealedSteps = {};
+    renderControls();
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("branchStrip").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-branch]");
+    if (!btn) return;
+    state.liuBranch = parseInt(btn.getAttribute("data-branch"), 10);
+    state.revealedSteps = {};
+    renderControls();
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("presetBar").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-stem]");
+    if (!btn) return;
+    state.stemIdx = parseInt(btn.getAttribute("data-stem"), 10);
+    state.liuBranch = parseInt(btn.getAttribute("data-branch"), 10);
+    state.revealedSteps = {};
+    renderControls();
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("entryTabs").addEventListener("click", function(e) {
+    var tab = e.target.closest("[data-entry]");
+    if (!tab) return;
+    state.entry = tab.getAttribute("data-entry");
+    state.revealedSteps = {};
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("zwBoard").addEventListener("click", function(e) {
+    var cell = e.target.closest("[data-branch]");
+    if (!cell) return;
+    var b = parseInt(cell.getAttribute("data-branch"), 10);
+    state.tappedBranch = b;
+    var stemObj = STEMS[state.stemIdx];
+    if (b === stemObj.yangB) state.entry = "yang";
+    else if (b === stemObj.tuoB) state.entry = "tuo";
+    else if (b === stemObj.luB) state.entry = "lu";
+    else state.entry = "cell";
+    state.revealedSteps = {};
+    renderBoardAndOutput();
+  });
+
+  document.getElementById("zwArticle").addEventListener("click", function(e) {
+    var mask = e.target.closest("[data-reveal]");
+    if (!mask) return;
+    state.revealedSteps[mask.getAttribute("data-reveal")] = true;
+    renderBoardAndOutput();
+  });
+
+  function syncThemeContrast() {
+    var rootEl = document.getElementById("zwRoot");
+    var bg = getComputedStyle(document.body).backgroundColor || "";
+    var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (m) {
+      var lum = (0.299 * parseInt(m[1], 10) + 0.587 * parseInt(m[2], 10) + 0.114 * parseInt(m[3], 10));
+      if (lum < 128) {
+        rootEl.setAttribute("data-dark", "1");
+        rootEl.removeAttribute("data-force-light");
+      } else {
+        rootEl.removeAttribute("data-dark");
+        rootEl.setAttribute("data-force-light", "1");
+      }
+    }
+  }
+  syncThemeContrast();
+  if (typeof MutationObserver !== "undefined") {
+    var obs = new MutationObserver(syncThemeContrast);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
+  }
+
+  document.getElementById("btnBlind").textContent = state.blindMode ? "盲练自测：开" : "盲练自测：关";
+
+  function persistCurrentText(val) {
+    var all = loadAllNotes();
+    var k = currentNoteKey();
+    if (!val || !val.trim()) {
+      delete all[k];
+      try { if (typeof localStorage !== "undefined") localStorage.removeItem(k); } catch (e) {}
+    } else {
+      all[k] = {
+        text: val,
+        zwIdx: state.zwIdx,
+        stemIdx: state.stemIdx,
+        liuBranch: state.liuBranch,
+        updatedAt: nowStamp()
+      };
+    }
+    saveAllNotes(all);
+    var cntEl = document.getElementById("noteCharCount");
+    if (cntEl) cntEl.textContent = val.length + " 字";
+    var hintEl = document.getElementById("noteSaveHint");
+    if (hintEl) hintEl.textContent = val.trim() ? ("已自动保存 · " + nowStamp()) : "已清空";
+    var keys = Object.keys(all).filter(function(x){ return all[x] && all[x].text && all[x].text.trim(); });
+    var toggleBtn = document.getElementById("btnToggleSide");
+    var isWide = (typeof window !== "undefined" && window.innerWidth >= 920);
+    if (toggleBtn) {
+      toggleBtn.textContent = ((isWide && !state.sideCollapsed) ? "收起笔记栏" : "笔记栏") + " (" + keys.length + ")";
+      toggleBtn.classList.toggle("has-notes", keys.length > 0);
+    }
+    var listTabBtn = document.getElementById("sbListTabBtn");
+    if (listTabBtn) listTabBtn.textContent = "已记目录 (" + keys.length + ")";
+  }
+
+  function insertAtCursor(snippet) {
+    var inp = document.getElementById("noteInput");
+    if (!inp) return;
+    var start = inp.selectionStart || inp.value.length;
+    var end = inp.selectionEnd || inp.value.length;
+    var prefix = (start > 0 && inp.value[start - 1] !== "\n") ? "\n" : "";
+    inp.value = inp.value.slice(0, start) + prefix + snippet + inp.value.slice(end);
+    persistCurrentText(inp.value);
+    if (inp.focus) inp.focus();
+  }
+
+  document.getElementById("btnToggleSide").addEventListener("click", function() {
+    var isWide = (typeof window !== "undefined" && window.innerWidth >= 920);
+    if (isWide) state.sideCollapsed = !state.sideCollapsed;
+    else state.drawerOpen = !state.drawerOpen;
+    syncSidebarUI();
+  });
+  document.getElementById("btnCloseDrawer").addEventListener("click", function() {
+    state.drawerOpen = false;
+    syncSidebarUI();
+  });
+  document.getElementById("zwBackdrop").addEventListener("click", function() {
+    state.drawerOpen = false;
+    syncSidebarUI();
+  });
+  document.getElementById("sbTabs").addEventListener("click", function(e) {
+    var t = e.target.closest("[data-sbtab]");
+    if (!t) return;
+    state.sbTab = t.getAttribute("data-sbtab");
+    syncSidebarUI();
+  });
+  document.getElementById("noteScopeSwitch").addEventListener("click", function(e) {
+    var b = e.target.closest("[data-nscope]");
+    if (!b) return;
+    state.noteScope = b.getAttribute("data-nscope");
+    state.clearArmed = false;
+    document.getElementById("btnClearNote").textContent = "清空本页";
+    syncSidebarUI();
+  });
+
+  document.getElementById("noteInput").addEventListener("input", function() {
+    state.clearArmed = false;
+    document.getElementById("btnClearNote").textContent = "清空本页";
+    persistCurrentText(this.value);
+  });
+
+  document.getElementById("btnTpl4Step").addEventListener("click", function() {
+    var stObj = STEMS[state.stemIdx];
+    var eNames = { yang: BRANCHES[stObj.yangB] + "宫擎羊", tuo: BRANCHES[stObj.tuoB] + "宫陀罗", lu: BRANCHES[stObj.luB] + "宫禄存", sihua: stObj.name + "干四化链", cell: BRANCHES[state.tappedBranch] + "宫单格" };
+    insertAtCursor("【" + (eNames[state.entry] || "看图切入") + "】\n- 本宫星性与五行：\n- 三方四正照冲：\n- 六合暗合牵连：\n- 叠宫/实证顿悟：\n");
+  });
+
+  document.getElementById("btnTplStamp").addEventListener("click", function() {
+    var stObj = STEMS[state.stemIdx];
+    var fLbl = state.liuBranch === -1 ? (stObj.name + "干纯底图") : (stObj.name + BRANCHES[state.liuBranch] + "年");
+    insertAtCursor("[" + nowStamp() + " · 紫微在" + BRANCHES[state.zwIdx] + " × " + fLbl + "] ");
+  });
+
+  document.getElementById("btnCopyNote").addEventListener("click", function() {
+    var inp = document.getElementById("noteInput");
+    var title = document.getElementById("noteCoordLabel").textContent;
+    var md = "### " + title + "\n" + ((inp && inp.value.trim()) ? inp.value.trim() : "- （暂无内容）") + "\n";
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md);
+      var self = this;
+      self.textContent = "已复制 ✓";
+      setTimeout(function(){ self.textContent = "复制 Markdown"; }, 1500);
+    }
+  });
+
+  document.getElementById("btnClearNote").addEventListener("click", function() {
+    if (!state.clearArmed) {
+      state.clearArmed = true;
+      this.textContent = "再点确认清空";
+      return;
+    }
+    state.clearArmed = false;
+    this.textContent = "清空本页";
+    var inp = document.getElementById("noteInput");
+    if (inp) inp.value = "";
+    persistCurrentText("");
+  });
+
+  document.getElementById("noteSearchInput").addEventListener("input", function() {
+    state.searchQuery = this.value || "";
+    syncSidebarUI();
+  });
+
+  document.getElementById("noteListContainer").addEventListener("click", function(e) {
+    var row = e.target.closest("[data-jumpkey]");
+    if (!row) return;
+    var k = row.getAttribute("data-jumpkey");
+    var all = loadAllNotes();
+    var item = all[k];
+    if (k === "global_pad") {
+      state.noteScope = "global";
+    } else if (item) {
+      state.noteScope = "chart";
+      if (typeof item.zwIdx === "number") state.zwIdx = item.zwIdx;
+      if (typeof item.stemIdx === "number") state.stemIdx = item.stemIdx;
+      if (typeof item.liuBranch === "number") state.liuBranch = item.liuBranch;
+    }
+    state.sbTab = "edit";
+    renderControls();
+    renderBoardAndOutput();
+  });
+
+  function triggerDownload(filename, mime, content) {
+    if (typeof document === "undefined" || typeof Blob === "undefined" || typeof URL === "undefined") return;
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  document.getElementById("btnExportMd").addEventListener("click", function() {
+    var all = loadAllNotes();
+    var keys = Object.keys(all).filter(function(k){ return all[k] && all[k].text && all[k].text.trim(); });
+    var lines = ["# 紫微十二基本盘看图发散训练笔记汇总\n", "> 导出时间：" + nowStamp() + " ｜ 共 " + keys.length + " 篇\n"];
+    keys.forEach(function(k) {
+      lines.push("## " + formatNoteTitle(k, all[k]) + "（" + (all[k].updatedAt || "") + "）\n");
+      lines.push(all[k].text.trim() + "\n");
+    });
+    triggerDownload("紫微看图训练笔记_" + nowStamp().slice(0, 10) + ".md", "text/markdown;charset=utf-8", lines.join("\n"));
+  });
+
+  document.getElementById("btnExportJson").addEventListener("click", function() {
+    var all = loadAllNotes();
+    triggerDownload("ziwei_trainer_notes_backup_" + nowStamp().slice(0, 10) + ".json", "application/json;charset=utf-8", JSON.stringify(all, null, 2));
+  });
+
+  document.getElementById("btnImportJson").addEventListener("click", function() {
+    var picker = document.getElementById("noteFilePicker");
+    if (picker) picker.click();
+  });
+
+  document.getElementById("noteFilePicker").addEventListener("change", function() {
+    var file = this.files && this.files[0];
+    if (!file || typeof FileReader === "undefined") return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        var incoming = JSON.parse(ev.target.result);
+        if (incoming && typeof incoming === "object") {
+          var cur = loadAllNotes();
+          Object.keys(incoming).forEach(function(k) {
+            if (incoming[k] && typeof incoming[k].text === "string") cur[k] = incoming[k];
+          });
+          saveAllNotes(cur);
+          syncSidebarUI();
+        }
+      } catch (err) {}
+    };
+    reader.readAsText(file);
+    this.value = "";
+  });
+
+
+  renderControls();
+  renderBoardAndOutput();
+})();
+</script>
+</body>
+</html>
