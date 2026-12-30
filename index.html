@@ -104,10 +104,159 @@
     border-color: var(--zw-blue);
   }
 
-  /* 控制层：1. 十二基本盘底图  2. 十天干胶片  3. 流年地支与快捷预设 */
-  .zw-ctrl-sec {
+  /* 顶部精简选盘胶囊栏：默认收起 40 个按钮，点哪项展开哪项，配左右快翻 */
+  .zw-ctrl-dock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 9px;
     margin-bottom: 8px;
+    background: var(--zw-surface);
+    border: 1px solid var(--zw-line);
+    border-radius: 8px;
   }
+  .zw-dock-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .zw-dock-stepper {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--zw-line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--background, #ffffff);
+  }
+  .zw-step-arrow {
+    border: 0;
+    background: transparent;
+    color: var(--zw-ink-muted);
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .zw-step-arrow:hover {
+    background: var(--zw-subtle);
+    color: var(--foreground, #171717);
+  }
+  .zw-dock-pill {
+    border: 1px solid var(--zw-line);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .zw-dock-stepper .zw-dock-pill {
+    border: 0;
+    border-left: 1px solid var(--zw-line);
+    border-right: 1px solid var(--zw-line);
+    border-radius: 0;
+  }
+  .zw-dock-pill:hover { background: var(--zw-subtle); }
+  .zw-dock-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 auto;
+  }
+  .zw-dock-dot.d-red { background: var(--zw-red); }
+  .zw-dock-dot.d-blue { background: var(--zw-blue); }
+  .zw-dock-dot.d-amber { background: var(--zw-amber); }
+
+  .zw-dock-pill.open-base {
+    background: var(--zw-red-soft);
+    color: var(--zw-red);
+    border-color: var(--zw-red-line);
+  }
+  .zw-dock-stepper.open-base {
+    border-color: var(--zw-red-line);
+  }
+  .zw-dock-pill.open-stem {
+    background: var(--zw-blue-soft);
+    color: var(--zw-blue);
+    border-color: var(--zw-blue);
+  }
+  .zw-dock-pill.open-branch {
+    background: var(--zw-amber-soft);
+    color: var(--zw-amber);
+    border-color: var(--zw-amber);
+  }
+  .zw-dock-caret {
+    font-size: 10.5px;
+    color: var(--zw-ink-muted);
+    margin-left: 1px;
+  }
+  .zw-dock-pill.open-base .zw-dock-caret,
+  .zw-dock-pill.open-stem .zw-dock-caret,
+  .zw-dock-pill.open-branch .zw-dock-caret {
+    color: inherit;
+  }
+
+  .zw-dock-allbtn {
+    border: 1px solid var(--zw-line);
+    background: var(--background, #ffffff);
+    color: var(--zw-ink-muted);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zw-dock-allbtn:hover {
+    color: var(--foreground, #171717);
+    background: var(--zw-subtle);
+  }
+  .zw-dock-allbtn.active {
+    color: var(--foreground, #171717);
+    background: var(--zw-subtle);
+  }
+
+  /* 选盘抽屉面板：默认隐藏，按需展开单层或全部 */
+  .zw-ctrl-sec {
+    display: none;
+    margin-bottom: 8px;
+    padding: 8px 10px 9px;
+    background: var(--zw-surface);
+    border: 1px solid var(--zw-line);
+    border-radius: 8px;
+  }
+  .zw-ctrl-sec.is-open {
+    display: block;
+  }
+  .zw-tray-close {
+    border: 0;
+    background: transparent;
+    color: var(--zw-ink-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .zw-tray-close:hover {
+    background: var(--zw-subtle);
+    color: var(--foreground, #171717);
+  }
+
   .zw-ctrl-row-head {
     display: flex;
     flex-wrap: wrap;
@@ -1162,7 +1311,6 @@
 <div class="zw-root" id="zwRoot">
   <header class="zw-top">
     <div class="zw-title-blk">
-      <div class="zw-eyebrow">12 张固定骨架底图 × 十天干投射 × 切入口看表说话</div>
       <h1 class="zw-title">紫微「一图多切」看盘发散训练器</h1>
     </div>
     <div class="zw-top-actions">
@@ -1173,36 +1321,69 @@
 
   <div class="zw-workspace" id="zwWorkspace">
     <div class="zw-main-col">
-  <!-- 第 1 层：唯一不变的 12 张基本盘骨架 -->
-  <section class="zw-ctrl-sec">
+  <!-- 顶部精简选盘胶囊栏（默认收拢 40 个按钮，让 4x4 方盘首屏直达） -->
+  <div class="zw-ctrl-dock" id="topCtrlDock">
+    <div class="zw-dock-main">
+      <div class="zw-dock-stepper" id="dockStepperWrap">
+        <button type="button" class="zw-step-arrow" id="btnPrevChart" title="上一张基本盘">‹</button>
+        <button type="button" class="zw-dock-pill" id="dockBtnBase" data-tray="base">
+          <span class="zw-dock-dot d-red"></span>
+          <span id="dockLblBase">紫微在丑</span>
+          <span class="zw-dock-caret" id="caretBase">▾</span>
+        </button>
+        <button type="button" class="zw-step-arrow" id="btnNextChart" title="下一张基本盘">›</button>
+      </div>
+      <button type="button" class="zw-dock-pill" id="dockBtnStem" data-tray="stem">
+        <span class="zw-dock-dot d-blue"></span>
+        <span id="dockLblStem">丁干（巨忌·阴禄）</span>
+        <span class="zw-dock-caret" id="caretStem">▾</span>
+      </button>
+      <button type="button" class="zw-dock-pill" id="dockBtnBranch" data-tray="branch">
+        <span class="zw-dock-dot d-amber"></span>
+        <span id="dockLblBranch">2027 丁未年</span>
+        <span class="zw-dock-caret" id="caretBranch">▾</span>
+      </button>
+    </div>
+    <button type="button" class="zw-dock-allbtn" id="dockBtnAll" data-tray="all">展开选盘 ▾</button>
+  </div>
+
+  <!-- 抽屉 1：十二基本盘底图 -->
+  <section class="zw-ctrl-sec" id="ctrlSecBase">
     <div class="zw-ctrl-row-head">
       <span class="zw-ctrl-lbl">① 底图（十二基本盘）</span>
-      <span class="zw-ctrl-hint" id="baseHint">当前：紫微在子盘</span>
+      <span style="display:inline-flex;align-items:center;gap:8px">
+        <span class="zw-ctrl-hint" id="baseHint">当前：紫微在子盘</span>
+        <button type="button" class="zw-tray-close" data-close-tray="1">收起 ▴</button>
+      </span>
     </div>
     <div class="zw-strip-12" id="baseStrip"></div>
   </section>
 
-  <!-- 第 2 层：十天干胶片（同时甩出四化 + 禄羊陀） -->
-  <section class="zw-ctrl-sec">
+  <!-- 抽屉 2：十天干（四化 · 禄羊陀） -->
+  <section class="zw-ctrl-sec" id="ctrlSecStem">
     <div class="zw-ctrl-row-head">
       <span class="zw-ctrl-lbl">② 天干（四化 · 禄羊陀）</span>
-      <div class="zw-presets" id="presetBar">
-        <button type="button" class="zw-pbtn" data-stem="2" data-branch="6">26丙午</button>
-        <button type="button" class="zw-pbtn active" data-stem="3" data-branch="7">27丁未</button>
-        <button type="button" class="zw-pbtn" data-stem="4" data-branch="8">28戊申</button>
-        <button type="button" class="zw-pbtn" data-stem="5" data-branch="9">29己酉</button>
-        <button type="button" class="zw-pbtn" data-stem="6" data-branch="10">30庚戌</button>
-      </div>
+      <button type="button" class="zw-tray-close" data-close-tray="1">收起 ▴</button>
     </div>
     <div class="zw-strip-10" id="stemStrip"></div>
   </section>
 
-  <!-- 第 3 层：流年/运限命宫地支（可选纯底图或 12 地支） -->
-  <section class="zw-ctrl-sec">
+  <!-- 抽屉 3：流年地支 + 26~30 快捷年份 -->
+  <section class="zw-ctrl-sec" id="ctrlSecBranch">
     <div class="zw-ctrl-row-head">
-      <span class="zw-ctrl-lbl">③ 流年地支</span>
-      <span class="zw-ctrl-hint" id="ganzhiHint">丁未年：上丁阴火 · 下未燥土（火生燥土）</span>
+      <span class="zw-ctrl-lbl">③ 流年与快捷年份</span>
+      <div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px">
+        <div class="zw-presets" id="presetBar">
+          <button type="button" class="zw-pbtn" data-stem="2" data-branch="6">26丙午</button>
+          <button type="button" class="zw-pbtn active" data-stem="3" data-branch="7">27丁未</button>
+          <button type="button" class="zw-pbtn" data-stem="4" data-branch="8">28戊申</button>
+          <button type="button" class="zw-pbtn" data-stem="5" data-branch="9">29己酉</button>
+          <button type="button" class="zw-pbtn" data-stem="6" data-branch="10">30庚戌</button>
+        </div>
+        <button type="button" class="zw-tray-close" data-close-tray="1">收起 ▴</button>
+      </div>
     </div>
+    <div class="zw-ctrl-hint" id="ganzhiHint" style="margin-bottom:5px">丁未年：上丁阴火 · 下未燥土（火生燥土）</div>
     <div class="zw-strip-13" id="branchStrip"></div>
   </section>
 
@@ -3091,6 +3272,7 @@
     tappedBranch: 7,
     blindMode: false,
     revealedSteps: {},
+    topTray: "none",
     foldPreset: "all",
     collapsedSecs: {},
     collapsedIngs: {},
@@ -3306,6 +3488,57 @@
       pBtns[pi].classList.toggle("active", ps === state.stemIdx && pb === state.liuBranch);
     }
     document.getElementById("ganzhiHint").textContent = describeGanZhi(STEMS[state.stemIdx], state.liuBranch);
+
+    // 同步顶部精简胶囊栏文字与抽屉显隐状态
+    var curSt = STEMS[state.stemIdx];
+    var curJ = SHORT_STAR[curSt.jiStar] || AUX_SHORT[curSt.jiStar] || curSt.jiStar[0];
+    var curL = SHORT_STAR[curSt.luStar] || AUX_SHORT[curSt.luStar] || curSt.luStar[0];
+    var YEAR_LOOKUP = { "2_6": "2026 丙午年", "3_7": "2027 丁未年", "4_8": "2028 戊申年", "5_9": "2029 己酉年", "6_10": "2030 庚戌年" };
+    var yKey = state.stemIdx + "_" + state.liuBranch;
+    var brPillTxt = state.liuBranch === -1
+      ? "纯底图（不套流宫）"
+      : (YEAR_LOOKUP[yKey] ? (YEAR_LOOKUP[yKey] + "·" + BRANCH_WX[state.liuBranch]) : (curSt.name + BRANCHES[state.liuBranch] + "年·" + BRANCH_WX[state.liuBranch]));
+
+    var elLblBase = document.getElementById("dockLblBase");
+    var elLblStem = document.getElementById("dockLblStem");
+    var elLblBranch = document.getElementById("dockLblBranch");
+    if (elLblBase) elLblBase.textContent = "底图：紫微在" + BRANCHES[state.zwIdx] + " (" + (state.zwIdx + 1) + "/12)";
+    if (elLblStem) elLblStem.textContent = "天干：" + curSt.name + "（" + curJ + "忌·" + curL + "禄）";
+    if (elLblBranch) elLblBranch.textContent = "流年：" + brPillTxt;
+
+    var openBase = (state.topTray === "base" || state.topTray === "all");
+    var openStem = (state.topTray === "stem" || state.topTray === "all");
+    var openBranch = (state.topTray === "branch" || state.topTray === "all");
+
+    var secBase = document.getElementById("ctrlSecBase");
+    var secStem = document.getElementById("ctrlSecStem");
+    var secBranch = document.getElementById("ctrlSecBranch");
+    if (secBase) secBase.classList.toggle("is-open", openBase);
+    if (secStem) secStem.classList.toggle("is-open", openStem);
+    if (secBranch) secBranch.classList.toggle("is-open", openBranch);
+
+    var dBtnBase = document.getElementById("dockBtnBase");
+    var dStepWrap = document.getElementById("dockStepperWrap");
+    var dBtnStem = document.getElementById("dockBtnStem");
+    var dBtnBranch = document.getElementById("dockBtnBranch");
+    var dBtnAll = document.getElementById("dockBtnAll");
+    if (dBtnBase) dBtnBase.classList.toggle("open-base", state.topTray === "base");
+    if (dStepWrap) dStepWrap.classList.toggle("open-base", state.topTray === "base");
+    if (dBtnStem) dBtnStem.classList.toggle("open-stem", state.topTray === "stem");
+    if (dBtnBranch) dBtnBranch.classList.toggle("open-branch", state.topTray === "branch");
+
+    var cBase = document.getElementById("caretBase");
+    var cStem = document.getElementById("caretStem");
+    var cBranch = document.getElementById("caretBranch");
+    if (cBase) cBase.textContent = openBase ? "▴" : "▾";
+    if (cStem) cStem.textContent = openStem ? "▴" : "▾";
+    if (cBranch) cBranch.textContent = openBranch ? "▴" : "▾";
+
+    if (dBtnAll) {
+      var anyOpen = (state.topTray !== "none");
+      dBtnAll.classList.toggle("active", state.topTray === "all");
+      dBtnAll.textContent = state.topTray === "all" ? "收起选盘 ▴" : (anyOpen ? "全部展开 ▾" : "展开选盘 ▾");
+    }
   }
 
   function renderBoardAndOutput() {
@@ -3481,10 +3714,10 @@
 
     function renderFoldToolbar() {
       return '<div class="zw-fold-toolbar" id="foldToolbar">' +
-        '<span class="zw-fold-lbl">内容展开控制（点击任意小节标题也可单独收起/展开）：</span>' +
+        '<span class="zw-fold-lbl">步骤详情：</span>' +
         '<div class="zw-fold-btns">' +
           '<button type="button" class="zw-fbtn' + (state.foldPreset === "all" ? " active" : "") + '" data-fpreset="all">全部展开</button>' +
-          '<button type="button" class="zw-fbtn' + (state.foldPreset === "verdict" ? " active" : "") + '" data-fpreset="verdict">只看结论（收起要素表）</button>' +
+          '<button type="button" class="zw-fbtn' + (state.foldPreset === "verdict" ? " active" : "") + '" data-fpreset="verdict">只看结论</button>' +
           '<button type="button" class="zw-fbtn' + (state.foldPreset === "none" ? " active" : "") + '" data-fpreset="none">全部折叠</button>' +
         '</div>' +
       '</div>';
@@ -4011,6 +4244,42 @@
     this.textContent = state.blindMode ? "盲练自测：开" : "盲练自测：关";
     renderBoardAndOutput();
   });
+
+  var elTopDock = document.getElementById("topCtrlDock");
+  if (elTopDock) {
+    elTopDock.addEventListener("click", function(e) {
+      if (e.target.closest("#btnPrevChart")) {
+        state.zwIdx = (state.zwIdx + 11) % 12;
+        state.revealedSteps = {};
+        renderControls();
+        renderBoardAndOutput();
+        return;
+      }
+      if (e.target.closest("#btnNextChart")) {
+        state.zwIdx = (state.zwIdx + 1) % 12;
+        state.revealedSteps = {};
+        renderControls();
+        renderBoardAndOutput();
+        return;
+      }
+      var trayBtn = e.target.closest("[data-tray]");
+      if (!trayBtn) return;
+      var targetTray = trayBtn.getAttribute("data-tray");
+      if (targetTray === "all") {
+        state.topTray = (state.topTray === "all") ? "none" : "all";
+      } else {
+        state.topTray = (state.topTray === targetTray) ? "none" : targetTray;
+      }
+      renderControls();
+    });
+  }
+  var closeTrayBtns = document.querySelectorAll("[data-close-tray]");
+  for (var cti = 0; cti < closeTrayBtns.length; cti++) {
+    closeTrayBtns[cti].addEventListener("click", function() {
+      state.topTray = "none";
+      renderControls();
+    });
+  }
 
   document.getElementById("baseStrip").addEventListener("click", function(e) {
     var btn = e.target.closest("[data-zw]");
