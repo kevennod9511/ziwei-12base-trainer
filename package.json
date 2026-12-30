@@ -1,0 +1,30 @@
+{
+  "name": "ziwei-pure-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency pure Sanhe Ziwei Doushu chart engine, star drilldown dictionary, and native stdio MCP server.",
+  "license": "MIT",
+  "bin": {
+    "ziwei-pure-mcp": "./mcp/server.js"
+  },
+  "files": [
+    "mcp/",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ziwei",
+    "ziwei-doushu",
+    "mcp",
+    "model-context-protocol",
+    "astrology",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kevennod9511/ziwei-12base-trainer.git"
+  }
+}
