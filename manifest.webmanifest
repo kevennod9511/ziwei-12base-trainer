@@ -1,0 +1,18 @@
+{
+  "name": "紫微十二基本盘看图发散训练器",
+  "short_name": "紫微十二盘",
+  "description": "零依赖单文件紫微斗数十二基本盘一图多切空间推演与笔记沙盘",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#f7f8fb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
