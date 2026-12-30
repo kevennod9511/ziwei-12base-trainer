@@ -2626,17 +2626,19 @@
   --zc-seg-bg: #f2f2f7;
   --zc-seg-thumb: #ffffff;
   --zc-seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.09), 0 1px 1px rgba(0, 0, 0, 0.04);
-  --zc-lu-bg: rgba(52, 199, 89, 0.13);
-  --zc-lu-ink: #1b7f42;
-  --zc-quan-bg: rgba(0, 122, 255, 0.12);
-  --zc-quan-ink: #0062cc;
-  --zc-ke-bg: rgba(88, 86, 214, 0.12);
-  --zc-ke-ink: #4b49b6;
-  --zc-ji-bg: rgba(255, 59, 48, 0.12);
-  --zc-ji-ink: #d70015;
+  --zc-lu-bg: rgba(45, 164, 92, 0.11);
+  --zc-lu-ink: #1d7a46;
+  --zc-quan-bg: rgba(0, 113, 227, 0.10);
+  --zc-quan-ink: #0b5ec2;
+  --zc-ke-bg: rgba(204, 132, 20, 0.11);
+  --zc-ke-ink: #995c06;
+  --zc-ji-bg: rgba(220, 48, 56, 0.10);
+  --zc-ji-ink: #c42830;
+  --zc-anhe-bg: rgba(88, 86, 214, 0.10);
+  --zc-anhe-ink: #4f4cb8;
   --zc-sha-ink: #c43b2b;
   --zc-luan-ink: #b03a78;
-  --zc-block-bg: rgba(255, 149, 0, 0.13);
+  --zc-block-bg: rgba(255, 149, 0, 0.12);
   --zc-block-ink: #a85400;
   --zc-glass: rgba(255, 255, 255, 0.88);
 }
@@ -2656,17 +2658,19 @@
     --zc-seg-bg: rgba(118, 118, 128, 0.24);
     --zc-seg-thumb: #3a3a3c;
     --zc-seg-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-    --zc-lu-bg: rgba(48, 209, 88, 0.18);
+    --zc-lu-bg: rgba(48, 209, 88, 0.16);
     --zc-lu-ink: #5ae27f;
-    --zc-quan-bg: rgba(10, 132, 255, 0.2);
+    --zc-quan-bg: rgba(41, 151, 255, 0.18);
     --zc-quan-ink: #64b2ff;
-    --zc-ke-bg: rgba(125, 122, 255, 0.2);
-    --zc-ke-ink: #a8a6ff;
-    --zc-ji-bg: rgba(255, 69, 58, 0.2);
+    --zc-ke-bg: rgba(245, 166, 35, 0.18);
+    --zc-ke-ink: #f5ba52;
+    --zc-ji-bg: rgba(255, 69, 58, 0.18);
     --zc-ji-ink: #ff7b73;
+    --zc-anhe-bg: rgba(125, 122, 255, 0.18);
+    --zc-anhe-ink: #a8a6ff;
     --zc-sha-ink: #ff7b73;
     --zc-luan-ink: #f48fb1;
-    --zc-block-bg: rgba(255, 159, 10, 0.2);
+    --zc-block-bg: rgba(255, 159, 10, 0.18);
     --zc-block-ink: #ffb340;
     --zc-glass: rgba(20, 20, 22, 0.88);
   }
@@ -3448,8 +3452,8 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   font-weight: 600;
   padding: 0 4px;
   border-radius: 4px;
-  background: var(--zc-ke-bg);
-  color: var(--zc-ke-ink);
+  background: var(--zc-anhe-bg);
+  color: var(--zc-anhe-ink);
   line-height: 1.45;
 }
 .zc-horo-tags {
@@ -3585,7 +3589,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   justify-content: space-between;
   align-items: center;
   text-align: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 .zc-c-head {
@@ -3606,26 +3610,55 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 }
 .zc-c-horo-box {
   width: 100%;
-  max-width: 300px;
-  padding: 8px 10px;
+  max-width: 280px;
+  padding: 9px 12px;
   border-radius: 10px;
   background: var(--zc-group);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   font-size: 11.5px;
   color: var(--zc-ink-2);
-  line-height: 1.5;
+  line-height: 1.42;
 }
-.zc-c-horo-box strong { color: var(--zc-ink); }
+.zc-c-horo-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--zc-ink);
+  white-space: nowrap;
+}
+.zc-c-horo-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  white-space: nowrap;
+}
+.zc-c-horo-line {
+  font-size: 11.5px;
+  color: var(--zc-ink-2);
+  line-height: 1.4;
+}
+.zc-c-horo-line strong {
+  color: var(--zc-ink);
+  font-weight: 600;
+}
+.zc-c-horo-line span {
+  color: var(--zc-ink-3);
+  margin-left: 3px;
+}
 .zc-c-controls {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
 }
 .zc-c-taiji {
   height: 30px;
-  padding: 0 8px;
+  padding: 0 9px;
   border: 1px solid var(--zc-line-strong);
   border-radius: 8px;
   background: var(--zc-surface);
@@ -3633,10 +3666,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  line-height: 1;
 }
 .zc-c-link {
   height: 30px;
-  padding: 0 10px;
+  padding: 0 11px;
   border: 0;
   border-radius: 8px;
   background: var(--zc-accent-soft);
@@ -3645,94 +3679,122 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease;
 }
-.zc-c-link:hover { filter: brightness(0.96); }
+.zc-c-link:hover { background: rgba(0, 113, 227, 0.15); }
 
-/* 3-Track Horoscope Ribbon Below Board */
+/* 3-Track Horoscope Ribbon Below Board — Apple Light Rail + Smooth Edge Fade */
 .zc-tracks {
   margin-top: 12px;
-  padding: 10px 12px;
+  padding: 9px 0 9px 12px;
   background: var(--zc-group);
-  border: 1px solid var(--zc-line);
+  border: 0;
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .zc-track-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 .zc-track-lbl {
   font-size: 11px;
   font-weight: 600;
   color: var(--zc-ink-3);
-  width: 30px;
+  width: 28px;
   flex-shrink: 0;
+  letter-spacing: 0.01em;
 }
 .zc-track-scroll {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   flex: 1 1 auto;
   min-width: 0;
-  padding: 1px 0;
+  padding: 2px 28px 2px 2px;
+}
+.zc-track-scroll.fade-r {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+}
+.zc-track-scroll.fade-l {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 100%);
+}
+.zc-track-scroll.fade-lr {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 28px), transparent 100%);
 }
 .zc-track-scroll::-webkit-scrollbar { display: none; }
 .zc-tpill {
-  border: 1px solid var(--zc-line-strong);
-  background: var(--zc-surface);
+  border: 0;
+  background: transparent;
   color: var(--zc-ink-2);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  line-height: 1.3;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
-.zc-tpill:hover { border-color: var(--zc-ink-3); }
+.zc-tpill:hover {
+  background: rgba(118, 118, 128, 0.10);
+  color: var(--zc-ink);
+}
 .zc-tpill.active {
-  background: var(--zc-ink);
-  color: var(--zc-surface);
-  border-color: var(--zc-ink);
+  background: var(--zc-seg-thumb);
+  color: var(--zc-accent);
+  font-weight: 600;
+  box-shadow: var(--zc-seg-shadow);
 }
 .zc-tpill small {
   font-size: 10.5px;
   font-weight: 500;
-  opacity: 0.78;
+  color: var(--zc-ink-3);
   margin-left: 3px;
+}
+.zc-tpill.active small {
+  color: var(--zc-accent);
+  opacity: 0.78;
 }
 .zc-seg-dual-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding-top: 6px;
+  padding: 7px 12px 1px 0;
   border-top: 1px solid var(--zc-line);
   font-size: 11.5px;
-  color: var(--zc-ink-2);
+  color: var(--zc-ink-3);
 }
 .zc-dual-btn {
-  border: 1px solid var(--zc-line-strong);
-  background: var(--zc-surface);
+  border: 0;
+  background: transparent;
   color: var(--zc-ink-2);
-  border-radius: 8px;
+  border-radius: 7px;
   padding: 4px 9px;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
 }
+.zc-dual-btn:hover { background: rgba(118, 118, 128, 0.10); }
 .zc-dual-btn.active {
-  background: var(--zc-accent);
-  color: #ffffff;
-  border-color: var(--zc-accent);
+  background: var(--zc-seg-thumb);
+  color: var(--zc-accent);
+  box-shadow: var(--zc-seg-shadow);
 }
 .zc-trig-tag {
   font-size: 11px;
@@ -3743,73 +3805,118 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   color: var(--zc-ji-ink);
 }
 
-/* Seamless Below-Board Progressive Drilldown */
+/* Seamless Below-Board Progressive Drilldown — Editorial Magazine Surface */
 .zc-drilldown {
   margin-top: 12px;
   background: var(--zc-surface);
-  border: 1px solid var(--zc-line-strong);
+  border: 1px solid var(--zc-line);
   border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.025);
+  padding: 18px 18px 16px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.024);
 }
 .zc-dd-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 10px;
-  padding-bottom: 10px;
+  gap: 8px 12px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--zc-line);
 }
 .zc-dd-title-wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: 6px 8px;
+  min-width: 0;
 }
 .zc-dd-title {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--zc-ink);
   margin: 0;
+  line-height: 1.25;
 }
 .zc-dd-gz {
   font-size: 12.5px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.zc-dd-hint {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Two-Row Editorial Palace Meaning (No Pipe Separator) */
+.zc-dd-meaning {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.zc-dd-mline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+  transition: opacity 0.16s ease;
+}
+.zc-dd-mlbl {
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  background: var(--zc-group);
+  color: var(--zc-ink-2);
+  white-space: nowrap;
+}
+.zc-dd-mtxt {
+  color: var(--zc-ink-2);
+}
+.zc-dd-mline.is-focus .zc-dd-mtxt {
+  color: var(--zc-ink);
+}
+.zc-dd-mline.is-horo.is-focus .zc-dd-mlbl {
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-dd-mline.is-muted {
+  opacity: 0.62;
+}
+.zc-dd-mline.is-muted .zc-dd-mtxt {
   color: var(--zc-ink-3);
 }
 .zc-dd-sub {
   font-size: 12.5px;
   color: var(--zc-ink-3);
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   line-height: 1.55;
 }
 .zc-dd-alert {
-  margin-top: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: var(--zc-block-bg);
+  margin-top: 12px;
+  padding: 2px 0 2px 11px;
+  border-left: 2.5px solid var(--zc-block-ink);
   color: var(--zc-block-ink);
   font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.55;
 }
 .zc-dd-alert.is-borrow-ok {
-  background: var(--zc-group);
+  border-left-color: var(--zc-line-strong);
   color: var(--zc-ink-2);
-  font-weight: 500;
 }
 
-/* Layer 1: Clickable Star & Sihua Chips */
+/* Layer 1: Refined Square-Rounded Star & Sihua Chips (Zero Pill Bloat) */
 .zc-chip-section {
-  margin-top: 12px;
-}
-.zc-chip-hint {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--zc-ink-3);
-  margin-bottom: 7px;
+  margin-top: 14px;
 }
 .zc-chip-strip {
   display: flex;
@@ -3817,43 +3924,57 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   gap: 7px;
 }
 .zc-star-chip {
-  border: 1px solid var(--zc-line-strong);
+  border: 1px solid transparent;
   background: var(--zc-group);
   color: var(--zc-ink);
-  border-radius: 999px;
-  padding: 6px 12px;
+  border-radius: 9px;
+  padding: 6px 11px;
   font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.zc-star-chip:hover { border-color: var(--zc-accent); }
-.zc-star-chip.active {
-  background: var(--zc-ink);
-  color: var(--zc-surface);
-  border-color: var(--zc-ink);
-}
-.zc-star-chip .zc-chip-meta {
-  font-size: 11px;
   font-weight: 500;
-  opacity: 0.72;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
-.zc-star-chip.is-sihua-ji { background: var(--zc-ji-bg); color: var(--zc-ji-ink); border-color: transparent; }
-.zc-star-chip.is-sihua-lu { background: var(--zc-lu-bg); color: var(--zc-lu-ink); border-color: transparent; }
-.zc-star-chip.is-sihua-quan { background: var(--zc-quan-bg); color: var(--zc-quan-ink); border-color: transparent; }
-.zc-star-chip.is-sihua-ke { background: var(--zc-ke-bg); color: var(--zc-ke-ink); border-color: transparent; }
+.zc-star-chip.is-major {
+  font-weight: 600;
+}
+.zc-star-chip:hover {
+  background: rgba(118, 118, 128, 0.13);
+}
+.zc-star-chip:active {
+  transform: scale(0.98);
+}
+.zc-chip-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+}
+.zc-star-chip.is-sihua-ji { background: var(--zc-ji-bg); color: var(--zc-ji-ink); font-weight: 600; }
+.zc-star-chip.is-sihua-lu { background: var(--zc-lu-bg); color: var(--zc-lu-ink); font-weight: 600; }
+.zc-star-chip.is-sihua-quan { background: var(--zc-quan-bg); color: var(--zc-quan-ink); font-weight: 600; }
+.zc-star-chip.is-sihua-ke { background: var(--zc-ke-bg); color: var(--zc-ke-ink); font-weight: 600; }
+.zc-star-chip.is-sihua-ji:hover { filter: brightness(0.96); }
+.zc-star-chip.is-sihua-lu:hover { filter: brightness(0.96); }
+.zc-star-chip.is-sihua-quan:hover { filter: brightness(0.96); }
+.zc-star-chip.is-sihua-ke:hover { filter: brightness(0.96); }
+.zc-star-chip.active,
 .zc-star-chip.is-sihua-ji.active,
 .zc-star-chip.is-sihua-lu.active,
 .zc-star-chip.is-sihua-quan.active,
 .zc-star-chip.is-sihua-ke.active {
   background: var(--zc-ink);
   color: var(--zc-surface);
+  filter: none;
+}
+.zc-star-chip.active .zc-chip-sub {
+  color: var(--zc-surface);
+  opacity: 0.72;
 }
 
-/* Layer 2: In-Place Slide-Open Star Reference Card */
+/* Layer 2: Frameless Editorial Star Note (Left 2.5px Accent Stripe, Zero Box-in-Box) */
 .zc-star-card-wrap {
   display: grid;
   grid-template-rows: 0fr;
@@ -3862,84 +3983,93 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 }
 .zc-star-card-wrap.open {
   grid-template-rows: 1fr;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .zc-star-card-inner {
   overflow: hidden;
 }
 .zc-star-card {
-  background: var(--zc-group);
-  border: 1px solid var(--zc-line-strong);
-  border-radius: 14px;
-  padding: 14px 16px;
+  background: transparent;
+  border: 0;
+  border-left: 2.5px solid var(--zc-accent);
+  border-radius: 0;
+  padding: 2px 0 4px 13px;
 }
+.zc-star-card.tone-ji { border-left-color: var(--zc-ji-ink); }
+.zc-star-card.tone-lu { border-left-color: var(--zc-lu-ink); }
+.zc-star-card.tone-quan { border-left-color: var(--zc-quan-ink); }
+.zc-star-card.tone-ke { border-left-color: var(--zc-ke-ink); }
 .zc-sc-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .zc-sc-name {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--zc-ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
-.zc-sc-tags {
+.zc-sc-meta-line {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 4px;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--zc-ink-3);
+  line-height: 1.4;
 }
-.zc-sc-tag {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--zc-surface);
-  color: var(--zc-ink-2);
-  border: 1px solid var(--zc-line);
-}
-.zc-sc-tag.is-warn {
-  background: var(--zc-block-bg);
+.zc-sc-meta-warn {
   color: var(--zc-block-ink);
-  border-color: transparent;
+  font-weight: 600;
 }
 .zc-sc-close {
   border: 0;
-  background: var(--zc-surface);
+  background: transparent;
   color: var(--zc-ink-3);
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.zc-sc-close:hover {
+  background: var(--zc-group);
+  color: var(--zc-ink);
 }
 .zc-sc-essence {
   font-size: 13.5px;
   color: var(--zc-ink);
-  line-height: 1.65;
+  line-height: 1.66;
   margin: 0 0 10px;
 }
 .zc-sc-palace-box {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--zc-surface);
-  border-left: 3px solid var(--zc-accent);
+  padding: 9px 0 9px;
+  border-top: 1px solid var(--zc-line);
+  border-bottom: 1px solid var(--zc-line);
   margin-bottom: 10px;
 }
 .zc-sc-palace-lbl {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--zc-accent);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .zc-sc-palace-txt {
   font-size: 13.5px;
   color: var(--zc-ink);
-  line-height: 1.62;
+  line-height: 1.64;
   margin: 0;
 }
 .zc-sc-rows {
@@ -3948,75 +4078,54 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   gap: 6px;
   font-size: 12.5px;
   color: var(--zc-ink-2);
-  line-height: 1.6;
+  line-height: 1.62;
 }
-.zc-sc-rows strong { color: var(--zc-ink); }
+.zc-sc-rows strong {
+  color: var(--zc-ink);
+  font-weight: 600;
+}
 
-/* Progressive Secondary Disclosure: On-Demand Relation Bar & Grid */
+/* Unified 4-Slot iOS Segmented Control for Palace Relations */
 .zc-rel-section {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 15px;
+  padding-top: 14px;
   border-top: 1px solid var(--zc-line);
 }
-.zc-rel-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.zc-rel-seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  background: var(--zc-seg-bg);
+  border-radius: 10px;
 }
-.zc-rel-trigger {
-  border: 1px solid var(--zc-line-strong);
-  background: var(--zc-group);
+.zc-rel-seg-btn {
+  border: 0;
+  background: transparent;
   color: var(--zc-ink-2);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12px;
+  border-radius: 7.5px;
+  padding: 7px 4px;
+  font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+  text-align: center;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
-.zc-rel-trigger:hover {
-  border-color: var(--zc-accent);
-  color: var(--zc-accent);
+.zc-rel-seg-btn:hover {
+  color: var(--zc-ink);
 }
-.zc-rel-trigger.active {
-  background: var(--zc-ink);
-  border-color: var(--zc-ink);
-  color: var(--zc-surface);
+.zc-rel-seg-btn.active {
+  background: var(--zc-seg-thumb);
+  color: var(--zc-ink);
+  box-shadow: var(--zc-seg-shadow);
 }
-.zc-rel-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.zc-rel-pill {
-  border: 1px solid var(--zc-line-strong);
-  background: var(--zc-surface);
-  color: var(--zc-ink-2);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-.zc-rel-pill:hover { border-color: var(--zc-ink-3); }
-.zc-rel-pill.is-opp.active {
-  background: var(--zc-ji-bg);
-  color: var(--zc-ji-ink);
-  border-color: rgba(255, 59, 48, 0.45);
-}
-.zc-rel-pill.is-tri.active {
-  background: var(--zc-lu-bg);
-  color: var(--zc-lu-ink);
-  border-color: rgba(52, 199, 89, 0.5);
-}
-.zc-rel-pill.is-anhe.active {
-  background: var(--zc-ke-bg);
-  color: var(--zc-ke-ink);
-  border-color: rgba(88, 86, 214, 0.45);
-}
+.zc-rel-seg-btn.is-opp.active { color: var(--zc-ji-ink); }
+.zc-rel-seg-btn.is-tri.active { color: var(--zc-lu-ink); }
+.zc-rel-seg-btn.is-anhe.active { color: var(--zc-anhe-ink); }
+.zc-rel-seg-btn.is-all.active { color: var(--zc-accent); }
+
 .zc-rel-grid {
   margin-top: 10px;
   display: grid;
@@ -4026,19 +4135,31 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 .zc-rel-grid.is-count-1 { grid-template-columns: minmax(0, 1fr); }
 .zc-rel-grid.is-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .zc-rel-card {
-  border: 1px solid var(--zc-line);
+  position: relative;
+  overflow: hidden;
+  border: 0;
   background: var(--zc-group);
-  border-radius: 11px;
-  padding: 9px 10px;
+  border-radius: 10px;
+  padding: 9px 11px 9px 13px;
   text-align: left;
   cursor: pointer;
   min-width: 0;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
+  transition: background-color 0.14s ease;
 }
-.zc-rel-card:hover { border-color: var(--zc-accent); }
-.zc-rel-card.is-tone-opp { border-left: 3px solid var(--zc-ji-ink); }
-.zc-rel-card.is-tone-tri { border-left: 3px solid var(--zc-lu-ink); }
-.zc-rel-card.is-tone-anhe { border-left: 3px solid var(--zc-ke-ink); }
+.zc-rel-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--zc-line-strong);
+}
+.zc-rel-card:hover { background: rgba(118, 118, 128, 0.13); }
+.zc-rel-card.is-tone-opp::before { background: var(--zc-ji-ink); }
+.zc-rel-card.is-tone-tri::before { background: var(--zc-lu-ink); }
+.zc-rel-card.is-tone-anhe::before { background: var(--zc-anhe-ink); }
 .zc-rel-k {
   font-size: 10.5px;
   font-weight: 600;
@@ -4065,46 +4186,123 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   text-overflow: ellipsis;
 }
 
-/* Case Objective Facts Accordion & Bottom Actions */
+/* Case Objective Facts — Sleek Frameless Single-Line Disclosure Row */
 .zc-case-facts {
-  margin-top: 12px;
-  padding: 12px 14px;
-  background: var(--zc-group);
-  border: 1px solid var(--zc-line);
-  border-radius: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--zc-line);
   font-size: 12.5px;
   color: var(--zc-ink-2);
 }
 .zc-case-facts summary {
   cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  user-select: none;
+}
+.zc-case-facts summary::-webkit-details-marker { display: none; }
+.zc-facts-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.zc-facts-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34c759;
+  flex-shrink: 0;
+}
+.zc-facts-title {
+  font-size: 13px;
   font-weight: 600;
   color: var(--zc-ink);
-  list-style: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.zc-case-facts ul { margin: 8px 0 0 16px; padding: 0; line-height: 1.65; }
+.zc-facts-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  white-space: nowrap;
+}
+.zc-facts-caret {
+  display: inline-block;
+  font-size: 10px;
+  transition: transform 0.18s ease;
+}
+.zc-case-facts[open] .zc-facts-caret {
+  transform: rotate(180deg);
+}
+.zc-case-facts-body {
+  margin-top: 9px;
+  padding-left: 12px;
+  border-left: 2px solid var(--zc-line-strong);
+}
+.zc-case-facts ul {
+  margin: 0;
+  padding: 0 0 0 14px;
+  line-height: 1.68;
+}
+.zc-case-facts ul + ul {
+  margin-top: 6px;
+}
+
+/* Bottom 2x2 Uniform Apple Action Grid */
 .zc-dd-actions {
   margin-top: 14px;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--zc-line);
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-.zc-act-btn {
-  border: 1px solid var(--zc-line-strong);
-  background: var(--zc-surface);
-  color: var(--zc-ink);
-  border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
+.zc-dd-actions.is-count-1 {
+  grid-template-columns: minmax(0, 1fr);
 }
-.zc-act-btn:hover { background: var(--zc-group); }
+.zc-act-btn {
+  border: 0;
+  background: var(--zc-group);
+  color: var(--zc-ink);
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-width: 0;
+  transition: background-color 0.14s ease, transform 0.1s ease;
+}
+.zc-act-btn:hover { background: rgba(118, 118, 128, 0.14); }
+.zc-act-btn:active { transform: scale(0.985); }
 .zc-act-btn.primary {
-  background: var(--zc-accent);
-  color: #ffffff;
-  border-color: var(--zc-accent);
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-act-btn.primary:hover {
+  background: rgba(0, 113, 227, 0.16);
+}
+.zc-act-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 /* Apple Contacts-Style Drawer (Cases in Hub Mode / Bookmarks in OSS Mode) */
@@ -4311,15 +4509,25 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   .zc-minors { font-size: 9.5px; gap: 1px 3px; }
   .zc-m-dyn { font-size: 8.5px; }
   .zc-cell-foot { font-size: 8.5px; padding-top: 2px; }
-  .zc-center { padding: 8px 6px; gap: 5px; }
+  .zc-center { padding: 8px 6px; gap: 6px; }
   .zc-c-bureau { font-size: 13.5px; }
   .zc-c-meta { font-size: 10px; }
-  .zc-c-horo-box { padding: 6px 6px; font-size: 10px; }
-  .zc-c-taiji, .zc-c-link { height: 27px; font-size: 10.5px; padding: 0 7px; }
-  .zc-tracks { padding: 8px 9px; gap: 6px; }
-  .zc-drilldown { padding: 12px 12px; border-radius: 14px; }
+  .zc-c-horo-box { padding: 7px 8px; gap: 2px; }
+  .zc-c-horo-title { font-size: 11.5px; }
+  .zc-c-horo-sub { font-size: 10px; }
+  .zc-c-horo-line { font-size: 10px; }
+  .zc-c-controls { gap: 6px; }
+  .zc-c-taiji, .zc-c-link { height: 28px; font-size: 10.5px; padding: 0 8px; }
+  .zc-tracks { padding: 8px 0 8px 10px; gap: 5px; border-radius: 13px; }
+  .zc-tpill { padding: 5px 9px; font-size: 12px; }
+  .zc-drilldown { padding: 14px 14px 14px; border-radius: 14px; }
+  .zc-dd-title { font-size: 17px; }
+  .zc-dd-mline { font-size: 12.5px; gap: 7px; }
+  .zc-star-chip { padding: 6px 10px; font-size: 12.5px; }
+  .zc-rel-seg-btn { font-size: 12px; padding: 6.5px 2px; }
   .zc-rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zc-rel-grid.is-count-1 { grid-template-columns: minmax(0, 1fr); }
+  .zc-act-btn { min-height: 41px; font-size: 12.5px; padding: 0 8px; }
   .zc-drawer {
     top: auto;
     left: 0;
@@ -14390,26 +14598,31 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var html = BOARD_SLOTS.map(function (slot) {
       if (slot.type === "center") {
         var b = chart.basicInfo;
-        var horoLine = "<strong>本命原盘</strong> · 点击下方大限 / 流年 / 流月叠盘";
+        var horoHtml =
+          '<div class="zc-c-horo-title">本命原盘</div>' +
+          '<div class="zc-c-horo-sub">点下方运限轨叠盘</div>';
         if (chart.horoscope && (state.activeDecadeIdx !== null || state.activeYear !== null)) {
           var parts = [];
           if (chart.horoscope.decadal && !chart.horoscope.decadal.isChildLimit && chart.horoscope.decadal.ganZhi) {
-            parts.push("<strong>" + esc(chart.horoscope.decadal.ganZhi) + "大限</strong>(" + esc(chart.horoscope.decadal.rangeText) + ")");
+            parts.push('<div class="zc-c-horo-line"><strong>' + esc(chart.horoscope.decadal.ganZhi) + "大限</strong><span>" + esc(chart.horoscope.decadal.rangeText) + "</span></div>");
           } else if (chart.horoscope.decadal && chart.horoscope.decadal.isChildLimit) {
-            parts.push("<strong>" + esc(chart.horoscope.decadal.rangeText) + "</strong>");
+            parts.push('<div class="zc-c-horo-line"><strong>' + esc(chart.horoscope.decadal.rangeText) + "</strong></div>");
           }
           if (state.activeYear !== null && chart.horoscope.yearly) {
             var sl = chart.horoscope.smallLimit;
-            parts.push("<strong>" + state.activeYear + " " + esc(chart.horoscope.yearly.yearGanZhi) + "年</strong> · 实" + chart.horoscope.realAge + "/虚" + chart.horoscope.nominalAge + (sl ? " 小限" + esc(sl.ganZhi) : ""));
+            parts.push(
+              '<div class="zc-c-horo-line"><strong>' + state.activeYear + " " + esc(chart.horoscope.yearly.yearGanZhi) + "年</strong><span>实" +
+              chart.horoscope.realAge + "/虚" + chart.horoscope.nominalAge + (sl ? " 小限" + esc(sl.ganZhi) : "") + "</span></div>"
+            );
           }
           if (state.activeMonth !== null) {
             var me = getActiveMonthEntry();
             var seg = me && me.segments[Math.min(state.activeJieqiSegIdx, me.segments.length - 1)];
             if (me && seg) {
-              parts.push("流月" + esc(me.shortMonthLabel) + " · " + esc(seg.monthGanZhi));
+              parts.push('<div class="zc-c-horo-line">流月' + esc(me.shortMonthLabel) + "<span>" + esc(seg.monthGanZhi) + "</span></div>");
             }
           }
-          horoLine = parts.join("<br>");
+          horoHtml = parts.join("");
         }
 
         var tjOpts = ['<option value="">太极：原盘</option>'].concat(
@@ -14426,10 +14639,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
               '<div class="zc-c-bureau">' + esc(b.fiveElementsClass) + " · 紫微在" + esc(b.ziweiBranch) + "</div>" +
               '<div class="zc-c-meta">命宫' + esc(b.mingBranch) + " · 身宫" + esc(b.shenPalaceName.replace(/宫$/, "")) + "(" + esc(b.shenBranch) + ")<br>" + esc(b.chineseDate) + "</div>" +
             "</div>" +
-            '<div class="zc-c-horo-box">' + horoLine + "</div>" +
+            '<div class="zc-c-horo-box">' + horoHtml + "</div>" +
             '<div class="zc-c-controls">' +
               '<select class="zc-c-taiji" id="zcCenterTaiji" aria-label="立太极宫位">' + tjOpts + "</select>" +
-              '<button type="button" class="zc-c-link" id="zcGoSandboxBtn">去沙盘练此底图 →</button>' +
+              '<button type="button" class="zc-c-link" id="zcGoSandboxBtn" title="去沙盘练此底图">去沙盘 →</button>' +
             "</div>" +
           "</div>"
         );
@@ -14622,12 +14835,22 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
     box.innerHTML = rowsHtml;
 
-    // 自动将各轨激活胶囊居中展示（如 24~33岁、2027 丁未、四月）
+    // 自动将各轨激活项居中展示，并动态更新左右渐隐遮罩防半字硬裁切
+    function syncTrackFade(scroller) {
+      var hasLeft = scroller.scrollLeft > 3;
+      var hasRight = scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 3;
+      scroller.classList.toggle("fade-lr", hasLeft && hasRight);
+      scroller.classList.toggle("fade-l", hasLeft && !hasRight);
+      scroller.classList.toggle("fade-r", !hasLeft && hasRight);
+    }
+
     box.querySelectorAll(".zc-track-scroll").forEach(function (scroller) {
       var act = scroller.querySelector(".zc-tpill.active");
       if (act && scroller.scrollWidth > scroller.clientWidth) {
         scroller.scrollLeft = Math.max(0, act.offsetLeft - scroller.clientWidth / 2 + act.clientWidth / 2);
       }
+      syncTrackFade(scroller);
+      scroller.addEventListener("scroll", function () { syncTrackFade(scroller); }, { passive: true });
     });
   }
 
@@ -14636,29 +14859,29 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     // 主星（空宫未阻断时附借入主星）
     if (!p.isEmptyPalace) {
       p.majorStars.forEach(function (s) {
-        chips.push({ kind: "star", name: s.name, brightness: s.brightness, mutagen: s.mutagen, label: s.name + (s.brightness ? " · " + s.brightness : ""), extraClass: "" });
+        chips.push({ kind: "star", name: s.name, brightness: s.brightness, mutagen: s.mutagen, title: s.name, sub: s.brightness || "", label: s.name + (s.brightness ? " " + s.brightness : ""), extraClass: "is-major" });
         if (s.mutagen) {
-          chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: s.mutagen, layer: "生年", label: "生年" + s.name + "化" + s.mutagen, extraClass: "is-sihua-" + mutKeyEn(s.mutagen) });
+          chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: s.mutagen, layer: "生年", title: "生年" + s.name + "化" + s.mutagen, sub: "", label: "生年" + s.name + "化" + s.mutagen, extraClass: "is-sihua-" + mutKeyEn(s.mutagen) });
         }
         (ov.dynSihuaByStar[s.name] || []).forEach(function (d) {
-          chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: d.mutagen, layer: d.layer, label: d.layer + s.name + "化" + d.mutagen, extraClass: "is-sihua-" + mutKeyEn(d.mutagen) });
+          chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: d.mutagen, layer: d.layer, title: d.layer + s.name + "化" + d.mutagen, sub: "", label: d.layer + s.name + "化" + d.mutagen, extraClass: "is-sihua-" + mutKeyEn(d.mutagen) });
         });
       });
     } else if (!ov.isBlocked) {
       p.borrowedStars.forEach(function (s) {
-        chips.push({ kind: "star", name: s.name, brightness: s.brightness, mutagen: s.mutagen, label: "借·" + s.name, extraClass: "" });
+        chips.push({ kind: "star", name: s.name, brightness: s.brightness, mutagen: s.mutagen, title: s.name, sub: "借", label: "借·" + s.name, extraClass: "is-major" });
       });
     }
 
     // 辅煞神煞
     var auxList = [].concat(p.jiStars, p.luMaStars, p.luanXiStars, p.shaStars);
     auxList.forEach(function (s) {
-      chips.push({ kind: "star", name: s.name, brightness: s.brightness, mutagen: s.mutagen, label: s.name + (s.brightness ? " · " + s.brightness : ""), extraClass: "" });
+      chips.push({ kind: "star", name: s.name, brightness: s.brightness, mutagen: s.mutagen, title: s.name, sub: s.brightness || "", label: s.name + (s.brightness ? " " + s.brightness : ""), extraClass: "" });
       if (s.mutagen) {
-        chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: s.mutagen, layer: "生年", label: "生年" + s.name + "化" + s.mutagen, extraClass: "is-sihua-" + mutKeyEn(s.mutagen) });
+        chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: s.mutagen, layer: "生年", title: "生年" + s.name + "化" + s.mutagen, sub: "", label: "生年" + s.name + "化" + s.mutagen, extraClass: "is-sihua-" + mutKeyEn(s.mutagen) });
       }
       (ov.dynSihuaByStar[s.name] || []).forEach(function (d) {
-        chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: d.mutagen, layer: d.layer, label: d.layer + s.name + "化" + d.mutagen, extraClass: "is-sihua-" + mutKeyEn(d.mutagen) });
+        chips.push({ kind: "sihua", name: s.name, brightness: s.brightness, mutagen: d.mutagen, layer: d.layer, title: d.layer + s.name + "化" + d.mutagen, sub: "", label: d.layer + s.name + "化" + d.mutagen, extraClass: "is-sihua-" + mutKeyEn(d.mutagen) });
       });
     });
 
@@ -14667,7 +14890,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       var baseStar = dc.text.replace(/^(大|流|月)/, "")
         .replace(/^禄$/, "禄存").replace(/^羊$/, "擎羊").replace(/^陀$/, "陀罗")
         .replace(/^鸾$/, "红鸾").replace(/^喜$/, "天喜");
-      chips.push({ kind: "star", name: baseStar, brightness: "", mutagen: "", label: dc.text, extraClass: "" });
+      chips.push({ kind: "star", name: baseStar, brightness: "", mutagen: "", title: dc.text, sub: "", label: dc.text, extraClass: "" });
     });
 
     return chips;
@@ -14686,13 +14909,14 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     });
     if (!info || !info.found) return "";
 
-    var headTags = [];
-    if (info.yinYangWuXing) headTags.push('<span class="zc-sc-tag">' + esc(info.yinYangWuXing) + "</span>");
-    if (info.huaQi) headTags.push('<span class="zc-sc-tag">' + esc(info.huaQi) + "</span>");
-    if (info.role) headTags.push('<span class="zc-sc-tag">' + esc(info.role) + "</span>");
-    if (info.blocksEmptyBorrow) headTags.push('<span class="zc-sc-tag is-warn">阻断空宫借星</span>');
-    if (chip.mutagen) headTags.push('<span class="zc-sc-tag">' + esc((chip.layer || "生年") + "化" + chip.mutagen) + "</span>");
+    var metaItems = [];
+    if (info.yinYangWuXing) metaItems.push("<span>" + esc(info.yinYangWuXing) + "</span>");
+    if (info.huaQi) metaItems.push("<span>" + esc(info.huaQi) + "</span>");
+    if (info.role) metaItems.push("<span>" + esc(info.role) + "</span>");
+    if (chip.mutagen) metaItems.push("<span>" + esc((chip.layer || "生年") + "化" + chip.mutagen) + "</span>");
+    if (info.blocksEmptyBorrow) metaItems.push('<span class="zc-sc-meta-warn">阻断空宫借星</span>');
 
+    var toneCls = chip.kind === "sihua" && chip.mutagen ? " tone-" + mutKeyEn(chip.mutagen) : "";
     var bodyHtml = '<p class="zc-sc-essence">' + esc(info.essence) + "</p>";
 
     if (info.type === "major") {
@@ -14730,11 +14954,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
 
     return (
-      '<div class="zc-star-card">' +
+      '<div class="zc-star-card' + toneCls + '">' +
         '<div class="zc-sc-head">' +
           "<div>" +
             '<div class="zc-sc-name">' + esc(chip.kind === "sihua" ? chip.label : info.star) + "</div>" +
-            '<div class="zc-sc-tags">' + headTags.join("") + "</div>" +
+            (metaItems.length ? '<div class="zc-sc-meta-line">' + metaItems.join("<span>·</span>") + "</div>" : "") +
           "</div>" +
           '<button type="button" class="zc-sc-close" id="zcCloseStarCard" aria-label="收起星性参考卡">×</button>' +
         "</div>" +
@@ -14753,6 +14977,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var ov = getPalaceOverlayData(idx);
     var pKey = p.name === "命宫" ? "命宫" : p.name.replace(/宫$/, "");
     var pBase = Dict.PALACE_BASICS[pKey];
+    var hasHoro = state.activeDecadeIdx !== null || state.activeYear !== null;
 
     var stackBadges = "";
     if (ov.tags.dec) stackBadges += '<span class="zc-htag dec">' + esc(ov.tags.dec) + "</span>";
@@ -14761,6 +14986,21 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     if (p.isBodyPalace) stackBadges += '<span class="zc-body-tag">身宫</span>';
     if (chart.taiji && state.taijiPalace) {
       stackBadges += '<span class="zc-taiji-tag">太极·' + esc(chart.taiji.palaceNamesByBranchIndex[idx]) + "</span>";
+    }
+
+    var meaningHtml = "";
+    if (pBase) {
+      meaningHtml =
+        '<div class="zc-dd-meaning">' +
+          '<div class="zc-dd-mline is-natal' + (!hasHoro ? " is-focus" : "") + '">' +
+            '<span class="zc-dd-mlbl">本命底色</span>' +
+            '<span class="zc-dd-mtxt">' + esc(pBase.natal) + "</span>" +
+          "</div>" +
+          '<div class="zc-dd-mline is-horo' + (hasHoro ? " is-focus" : " is-muted") + '">' +
+            '<span class="zc-dd-mlbl">运限舞台</span>' +
+            '<span class="zc-dd-mtxt">' + esc(pBase.horoscope) + "</span>" +
+          "</div>" +
+        "</div>";
     }
 
     var emptyBanner = "";
@@ -14785,13 +15025,14 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var chipsHtml = chips.length
       ? chips.map(function (c, i) {
           var isAct = activeChip && activeChip.label === c.label && activeChip.kind === c.kind;
+          var subHtml = c.sub ? '<span class="zc-chip-sub">' + esc(c.sub) + "</span>" : "";
           return (
             '<button type="button" class="zc-star-chip ' + c.extraClass + (isAct ? " active" : "") + '" data-chipidx="' + i + '">' +
-              esc(c.label) +
+              "<span>" + esc(c.title) + "</span>" + subHtml +
             "</button>"
           );
         }).join("")
-      : '<span class="zc-dd-sub">本宫无纯净主辅煞星，可点下方对宫或三合宫位继续下钻。</span>';
+      : '<span class="zc-dd-sub">本宫无纯净主辅煞星，可点下方联动栏切换对宫或三合继续下钻。</span>';
 
     var starCardHtml = renderStarCardHtml(p, activeChip);
 
@@ -14820,20 +15061,16 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
     var relSectionHtml =
       '<div class="zc-rel-section">' +
-        '<div class="zc-rel-bar">' +
-          '<button type="button" class="zc-rel-trigger' + (relMode === "all" ? " active" : "") + '" data-rel-mode="all">' +
-            (relMode ? "收起联动 ▴" : "详细联动（三方四正 · 暗合）▾") +
-          "</button>" +
-          '<div class="zc-rel-pills">' +
-            '<button type="button" class="zc-rel-pill is-opp' + (relMode === "opp" ? " active" : "") + '" data-rel-mode="opp">对宫</button>' +
-            '<button type="button" class="zc-rel-pill is-tri' + (relMode === "tri" ? " active" : "") + '" data-rel-mode="tri">三合</button>' +
-            '<button type="button" class="zc-rel-pill is-anhe' + (relMode === "anhe" ? " active" : "") + '" data-rel-mode="anhe">暗合</button>' +
-          "</div>" +
+        '<div class="zc-rel-seg" role="group" aria-label="三方四正与暗合联动切换">' +
+          '<button type="button" class="zc-rel-seg-btn is-opp' + (relMode === "opp" ? " active" : "") + '" data-rel-mode="opp">对宫</button>' +
+          '<button type="button" class="zc-rel-seg-btn is-tri' + (relMode === "tri" ? " active" : "") + '" data-rel-mode="tri">三合</button>' +
+          '<button type="button" class="zc-rel-seg-btn is-anhe' + (relMode === "anhe" ? " active" : "") + '" data-rel-mode="anhe">暗合</button>' +
+          '<button type="button" class="zc-rel-seg-btn is-all' + (relMode === "all" ? " active" : "") + '" data-rel-mode="all">三方全看</button>' +
         "</div>" +
         (visibleRelItems.length ? '<div class="zc-rel-grid is-count-' + visibleRelItems.length + '">' + relHtml + "</div>" : "") +
       "</div>";
 
-    // 若加载了 4319 私享个案，下方提供纯客观事实折叠卡（绝不自动展示历史推演结论！）
+    // 若加载了 4319 私享个案，下方提供纯客观事实单行折叠条（绝不自动展示历史推演结论！）
     var caseFactsHtml = "";
     if (state.isHub && !IS_OSS_BUILD && state.activeCase && state.activeCase.snapshot) {
       var snap = state.activeCase.snapshot;
@@ -14841,21 +15078,30 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       var liC = (snap.moduleC_currentSnapshot || []).slice(0, 6).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
       caseFactsHtml =
         '<details class="zc-case-facts">' +
-          "<summary>客观事实档摘要 · " + esc(state.activeCase.case_id + " " + state.activeCase.name) + "（已屏蔽历史推演防有色眼镜） ▾</summary>" +
-          (liA ? "<ul>" + liA + "</ul>" : "") +
-          (liC ? "<ul>" + liC + "</ul>" : "") +
+          "<summary>" +
+            '<span class="zc-facts-left"><span class="zc-facts-dot"></span><span class="zc-facts-title">客观事实档 · ' + esc(state.activeCase.case_id + " " + state.activeCase.name) + "</span></span>" +
+            '<span class="zc-facts-right"><span>盲排隔离中</span><span class="zc-facts-caret">▾</span></span>' +
+          "</summary>" +
+          '<div class="zc-case-facts-body">' +
+            (liA ? "<ul>" + liA + "</ul>" : "") +
+            (liC ? "<ul>" + liC + "</ul>" : "") +
+          "</div>" +
         "</details>";
     }
 
-    var actionBtns = [
-      '<button type="button" class="zc-act-btn" id="zcBtnToNote">记入笔记</button>'
-    ];
+    var icoSave = '<svg class="zc-act-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h8l2 2v9a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-10.5a.5.5 0 0 1 .5-.5z"/><path d="M5.5 2.5v3.5h5v-3.5"/><path d="M5 10h6"/></svg>';
+    var icoHist = '<svg class="zc-act-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.1 1.3"/></svg>';
+    var icoNote = '<svg class="zc-act-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5h2.2l6.6-6.6-2.2-2.2-6.6 6.6v2.2z"/><path d="M8.8 5l2.2 2.2"/></svg>';
+    var icoAsk = '<svg class="zc-act-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5H6l-3 2.2v-2.2h-.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/></svg>';
+
+    var actionBtns = [];
     if (state.isHub && !IS_OSS_BUILD && state.activeCase) {
-      actionBtns.push('<button type="button" class="zc-act-btn primary" id="zcBtnSaveConsult">存本次推演单</button>');
-      actionBtns.push('<button type="button" class="zc-act-btn" id="zcBtnViewHistory">历史推演对账 (' + (state.activeCase.consultationCount || 0) + ")</button>");
+      actionBtns.push('<button type="button" class="zc-act-btn primary" id="zcBtnSaveConsult">' + icoSave + "<span>存本次推演单</span></button>");
+      actionBtns.push('<button type="button" class="zc-act-btn" id="zcBtnViewHistory">' + icoHist + "<span>历史推演对账 (" + (state.activeCase.consultationCount || 0) + ")</span></button>");
     }
+    actionBtns.push('<button type="button" class="zc-act-btn" id="zcBtnToNote">' + icoNote + "<span>记入笔记</span></button>");
     if (!IS_OSS_BUILD) {
-      actionBtns.push('<button type="button" class="zc-act-btn" id="zcBtnAskShutong">复制摘要</button>');
+      actionBtns.push('<button type="button" class="zc-act-btn" id="zcBtnAskShutong">' + icoAsk + "<span>复制摘要</span></button>");
     }
 
     box.innerHTML =
@@ -14865,11 +15111,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           '<span class="zc-dd-gz">' + esc(p.ganZhi) + " · " + esc(p.decadalRange) + "</span>" +
           stackBadges +
         "</div>" +
+        (chips.length ? '<span class="zc-dd-hint">点星看特质</span>' : "") +
       "</div>" +
-      (pBase ? '<p class="zc-dd-sub">本命态度：' + esc(pBase.natal) + " ｜ 运限现象：" + esc(pBase.horoscope) + "</p>" : "") +
+      meaningHtml +
       emptyBanner +
       '<div class="zc-chip-section">' +
-        '<div class="zc-chip-hint">点下方星曜或四化，单次展开该星特质</div>' +
         '<div class="zc-chip-strip" id="zcChipStrip">' + chipsHtml + "</div>" +
         '<div class="zc-star-card-wrap' + (starCardHtml ? " open" : "") + '" id="zcStarCardWrap">' +
           '<div class="zc-star-card-inner" id="zcStarCardInner">' + starCardHtml + "</div>" +
@@ -14877,7 +15123,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       "</div>" +
       relSectionHtml +
       caseFactsHtml +
-      '<div class="zc-dd-actions">' + actionBtns.join("") + "</div>";
+      '<div class="zc-dd-actions is-count-' + actionBtns.length + '">' + actionBtns.join("") + "</div>";
 
     // Store current chips array on element for click dispatch
     box._currentChips = chips;
@@ -15512,11 +15758,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         var relBtn = e.target.closest("[data-rel-mode]");
         if (relBtn) {
           var nextRel = relBtn.getAttribute("data-rel-mode");
-          if (nextRel === "all") {
-            state.relMode = state.relMode ? null : "all";
-          } else {
-            state.relMode = state.relMode === nextRel ? null : nextRel;
-          }
+          state.relMode = state.relMode === nextRel ? null : nextRel;
           if (state.relMode) {
             state.selectedChip = null; // 一次交互只给一层信息：看联动时收起星曜卡
           }
