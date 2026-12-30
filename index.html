@@ -27,6 +27,8 @@
     --zw-blue-soft: rgba(35, 88, 184, 0.10);
     --zw-green: #197a4b;
     --zw-green-soft: rgba(25, 122, 75, 0.11);
+    --zw-purple: #6d3cc8;
+    --zw-purple-soft: rgba(109, 60, 200, 0.11);
     --zw-mark: rgba(180, 105, 14, 0.13);
     --zw-surface: var(--card, #fafafa);
     --zw-subtle: var(--muted, #f3f4f6);
@@ -46,6 +48,8 @@
       --zw-blue-soft: rgba(110, 164, 255, 0.16);
       --zw-green: #4fd18b;
       --zw-green-soft: rgba(79, 209, 139, 0.16);
+      --zw-purple: #b592ff;
+      --zw-purple-soft: rgba(181, 146, 255, 0.17);
       --zw-mark: rgba(240, 173, 78, 0.18);
     }
   }
@@ -59,6 +63,8 @@
     --zw-blue-soft: rgba(110, 164, 255, 0.16);
     --zw-green: #4fd18b;
     --zw-green-soft: rgba(79, 209, 139, 0.16);
+    --zw-purple: #b592ff;
+    --zw-purple-soft: rgba(181, 146, 255, 0.17);
     --zw-mark: rgba(240, 173, 78, 0.18);
   }
 
@@ -549,12 +555,100 @@
     vertical-align: middle;
   }
 
-  /* 五大切入口单行标签栏 */
+  .zw-dock-dot.d-purple { background: var(--zw-purple); }
+  .zw-dock-pill.open-taiji {
+    background: var(--zw-purple-soft);
+    color: var(--zw-purple);
+    border-color: var(--zw-purple);
+  }
+  .zw-dock-pill.open-taiji .zw-dock-caret { color: inherit; }
+  .zw-dock-pill.has-taiji {
+    border-color: var(--zw-purple);
+    color: var(--zw-purple);
+  }
+  .zw-sbtn.act-taiji {
+    background: var(--zw-purple-soft);
+    color: var(--zw-purple);
+    box-shadow: inset 0 2px 0 var(--zw-purple);
+  }
+  .zw-sbtn.act-taiji .zw-sbtn-sub { color: var(--zw-purple); font-weight: 600; }
+
+  .zw-cell.focus-purple {
+    background: var(--zw-purple-soft);
+    box-shadow: inset 0 0 0 2px var(--zw-purple);
+  }
+  .zw-cell.rel-taiji-key {
+    box-shadow: inset 0 2.5px 0 var(--zw-purple);
+  }
+  .zw-tj-tag {
+    display: inline-block;
+    font-style: normal;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 0 3.5px;
+    margin-left: 3px;
+    border-radius: 3px;
+    background: var(--zw-purple-soft);
+    color: var(--zw-purple);
+    vertical-align: baseline;
+  }
+  .zw-tj-tag.is-core {
+    background: var(--zw-purple);
+    color: #ffffff;
+  }
+
+  .zw-sum-card.is-purple { border-left-color: var(--zw-purple); }
+  .zw-sum-card.is-purple .zw-sum-badge { background: var(--zw-purple); }
+  .zw-kv-key.k-purple { border-left-color: var(--zw-purple); }
+  .zw-kv-key.k-purple .zw-kv-name { color: var(--zw-purple); }
+
+  /* 宫位太极页内快捷视角切换条 */
+  .zw-tj-quickbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 11px;
+    margin-top: 10px;
+    background: var(--zw-surface);
+    border: 1px solid var(--zw-line);
+    border-radius: 8px;
+  }
+  .zw-tj-qlbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--zw-ink-muted);
+    margin-right: 2px;
+  }
+  .zw-tj-qbtn {
+    border: 1px solid var(--zw-line);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .zw-tj-qbtn:hover { background: var(--zw-subtle); }
+  .zw-tj-qbtn.active {
+    border-color: var(--zw-purple);
+    background: var(--zw-purple-soft);
+    color: var(--zw-purple);
+  }
+
+  /* 六大切入口标签栏（窄屏3x2，宽屏1x6） */
   .zw-entry-tabs {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-bottom: 1px solid var(--zw-line);
     margin-top: 4px;
+  }
+  @media (min-width: 540px) {
+    .zw-entry-tabs {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
   .zw-etab {
     border: 0;
@@ -586,6 +680,7 @@
   .zw-etab.active[data-entry="lu"] { color: var(--zw-green); box-shadow: inset 0 -2.5px 0 var(--zw-green); }
   .zw-etab.active[data-entry="sihua"] { color: var(--zw-blue); box-shadow: inset 0 -2.5px 0 var(--zw-blue); }
   .zw-etab.active[data-entry="cell"] { color: var(--foreground, #171717); box-shadow: inset 0 -2.5px 0 var(--foreground, #171717); }
+  .zw-etab.active[data-entry="taiji"] { color: var(--zw-purple); box-shadow: inset 0 -2.5px 0 var(--zw-purple); }
   .zw-etab.active .zw-etab-sub { color: inherit; opacity: 0.85; }
 
   /* 阅读区：纯白话总结卡 + 多级折叠控制 + 前置推演来源双栏表 */
@@ -1343,6 +1438,11 @@
         <span id="dockLblBranch">2027 丁未年</span>
         <span class="zw-dock-caret" id="caretBranch">▾</span>
       </button>
+      <button type="button" class="zw-dock-pill" id="dockBtnTaiji" data-tray="taiji">
+        <span class="zw-dock-dot d-purple"></span>
+        <span id="dockLblTaiji">太极：原盘(命宫)</span>
+        <span class="zw-dock-caret" id="caretTaiji">▾</span>
+      </button>
     </div>
     <button type="button" class="zw-dock-allbtn" id="dockBtnAll" data-tray="all">展开选盘 ▾</button>
   </div>
@@ -1387,6 +1487,16 @@
     <div class="zw-strip-13" id="branchStrip"></div>
   </section>
 
+  <!-- 抽屉 4：十二宫立太极（换个主角重排 12 宫视角） -->
+  <section class="zw-ctrl-sec" id="ctrlSecTaiji">
+    <div class="zw-ctrl-row-head">
+      <span class="zw-ctrl-lbl">④ 宫位立太极（把任一宫当临时命宫，逆时针看其余 11 宫新身份）</span>
+      <button type="button" class="zw-tray-close" data-close-tray="1">收起 ▴</button>
+    </div>
+    <div class="zw-ctrl-hint" style="margin-bottom:5px">提示：选「财帛」即可看钱的 12 宫（如兄弟宫＝财之田即活钱库）；选「命宫」还原默认盘面。</div>
+    <div class="zw-strip-12" id="taijiStrip"></div>
+  </section>
+
   <!-- 唯一主角：4x4 方盘 -->
   <section class="zw-board" id="zwBoard" aria-label="十二宫看图说话方盘"></section>
 
@@ -1411,6 +1521,10 @@
     <button type="button" class="zw-etab" data-entry="cell">
       <span>点选单宫</span>
       <span class="zw-etab-sub" id="subCell">未宫</span>
+    </button>
+    <button type="button" class="zw-etab" data-entry="taiji">
+      <span>宫位太极</span>
+      <span class="zw-etab-sub" id="subTaiji">换视角看12宫</span>
     </button>
   </nav>
 
@@ -2345,6 +2459,20 @@
       });
     }
 
+    // 2B. 若开启了非命宫的「宫位立太极」视角，自动显示本宫在太极视角下的新身份
+    if (state.taijiIdx > 0) {
+      var mingRef = state.liuBranch !== -1 ? state.liuBranch : 7;
+      var tjAnchorB = (mingRef - state.taijiIdx + 12) % 12;
+      var relOff = (tjAnchorB - bIdx + 12) % 12;
+      var tjPrefix = PAL_SHORT_1[state.taijiIdx] + "之" + PAL_SHORT_1[relOff];
+      var tjMeta = TAIJI_META[state.taijiIdx];
+      rows.push({
+        html: renderKvRow("k-purple", tjPrefix + "（" + PAL_REL_NAMES[relOff] + "）", "以" + PAL_NAMES[state.taijiIdx] + "立太极", [
+          { src: relOff === 0 ? (PAL_NAMES[state.taijiIdx] + "太极本位") : ("从" + PAL_NAMES[state.taijiIdx] + "逆退 " + relOff + " 格"), txt: tjMeta.roles[relOff] }
+        ])
+      });
+    }
+
     // 3. 主星（或空宫借星/阻断）行
     if (stars.length > 0) {
       stars.forEach(function(s) {
@@ -2516,6 +2644,266 @@
     }
     return { count: rows.length, html: rows.join("") };
   }
+
+
+// 十二宫立太极（借宫转换视角）全量白话字典：逆时针 (taijiIdx + relIdx) % 12
+  var PAL_SHORT_1 = ["命","兄","夫","子","财","疾","迁","仆","官","田","福","父"];
+  var PAL_REL_NAMES = ["命宫","兄弟","夫妻","子女","财帛","疾厄","迁移","仆役","官禄","田宅","福德","父母"];
+
+  var TAIJI_META = [
+    { // 0 命宫（原盘）
+      btnSub: "原盘默认",
+      theme: "你自己本人视角（默认原盘十二宫）",
+      headline: "以【命宫】为太极点就是默认原盘：所有宫位都围绕“你自己”展开（财帛是怎么赚钱，兄弟是手头活钱与平辈，田宅是不动产总家底）。",
+      keyRels: [0, 4, 8, 9],
+      boundary: "命宫统管十二宫，是一切立太极的原点；其他宫位立太极推出来的细节，都不能违背原盘命财官子田的大方向。",
+      roles: [
+        "你自己本人的核心脾气、姿态与人生总控台",
+        "同性手足、母亲、核心平辈盟友，也是日常流动现金池",
+        "感情态度、伴侣相处气氛，以及一对一深度绑定合作",
+        "孩子晚辈、直属徒弟下属、新孵化项目与股东式合伙",
+        "赚钱花钱的手段、报价签约与资金进出动作",
+        "先天体质敏感脏器、运限身体劳累负荷与脾气死角",
+        "外部大环境风浪、异地差旅出行，也是内心的对面镜子",
+        "普通客户客源、外部同行圈子与非绑定大众人脉",
+        "日常工作执行风格、主业赛道（运限兼作配偶本人命宫）",
+        "居住家宅环境、办公场地，以及真正沉淀下来的总家底大财库",
+        "精神内耗程度、睡眠底气、理财心态（运限兼作配偶的夫妻宫）",
+        "父亲、长辈上司、大甲方客户，以及官方税法牌照与银行审批"
+      ]
+    },
+    { // 1 兄弟宫立太极
+      btnSub: "看母/现金盟友",
+      theme: "母亲 / 同辈核心盟友视角",
+      headline: "以【兄弟宫】立太极，最常用是看「母亲的命盘状态」（或贴身核心盟友的处境），逆时针排出母亲自己的财、官、疾、福。",
+      keyRels: [0, 5, 6, 10],
+      boundary: "六亲立太极正统常用位（六亲借宫法：兄弟宫即妈妈命宫，因父母宫为父、父之夫妻恰落兄弟宫）。",
+      roles: [
+        "【兄之命】母亲本人（或核心同辈盟友）的脾气与当年主状态",
+        "【兄之兄】母亲的同辈手足与她的贴身私房活钱",
+        "【兄之夫】母亲的感情互动态度",
+        "【兄之子】母亲名下的晚辈互动与她操心的家事产出",
+        "【兄之财】母亲手头的花钱进出（落在原盘疾厄宫）",
+        "【兄之疾】母亲的身体健康与敏感脏器（落在原盘迁移宫）",
+        "【兄之迁】母亲出门在外的人际表现与内心投射（落在原盘仆役宫）",
+        "【兄之仆】母亲的朋友圈与日常街坊往来（落在原盘官禄宫）",
+        "【兄之官】母亲日常忙碌的重心与做事作风（落在原盘田宅宫）",
+        "【兄之田】母亲看重的居家安稳度与生活环境（落在原盘福德宫）",
+        "【兄之福】母亲的精神松弛度、睡眠与情绪心态（落在原盘父母宫，与父亲状态紧扣）",
+        "【兄之父】母亲面对的长辈规矩或体检文书（落在原盘命宫，直接牵动你自己）"
+      ]
+    },
+    { // 2 夫妻宫立太极
+      btnSub: "看感情/合作关系",
+      theme: "这段感情 / 一对一契约关系本身的视角",
+      headline: "以【夫妻宫】立太极，看的是「这段婚姻或一对一合作关系本身」怎么运转；注意五阶铁律：若看配偶“那个人”的长相与事业，运限要改用【官禄宫】立太极更准。",
+      keyRels: [0, 4, 6, 9],
+      boundary: "斗数借宫实务（夫妻与官禄分看法）：夫妻宫是你对感情的状态与这段关系本身；运限官禄宫才是另一半本人的命宫。",
+      roles: [
+        "【夫之命】这段感情或一对一深度合作关系本身的气氛基调",
+        "【夫之兄】夹在这段关系旁边的近友、搭档现金往来（落在原盘子女宫）",
+        "【夫之夫】双方对契约承诺的执着度（落在原盘财帛宫，谈感情终究绕不开柴米油盐）",
+        "【夫之子】这段合作或婚姻结出的共同果实与延伸项目（落在原盘疾厄宫）",
+        "【夫之财】维持这段关系要投入的现实资金与外部资源（落在原盘迁移宫）",
+        "【夫之疾】关系里最容易发作的隐痛或外部闲言干扰（落在原盘仆役宫）",
+        "【夫之迁】这段感情摆到台面上的外在表现（落在原盘官禄宫，工作与感情互为镜子）",
+        "【夫之仆】共同社交圈、邻里亲友对这段关系的互动（落在原盘田宅宫）",
+        "【夫之官】经营这段关系日常要花的心力与磨合方式（落在原盘福德宫）",
+        "【夫之田】这段关系正式落地的名分证照与双方长辈认可（落在原盘父母宫，领证看名分）",
+        "【夫之福】你本人给这段关系注入的包容度与底气（落在原盘命宫）",
+        "【夫之父】双方家庭母亲或近亲对关系的规矩影响（落在原盘兄弟宫）"
+      ]
+    },
+    { // 3 子女宫立太极
+      btnSub: "看晚辈/下属项目",
+      theme: "孩子晚辈 / 直属下属 / 孵化新项目视角",
+      headline: "以【子女宫】立太极，专门细看「孩子、直属徒弟下属或新孵化项目」的处境；比如原盘命宫就是「子之田」（孩子的家宅港湾、也是实务看自家停车位的借宫点）。",
+      keyRels: [0, 4, 6, 9],
+      boundary: "斗数借宫实务（借宫实务）：子女立太极常看晚辈与直属团队，极少数非人借宫如「命宫＝子之田」可参看停车位。",
+      roles: [
+        "【子之命】孩子、直属下属或新孵化项目本身的状态与潜力",
+        "【子之兄】养育孩子或跑新项目随时要烧的预算活钱（落在原盘财帛宫）",
+        "【子之夫】下属或孩子对外的配合默契度（落在原盘疾厄宫）",
+        "【子之子】新项目裂变出的二级成果或远方拓展（落在原盘迁移宫）",
+        "【子之财】支撑新项目或团队运转的外部客源营收（落在原盘仆役宫）",
+        "【子之疾】项目执行卡点或晚辈日常作息体质（落在原盘官禄宫）",
+        "【子之迁】孩子在家庭大环境里的表现，或合伙项目的后台根基（落在原盘田宅宫）",
+        "【子之仆】影响晚辈或团队心态的外部风气（落在原盘福德宫）",
+        "【子之官】孩子学业考证、或新项目的官方合规资质（落在原盘父母宫）",
+        "【子之田】孩子最依赖的家宅港湾，也是新项目的总后台（落在原盘命宫，实务亦借看车位）",
+        "【子之福】家里现金池与母亲辈给孩子的福气底子（落在原盘兄弟宫）",
+        "【子之父】父母夫妻关系和睦度对孩子的直接示范（落在原盘夫妻宫）"
+      ]
+    },
+    { // 4 财帛宫立太极（钱与双财库核心视角）
+      btnSub: "看钱/活钱与财库",
+      theme: "钱的视角（秒懂「兄弟＝活钱库」vs「田宅＝总家底」）",
+      headline: "站在【财帛宫（钱）】的角度逆数 12 宫：原盘【兄弟宫】是「财之田宅」（装日常流动现金的银行卡活钱库），而原盘【田宅宫】是「财之疾厄＋命之田宅」（钱沉淀下来的不动产硬底盘总家底）！",
+      keyRels: [0, 9, 5, 4, 8, 6],
+      boundary: "这是理解斗数财务双库最核心的一把钥匙：看生意周转断不断粮盯「财之田（兄弟宫）」，看一辈子留不留得住房产大资产盯「原盘田宅宫（财之疾）」。",
+      roles: [
+        "【财之命】钱本身的脾气：你靠什么手段赚钱、报价干不干脆、花钱爽不爽快",
+        "【财之兄】钱的贴身载体（落原盘疾厄宫）：赚这笔钱要不要拿你自己的体力、熬夜和健康去贴身硬换",
+        "【财之夫】钱的外部机缘（落原盘迁移宫）：走出去跑外地、拓外部市场能不能顺畅谈拢来钱",
+        "【财之子】钱的下游分流（落原盘仆役宫）：花在客户朋友应酬上的交际费，或散客群帮你生小钱（逢忌防借钱肉包子打狗）",
+        "【财之财】钱的源头活水（落原盘官禄宫·三合位）：日常主业工作能不能持续造血给钱包供粮",
+        "【财之疾】钱的实体硬底盘（落原盘田宅宫）：钱最终沉淀下来的“肉身骨架”，即房产、店铺与不动产总家底大财库",
+        "【财之迁】钱的对面镜子（落原盘福德宫·对宫）：赚钱背后的底层心态、投资眼光，以及钱赚来最爱花去哪儿买开心",
+        "【财之仆】钱打交道的机构（落原盘父母宫）：银行授信贷款、税务账单、官方监管或大甲方结算账期",
+        "【财之官】钱的总操盘手（落原盘命宫·三合位）：管理、调度这笔钱的总指挥，也就是你本人的格局与控盘手腕",
+        "【财之田】钱的专属库房（落原盘兄弟宫！）：从财帛往逆时针退 9 格就是兄弟宫，专门存放随时可刷的流动现金池、银行卡余额与周转金",
+        "【财之福】钱的福气后盾（落原盘夫妻宫）：伴侣或一对一核心搭档旺不旺你的财，合作后是帮你聚财还是耗财闹心",
+        "【财之父】钱的分红凭证（落原盘子女宫）：股东式合伙、投资新项目或直属团队给你的分红回馈与账目规矩"
+      ]
+    },
+    { // 5 疾厄宫立太极
+      btnSub: "看身体/厂房场地",
+      theme: "身体精力负荷视角（实务兼作「官之田＝工厂门店」）",
+      headline: "【疾厄宫】在原盘是身体脏器，在事业视角则是「官之田（工厂、门店、工作室硬场地）」；单以疾厄立太极主要看身体使用习惯与作息恢复链条。",
+      keyRels: [0, 8, 6, 10],
+      boundary: "斗数借宫实务：判病首看运限父疾引动与脏器五行（疾厄见禄权科忌皆算敏感需保养），不靠繁琐叠转吓自己。",
+      roles: [
+        "【疾之命】身体当下的敏感部位、精力底子与实务工作硬场地状态",
+        "【疾之兄】出门奔波差旅对体力的直接消耗（落在原盘迁移宫）",
+        "【疾之夫】外部人情应酬、酒局社交给身体添的负担（落在原盘仆役宫）",
+        "【疾之子】日常高强度工作加班熬夜的透支产出（落在原盘官禄宫）",
+        "【疾之财】居家休息环境与睡眠恢复给身体补回的元气（落在原盘田宅宫）",
+        "【疾之疾】精神焦虑、情绪内耗引起的躯体化反应（落在原盘福德宫）",
+        "【疾之迁】先天遗传底子、体检报告与就医名医缘（落在原盘父母宫·父疾一线）",
+        "【疾之仆】你自己平时的作息自律度对身体的善待程度（落在原盘命宫）",
+        "【疾之官】身体气数运转总枢纽（落在原盘兄弟宫，故传统亦称兄弟为疾之官）",
+        "【疾之田】日常饮食起居与伴侣同住生活习惯的滋养（落在原盘夫妻宫）",
+        "【疾之福】运动活力、孕育生机与晚辈带来的生活朝气（落在原盘子女宫）",
+        "【疾之父】愿意花多少钱投入在体检、理疗与高品质养生上（落在原盘财帛宫）"
+      ]
+    },
+    { // 6 迁移宫立太极
+      btnSub: "看外出/双胞老二",
+      theme: "外部大市场 / 异地发展 / 换工作视角（兼双胞胎老二命宫）",
+      headline: "以【迁移宫】立太极，适合评估「出差拓荒、去外地发展或换新环境」的全景（另在双胞胎排盘中，老二直接以迁移宫立命宫，斗数核心法则）。",
+      keyRels: [0, 4, 8, 9],
+      boundary: "斗数借宫实务：问换工作去新环境好不好，常以迁移宫立太极观察外部新舞台的资源与现金。",
+      roles: [
+        "【迁之命】外地新市场、外部大舞台本身的气象（或双胞胎老二命宫）",
+        "【迁之兄】在外闯荡能随时帮把手的外地同行与客源现金（落在原盘仆役宫）",
+        "【迁之夫】外部新舞台跟你的专业主业能不能接轨签约（落在原盘官禄宫）",
+        "【迁之子】异地拓展最终能不能沉淀回自家资产库（落在原盘田宅宫）",
+        "【迁之财】跑外地、拓新市场能不能让你赚得舒心有底气（落在原盘福德宫）",
+        "【迁之疾】异地奔波面临的法规牌照门槛或水土适应度（落在原盘父母宫）",
+        "【迁之迁】支撑你在外闯荡的根本内核，始终是你自己（落在原盘命宫·命迁一线）",
+        "【迁之仆】后方原有的现金池与老友能不能给前线供粮（落在原盘兄弟宫）",
+        "【迁之官】外出打拼时的深度合作签约与伴侣支持度（落在原盘夫妻宫）",
+        "【迁之田】外地驻点、分部团队或异地落脚处（落在原盘子女宫）",
+        "【迁之福】外部市场最终转化成的真金白银报价收益（落在原盘财帛宫）",
+        "【迁之父】异地差旅途中的身体耐受度与劳逸节奏（落在原盘疾厄宫）"
+      ]
+    },
+    { // 7 仆役宫立太极
+      btnSub: "看客户圈/人脉",
+      theme: "外部客户群 / 同行圈子 / 粉丝社群视角",
+      headline: "以【仆役宫（交友宫）】立太极，用来观察「你的客户群、粉丝或外部同行圈」今年手头宽不宽裕、消费力旺不旺、好不好打交道。",
+      keyRels: [0, 4, 6, 9],
+      boundary: "记住斗数借宫实务：看股东合伙开公司首查「子田线（官之兄＝田宅）」，仆役宫只管外部散客、普通同行与上下游非绑定人脉。",
+      roles: [
+        "【仆之命】外部客户群、同行圈子今年的整体活跃度与脾气",
+        "【仆之兄】客户与你日常主业项目的对接频次（落在原盘官禄宫）",
+        "【仆之夫】客户对你公司品牌门面与实力家底的信任度（落在原盘田宅宫）",
+        "【仆之子】客户口碑传播带来的复购与情绪认同（落在原盘福德宫）",
+        "【仆之财】客户群受宏观政策、大机构预算影响的付费实力（落在原盘父母宫）",
+        "【仆之疾】你在人际交往中立下的个人边界感（落在原盘命宫）",
+        "【仆之迁】客户与你之间的真金白银账期结算（落在原盘兄弟宫·兄仆一线，防赊账借钱）",
+        "【仆之仆】转介绍搭桥的一对一渠道合作方（落在原盘夫妻宫）",
+        "【仆之官】服务交付团队、直属下属对客户的承接力（落在原盘子女宫）",
+        "【仆之田】客户最终付进你口袋的成交定价与收款模式（落在原盘财帛宫）",
+        "【仆之福】为维护客情付出的跑腿精力与服务成本（落在原盘疾厄宫）",
+        "【仆之父】大市场风向与公开口碑对客源的引流作用（落在原盘迁移宫）"
+      ]
+    },
+    { // 8 官禄宫立太极（事业/合伙/厂房 + 运限配偶命宫双核心！）
+      btnSub: "看事业/合伙/配偶",
+      theme: "事业公司视角（秒懂合伙看田宅·厂房看疾厄）｜运限兼作【配偶命宫】",
+      headline: "站在【官禄宫（事业/公司）】逆数 12 宫：原盘【田宅宫】是「官之兄弟」（股东合伙人关系！），原盘【疾厄宫】是「官之田宅」（工厂厂房与实体门店！），原盘【兄弟宫】是「官之疾厄」（公司的现金流血脉）！同时在运限看感情时，官禄宫直接就是【另一半本人的命宫】。",
+      keyRels: [0, 1, 9, 5, 2, 8],
+      boundary: "斗数借宫实务（事业与六亲借宫转换法）：① 开公司看合伙查官之兄（田宅）、看厂房店面查官之田（疾厄）；② 运限推算配偶长相事业直接拿运限官禄当配偶命宫（此时福德宫＝官之夫＝配偶的夫妻宫，可查感情第三者）。",
+      roles: [
+        "【官之命】主业公司本身的竞争力与打法（运限看感情时＝配偶本人的命宫）",
+        "【官之兄】事业的平辈兄弟位（落原盘田宅宫！）：这就是为什么股东合伙首看田宅（子田线）！兼看办公大本营",
+        "【官之夫】事业的长期热爱与理念契合度（落原盘福德宫；运限看感情时＝配偶的夫妻宫，查配偶感情动态）",
+        "【官之子】主业衍生出的资质牌照、行业背书或大客户授信（落原盘父母宫）",
+        "【官之财】事业最大的本钱与核心生产力（落原盘命宫·三合位：你自己本人的专业投入）",
+        "【官之疾】事业的肉身血脉（落原盘兄弟宫！）：公司的流动现金池，现金流一断公司就生病",
+        "【官之迁】事业对外的直接投射与后方平衡（落原盘夫妻宫·对宫：对外一对一签约，对内工作忙乱最先冲撞伴侣）",
+        "【官之仆】工作现场的执行兵力（落原盘子女宫：你带的徒弟、直属下属与项目小组）",
+        "【官之官】事业的商业变现回路与营收效率（落原盘财帛宫·三合位：干活能不能顺畅收上钱）",
+        "【官之田】事业的不动产房子（落原盘疾厄宫！）：工厂厂房、实体门店、仓库车间好不好看这格（事业借宫法）",
+        "【官之福】外部时代大势与异地市场给这门生意的红利空间（落原盘迁移宫）",
+        "【官之父】检验事业成败的“衣食父母”（落原盘仆役宫：市场大众客源与同行口碑）"
+      ]
+    },
+    { // 9 田宅宫立太极
+      btnSub: "看家宅/谨慎边界",
+      theme: "家宅不动产 / 家庭内部关系视角（注意五阶非人边界）",
+      headline: "【田宅宫】主要看居家环境、家人相处与不动产总财库；斗数借宫实务特别提醒：房子不是独立活人或法人，切忌拿“田宅的福德”去硬编玄虚故事，重在看子田线与实景方位。",
+      keyRels: [0, 6, 4, 8],
+      boundary: "斗数借宫实务（传统借宫边界原则）：田宅宫不是独立法人个体，看“田宅的福德”没有实战意义！看房子好坏直接拆看田宅本宫星曜、对宫子女及财库禄忌即可。",
+      roles: [
+        "【田之命】家宅居住环境、家庭内部相处气氛与不动产总库底子",
+        "【田之兄】紧挨家庭气氛的个人精神松弛度与福分（落原盘福德宫，仅作方位参看，不作房子灵魂解）",
+        "【田之夫】房产证照、按揭银行契约与长辈名分规矩（落原盘父母宫）",
+        "【田之子】住在这间屋子里的主人自己（落原盘命宫：房子受决策者与主卧居住者影响最大）",
+        "【田之财】供养房贷、物业与家庭日常运转的流动现金池（落原盘兄弟宫）",
+        "【田之疾】男女主人婚姻和睦度对家庭温度的决定作用（落原盘夫妻宫）",
+        "【田之迁】大门阳台采光朝向、社区外环境与晚辈热闹度（落原盘子女宫·子田一线）",
+        "【田之仆】买房置业或装修时的现金收支预算动作（落原盘财帛宫）",
+        "【田之官】居住环境的物理舒适度对家人身体的直接影响（落原盘疾厄宫）",
+        "【田之田】离家出门的交通动线与外地置业呼应（落原盘迁移宫）",
+        "【田之福】邻里社区环境与访客往来人气（落原盘仆役宫）",
+        "【田之父】支撑置业安家的主业工作稳定性（落原盘官禄宫）"
+      ]
+    },
+    { // 10 福德宫立太极
+      btnSub: "看心态/祖上福荫",
+      theme: "精神底牌 / 投资心态 / 祖上福荫视角",
+      headline: "以【福德宫】立太极，可细看「精神情绪由谁牵动、祖上家风余荫」，比如原盘仆役宫是「福之田」（传统借看祖坟阴宅），原盘父母宫是「福之兄」（父辈家风）。",
+      keyRels: [0, 6, 4, 9],
+      boundary: "斗数借宫实务（借宫实务）：仆役＝福之田（传统参看阿公阴宅）；日常实战看精神内耗直接抓福德本宫及财福、命迁即可，无需过度绕圈。",
+      roles: [
+        "【福之命】精神底层安全感、睡眠质量、投资心态与祖上福分底牌",
+        "【福之兄】原生家庭父辈家风与规矩对心态的塑形（落在原盘父母宫）",
+        "【福之夫】你自己外在行事脾气与内在灵魂的自洽度（落在原盘命宫）",
+        "【福之子】手头现金安全垫厚薄对焦虑感的直接缓冲（落在原盘兄弟宫）",
+        "【福之财】亲密伴侣关系提供的情绪价值与滋养（落在原盘夫妻宫·三合位）",
+        "【福之疾】为孩子晚辈或合伙琐事操心耗神的程度（落在原盘子女宫）",
+        "【福之迁】把内心欲望与审美品味花钱兑现出来的动作（落在原盘财帛宫·财福一线）",
+        "【福之仆】身体疲惫度与慢性不适对心情的反噬（落在原盘疾厄宫）",
+        "【福之官】出门旅游散心、接触广阔世界带来的眼界开阔（落在原盘迁移宫·三合位）",
+        "【福之田】精神安顿的根脉归属（落在原盘仆役宫，传统亦借作“福之田”参看祖上阴宅）",
+        "【福之福】日常事业成就感给精神带来的踏实底气（落在原盘官禄宫）",
+        "【福之父】安稳舒适的居家空间对睡眠心神的庇护（落在原盘田宅宫）"
+      ]
+    },
+    { // 11 父母宫立太极
+      btnSub: "看父亲/上司大客",
+      theme: "父亲命宫 / 上司长辈 / 官方大机构视角",
+      headline: "以【父母宫】立太极是正统六亲借盘首站：父母宫是「爸爸命宫」，逆数 2 格原盘兄弟宫就是「父之夫妻＝妈妈」，逆数 11 格原盘福德宫就是「父之父母＝爷爷祖上」！在职场上也可借看直属上级或大甲方今年处境。",
+      keyRels: [0, 2, 4, 5, 11],
+      boundary: "六亲立太极教科书范本（六亲宫位逆推法）：父命在父母、母命在兄弟（父之夫）、祖父在福德（父之父）、父之财福在子女与疾厄。",
+      roles: [
+        "【父之命】父亲本人（或直属上级、核心大甲方）的脾气与当年主状态",
+        "【父之兄】父亲的同辈手足，也是你面对上级规矩时的自身姿态（落在原盘命宫）",
+        "【父之夫】父亲的配偶，也就是【母亲】（落在原盘兄弟宫！完美印证兄弟宫看妈妈）",
+        "【父之子】父亲的晚辈延伸与家庭亲缘互动（落在原盘夫妻宫）",
+        "【父之财】父亲（或上级大甲方）手头的财务预算松紧（落在原盘子女宫）",
+        "【父之疾】父亲的身体健康脏器（落在原盘财帛宫；借宫法：财福线即父之疾迁）",
+        "【父之迁】父亲在外的人际风评，也是先天遗传对你的投射（落在原盘疾厄宫·父疾一线）",
+        "【父之仆】父亲（或大机构）外部的社交人脉圈（落在原盘迁移宫）",
+        "【父之官】父亲的事业重心，或上级机构今年的业务考核主线（落在原盘仆役宫）",
+        "【父之田】父亲名下的家产根基，或大公司的制度后台（落在原盘官禄宫）",
+        "【父之福】父亲的晚年居住安稳度与家宅清净感（落在原盘田宅宫）",
+        "【父之父】父亲的父亲，也就是【爷爷祖上】（落在原盘福德宫！完美印证福德宫看祖上福荫）"
+      ]
+    }
+  ];
 
   function getBrightness(star, bIdx) {
     var arr = BRIGHT_MAP[star];
@@ -2738,7 +3126,7 @@
       yang: {
         sub: "廉贞+七杀+羊",
         lead: "廉贞火生未燥土、燥土再生七杀金与擎羊金，两把热刀并肩冲阵，攻坚极猛但最忌伤身。",
-        s1: "本盘未宫坐<strong>廉贞 + 七杀</strong>。星系赋文要义写得很透：廉杀同位不是横死路边，而是“规矩我自己定、拼起来不管不顾”。2027 丁未年，廉贞阴火生旺未宫燥土，燥土反手生旺七杀阴金与<strong>流年擎羊</strong>，火烤双刀，执行力和破关狠劲在 12 盘里顶到天花板，最怕刚愎自用、拿肉身和脾气硬撞南墙。",
+        s1: "本盘未宫坐<strong>廉贞 + 七杀</strong>。星系要义写得很透：廉杀同位不是横死路边，而是“规矩我自己定、拼起来不管不顾”。2027 丁未年，廉贞阴火生旺未宫燥土，燥土反手生旺七杀阴金与<strong>流年擎羊</strong>，火烤双刀，执行力和破关狠劲在 12 盘里顶到天花板，最怕刚愎自用、拿肉身和脾气硬撞南墙。",
         s2: "对宫丑迁<strong>天府</strong>原本想拉住你稳重行事，三合流财卯宫<strong>紫微贪狼</strong>（赚钱路子活、花钱爱排面）、流官亥宫<strong>武曲破军</strong>（工作拼命三郎、不留退路）。整组命财官全是强攻型大星，极利砍掉烂摊子做硬核业务突围，但也最容易用力过猛导致预算超支或擦撞见血。",
         s3: "好在未宫流命六合暗合隔壁午宫流兄（<strong>天梁 + 禄存</strong>）！前线廉杀羊在拼命冲杀，台面下有一位稳重的天梁老人家抱着禄存现金池替你压阵兜底，关键时刻听老前辈或财务红线一句劝就能避险。",
         rows: [
@@ -3268,6 +3656,7 @@
     zwIdx: 0,       // 默认打开第 1 张「紫微在子」底图，12 盘随时一键切
     stemIdx: 3,     // 默认「丁」干
     liuBranch: 7,   // 默认「未」年（即 2027 丁未年）；-1 代表不套流年宫名纯看底图
+    taijiIdx: 0,    // 0=命宫(原盘)，1~11=以兄弟..父母立太极（如4=财帛立太极，8=官禄立太极）
     entry: "yang",  // yang | tuo | lu | sihua | cell
     tappedBranch: 7,
     blindMode: false,
@@ -3506,9 +3895,29 @@
     if (elLblStem) elLblStem.textContent = "天干：" + curSt.name + "（" + curJ + "忌·" + curL + "禄）";
     if (elLblBranch) elLblBranch.textContent = "流年：" + brPillTxt;
 
+    // 4. 十二宫立太极条
+    var tjHtml = "";
+    for (var ti = 0; ti < 12; ti++) {
+      var actTj = ti === state.taijiIdx ? " act-taiji" : "";
+      tjHtml += '<button type="button" class="zw-sbtn' + actTj + '" data-taiji="' + ti + '">' +
+        '<span class="zw-sbtn-main">' + (ti === 0 ? "命宫·原盘" : (PAL_NAMES[ti] + "太极")) + '</span>' +
+        '<span class="zw-sbtn-sub">' + TAIJI_META[ti].btnSub + '</span>' +
+      '</button>';
+    }
+    var elTjStrip = document.getElementById("taijiStrip");
+    if (elTjStrip) elTjStrip.innerHTML = tjHtml;
+
+    var elLblTaiji = document.getElementById("dockLblTaiji");
+    if (elLblTaiji) {
+      elLblTaiji.textContent = state.taijiIdx === 0
+        ? "太极：原盘(命宫)"
+        : ("太极：" + PAL_NAMES[state.taijiIdx] + "视角");
+    }
+
     var openBase = (state.topTray === "base" || state.topTray === "all");
     var openStem = (state.topTray === "stem" || state.topTray === "all");
     var openBranch = (state.topTray === "branch" || state.topTray === "all");
+    var openTaiji = (state.topTray === "taiji" || state.topTray === "all");
 
     var secBase = document.getElementById("ctrlSecBase");
     var secStem = document.getElementById("ctrlSecStem");
@@ -3516,6 +3925,8 @@
     if (secBase) secBase.classList.toggle("is-open", openBase);
     if (secStem) secStem.classList.toggle("is-open", openStem);
     if (secBranch) secBranch.classList.toggle("is-open", openBranch);
+    var secTaiji = document.getElementById("ctrlSecTaiji");
+    if (secTaiji) secTaiji.classList.toggle("is-open", openTaiji);
 
     var dBtnBase = document.getElementById("dockBtnBase");
     var dStepWrap = document.getElementById("dockStepperWrap");
@@ -3526,6 +3937,11 @@
     if (dStepWrap) dStepWrap.classList.toggle("open-base", state.topTray === "base");
     if (dBtnStem) dBtnStem.classList.toggle("open-stem", state.topTray === "stem");
     if (dBtnBranch) dBtnBranch.classList.toggle("open-branch", state.topTray === "branch");
+    var dBtnTaiji = document.getElementById("dockBtnTaiji");
+    if (dBtnTaiji) {
+      dBtnTaiji.classList.toggle("open-taiji", state.topTray === "taiji");
+      dBtnTaiji.classList.toggle("has-taiji", state.taijiIdx > 0);
+    }
 
     var cBase = document.getElementById("caretBase");
     var cStem = document.getElementById("caretStem");
@@ -3533,6 +3949,8 @@
     if (cBase) cBase.textContent = openBase ? "▴" : "▾";
     if (cStem) cStem.textContent = openStem ? "▴" : "▾";
     if (cBranch) cBranch.textContent = openBranch ? "▴" : "▾";
+    var cTaiji = document.getElementById("caretTaiji");
+    if (cTaiji) cTaiji.textContent = openTaiji ? "▴" : "▾";
 
     if (dBtnAll) {
       var anyOpen = (state.topTray !== "none");
@@ -3562,6 +3980,11 @@
       return "随生月" + starName + "(无流曜)";
     }
 
+    // 计算命宫基准（纯底图模式下以未宫作十二宫相对排布演示基准）与太极定位
+    var mingBaseB = state.liuBranch !== -1 ? state.liuBranch : 7;
+    var activeTjIdx = (state.entry === "taiji" && state.taijiIdx === 0) ? 4 : state.taijiIdx;
+    var tjOriginB = (mingBaseB - activeTjIdx + 12) % 12;
+
     // 计算当前切入口对应的目标宫位与几何高亮
     var anchorB = -1;
     if (state.entry === "yang") anchorB = stemObj.yangB;
@@ -3571,7 +3994,15 @@
 
     var focusMap = {};
     var relMap = {};
-    if (anchorB !== -1) {
+    if (state.entry === "taiji") {
+      focusMap[tjOriginB] = "focus-purple";
+      var tjKeySet = TAIJI_META[activeTjIdx].keyRels || [0, 4, 8, 9];
+      tjKeySet.forEach(function(rk) {
+        if (rk === 0) return;
+        var kb = (tjOriginB - rk + 12) % 12;
+        relMap[kb] = { cls: "rel-taiji-key", txt: PAL_SHORT_1[activeTjIdx] + "之" + PAL_SHORT_1[rk] };
+      });
+    } else if (anchorB !== -1) {
       focusMap[anchorB] = state.entry === "yang" ? "focus-red" :
                           (state.entry === "tuo" ? "focus-amber" :
                           (state.entry === "lu" ? "focus-green" : "focus-blue"));
@@ -3599,6 +4030,8 @@
     document.getElementById("subLu").textContent = BRANCHES[stemObj.luB] + getPalLabel(stemObj.luB) + "·" + lSt;
     document.getElementById("subSihua").textContent = stemObj.jiStar + "忌→" + stemObj.luStar + "禄";
     document.getElementById("subCell").textContent = BRANCHES[state.tappedBranch] + "·" + getPalLabel(state.tappedBranch);
+    var elSubTj = document.getElementById("subTaiji");
+    if (elSubTj) elSubTj.textContent = state.taijiIdx > 0 ? (PAL_NAMES[state.taijiIdx] + "视角") : (state.entry === "taiji" ? "财帛视角" : "换视角看12宫");
 
     var eTabs = document.querySelectorAll(".zw-etab");
     for (var ei = 0; ei < eTabs.length; ei++) {
@@ -3609,9 +4042,11 @@
     var filmLabel = state.liuBranch === -1
       ? (stemObj.name + "干投射（纯底图）")
       : (stemObj.name + BRANCHES[state.liuBranch] + "流年盘");
-    var focusHeadline = anchorB !== -1
-      ? ("切入口：" + BRANCHES[anchorB] + "宫" + getPalLabel(anchorB) + "（" + formatPalStars(gStars, anchorB, stemObj, sihuaMap).key + "）")
-      : ("切入口：" + stemObj.name + "干四化全链（起忌终禄）");
+    var focusHeadline = state.entry === "taiji"
+      ? ("立太极：以【" + BRANCHES[tjOriginB] + "宫·" + PAL_NAMES[activeTjIdx] + "】作临时命宫看12宫")
+      : (anchorB !== -1
+          ? ("切入口：" + BRANCHES[anchorB] + "宫" + getPalLabel(anchorB) + "（" + formatPalStars(gStars, anchorB, stemObj, sihuaMap).key + "）")
+          : ("切入口：" + stemObj.name + "干四化全链（起忌终禄）"));
 
     var boardHtml = "";
     BOARD_ORDER.forEach(function(item) {
@@ -3692,7 +4127,16 @@
 
       boardHtml += '<div class="' + cls.join(" ") + '" data-branch="' + bIdx + '">' +
         '<div class="zw-cell-row1">' +
-          '<span class="zw-pal-name' + (isMing ? ' is-ming' : '') + '">' + pLbl + '</span>' +
+          '<span class="zw-pal-name' + (isMing ? ' is-ming' : '') + '">' + pLbl +
+            ((state.taijiIdx > 0 || state.entry === "taiji")
+              ? (function() {
+                  var rOff = (tjOriginB - bIdx + 12) % 12;
+                  var tBadge = PAL_SHORT_1[activeTjIdx] + "之" + PAL_SHORT_1[rOff];
+                  var isCoreTj = (rOff === 0);
+                  return '<em class="zw-tj-tag' + (isCoreTj ? ' is-core' : '') + '">' + tBadge + '</em>';
+                })()
+              : '') +
+          '</span>' +
           '<span class="zw-branch-wx">' + BRANCHES[bIdx] + '·' + BRANCH_WX[bIdx] + '</span>' +
         '</div>' +
         '<div class="zw-cell-row2">' + row2 + '</div>' +
@@ -3835,7 +4279,144 @@
     // 组装全文
     var artHtml = "";
     var isDingWeiBespoke = (state.stemIdx === 3 && state.liuBranch === 7 && (state.entry === "yang" || state.entry === "tuo" || state.entry === "lu" || state.entry === "sihua"));
-    if (isDingWeiBespoke) {
+    if (state.entry === "taiji") {
+      var tjM = TAIJI_META[activeTjIdx];
+      var tjPfx = PAL_SHORT_1[activeTjIdx];
+      var quickOrder = [4, 8, 11, 1, 2, 3, 10, 6, 7, 9, 5, 0];
+      var qBtnsHtml = quickOrder.map(function(qi) {
+        var qLbl = qi === 0 ? "命宫(原盘)" : (qi === 4 ? "财帛(看钱)" : (qi === 8 ? "官禄(事业/配偶)" : PAL_NAMES[qi]));
+        return '<button type="button" class="zw-tj-qbtn' + (qi === activeTjIdx ? ' active' : '') + '" data-set-taiji="' + qi + '">' + qLbl + '</button>';
+      }).join("");
+      var quickBarHtml = '<div class="zw-tj-quickbar"><span class="zw-tj-qlbl">站在哪宫看全盘：</span>' + qBtnsHtml + '</div>';
+
+      // 生成当前盘面上该太极视角最关键的 3 个盘面落点白话摘要
+      function describeCellPlainForTaiji(relK) {
+        var cb = (tjOriginB - relK + 12) % 12;
+        var origOff = (mingBaseB - cb + 12) % 12;
+        var origName = state.liuBranch === -1 ? (BRANCHES[cb] + "宫（假借" + PAL_NAMES[origOff] + "）") : (BRANCHES[cb] + "宫" + PAL_LIU[origOff]);
+        var pInfo = formatPalStars(gStars, cb, stemObj, sihuaMap);
+        var chipsTxt = [];
+        if (cb === stemObj.luB) chipsTxt.push("坐禄存活钱");
+        if (cb === stemObj.yangB) chipsTxt.push("坐擎羊快刀");
+        if (cb === stemObj.tuoB) chipsTxt.push("坐陀罗慢磨");
+        var starBrief = pInfo.isEmpty
+          ? (pInfo.isBlocked ? "空宫坐煞阻断借星（易没底急躁）" : ("空宫借对宫「" + pInfo.oppTxt + "」"))
+          : pInfo.fullText;
+        return "<strong>" + tjPfx + "之" + PAL_SHORT_1[relK] + "</strong>落在【" + origName + "】：当前坐 " + starBrief + (chipsTxt.length ? ("（" + chipsTxt.join("、") + "）") : "");
+      }
+
+      var kRels = tjM.keyRels || [0, 9, 4, 8];
+      var liveLine1 = describeCellPlainForTaiji(0) + "。";
+      var liveLine2 = kRels.slice(1, 3).map(describeCellPlainForTaiji).join("；") + "。";
+      var liveLine3 = (kRels.length > 3 ? kRels.slice(3).map(describeCellPlainForTaiji).join("；") + "。" : tjM.boundary);
+
+      var tjSumOpen = !state.collapsedSecs["sum_tj_top"];
+      var tjTopCard = '<section class="zw-sum-card is-purple" aria-label="宫位立太极白话总结">' +
+        '<div class="zw-sum-toprow" data-toggle-sec="sum_tj_top">' +
+          '<div class="zw-sum-top-left">' +
+            '<span class="zw-sum-badge">太极白话总结</span>' +
+            '<span class="zw-sum-coord">紫微在' + BRANCHES[state.zwIdx] + ' · 以【' + PAL_NAMES[activeTjIdx] + '】立太极（' + tjM.theme + '）</span>' +
+          '</div>' +
+          '<button type="button" class="zw-fold-pill">' + (tjSumOpen ? "收起 ▴" : "展开 ▾") + '</button>' +
+        '</div>' +
+        (tjSumOpen ? '<div class="zw-sum-body">' + wrapAnswer("tj_top",
+          '<p class="zw-sum-headline">' + tjM.headline + '</p>' +
+          '<div class="zw-sum-rows">' +
+            '<div class="zw-sum-row"><span class="zw-sum-k">太极本位</span><span class="zw-sum-v">' + liveLine1 + '</span></div>' +
+            '<div class="zw-sum-row"><span class="zw-sum-k">关键库位</span><span class="zw-sum-v">' + liveLine2 + '</span></div>' +
+            '<div class="zw-sum-row"><span class="zw-sum-k">联动与边界</span><span class="zw-sum-v">' + liveLine3 + '</span></div>' +
+          '</div>',
+          "盲练自测中：先在方盘上逆时针数出【" + PAL_NAMES[activeTjIdx] + "】的财、官、田各落哪宫 → 点击展开核对 ▾"
+        ) + '</div>' : '') +
+      '</section>';
+
+      var tjFoldToolbar = '<div class="zw-fold-toolbar">' +
+        '<span class="zw-fold-lbl">视角展示：</span>' +
+        '<div class="zw-fold-btns">' +
+          '<button type="button" class="zw-fbtn' + (state.foldPreset === "all" ? " active" : "") + '" data-fpreset="all">全部12宫展开</button>' +
+          '<button type="button" class="zw-fbtn' + (state.foldPreset === "verdict" ? " active" : "") + '" data-fpreset="verdict">只看核心宫位</button>' +
+          '<button type="button" class="zw-fbtn' + (state.foldPreset === "none" ? " active" : "") + '" data-fpreset="none">全部折叠</button>' +
+        '</div>' +
+      '</div>';
+
+      // 构建 12 宫转换明细表（当 foldPreset === "verdict" 时仅聚焦 keyRels 核心位，方便快速抓重点）
+      var onlyCore = (state.foldPreset === "verdict");
+      var twelveRows = [];
+      for (var rk = 0; rk < 12; rk++) {
+        if (onlyCore && kRels.indexOf(rk) === -1) continue;
+        var cellB = (tjOriginB - rk + 12) % 12;
+        var origIdx = (mingBaseB - cellB + 12) % 12;
+        var origTitle = state.liuBranch === -1
+          ? (BRANCHES[cellB] + "宫 · 原" + PAL_NAMES[origIdx])
+          : (BRANCHES[cellB] + "宫 · " + PAL_LIU[origIdx] + "(原" + PAL_NAMES[origIdx] + ")");
+        var roleTag = tjPfx + "之" + PAL_SHORT_1[rk] + "（" + PAL_REL_NAMES[rk] + "）";
+        var isKeyRole = (kRels.indexOf(rk) !== -1);
+
+        // 读取该格当前实际星曜、四化与禄羊陀
+        var cellStars = gStars[cellB];
+        var cellPInfo = formatPalStars(gStars, cellB, stemObj, sihuaMap);
+        var liveChips = [];
+        if (cellB === stemObj.luB) liveChips.push(stemObj.name + "干禄存（活钱安全垫，羊陀夹守）");
+        if (cellB === stemObj.yangB) liveChips.push(stemObj.name + "干擎羊（明刀快切，防硬碰摩擦）");
+        if (cellB === stemObj.tuoB) liveChips.push(stemObj.name + "干陀罗（暗磨拉锯，节奏偏慢）");
+        if (cellB === luanB) liveChips.push("流年红鸾（添人缘契约好感）");
+        if (cellB === xiB) liveChips.push("流年天喜（添热闹喜讯）");
+
+        var starDescLine = "";
+        if (cellStars.length > 0) {
+          var sExplain = cellStars.map(function(sn) {
+            var h = sihuaMap[sn];
+            var baseS = STAR_INGREDIENT[sn] ? STAR_INGREDIENT[sn].short : "";
+            var hS = (h && SIHUA_FLAVOR[sn + "化" + h]) ? ("；叠【" + sn + "化" + h + "】" + SIHUA_FLAVOR[sn + "化" + h][0].txt) : "";
+            return sn + "（" + baseS + hS + "）";
+          }).join(" ＋ ");
+          starDescLine = sExplain;
+        } else if (cellPInfo.isBlocked) {
+          starDescLine = "空宫坐" + (cellB === stemObj.yangB ? "擎羊" : "陀罗") + "阻断借星：对宫主星借不过来，这块容易心里没谱或本能急躁";
+        } else {
+          starDescLine = "空宫借对宫「" + cellPInfo.oppTxt + "」入驻当主心骨";
+        }
+
+        var rowPts = [
+          { src: rk === 0 ? ("太极本位 → 命宫位") : ("从" + PAL_NAMES[activeTjIdx] + "逆退 " + rk + " 格 → " + PAL_REL_NAMES[rk] + "位"), txt: tjM.roles[rk].replace(/^【[^】]+】/, "") },
+          { src: "落回当前盘 · " + BRANCHES[cellB] + "宫", txt: starDescLine + (liveChips.length ? (" ｜ " + liveChips.join("；")) : "") }
+        ];
+        twelveRows.push(renderKvRow(isKeyRole ? "k-purple" : "", roleTag, origTitle, rowPts));
+      }
+
+      var tjTableHtml = '<div class="zw-kv-table">' + twelveRows.join("") + '</div>';
+
+      var boundaryRowsHtml = '<div class="zw-kv-table">' +
+        renderKvRow("k-purple", "当前视角边界", PAL_NAMES[activeTjIdx] + "立太极要点", [
+          { src: "本视角实战提醒", txt: tjM.boundary }
+        ]) +
+        renderKvRow("k-star", "高频必背四组", "斗数借宫实务", [
+          { src: "兄弟＝财之田", txt: "从财帛逆退 9 格是兄弟宫，所以兄弟宫是【流动现金库】，原盘田宅宫是【不动产总家底】" },
+          { src: "田宅＝官之兄", txt: "从官禄逆退 1 格是田宅宫，所以开公司找【股东合伙人】首看子田线，不单看交友宫" },
+          { src: "疾厄＝官之田", txt: "从官禄逆退 9 格是疾厄宫，所以看企业主的【工厂厂房、实体门店】好不好看疾厄宫" },
+          { src: "官禄＝配偶命宫", txt: "运限看另一半本人长相与事业，直接拿【运限官禄宫】当配偶命宫（此时福德宫即配偶的夫妻宫）" }
+        ]) +
+        renderKvRow("k-red", "两条防错红线", "切忌走火入魔", [
+          { src: "非人宫位不乱转", txt: "立太极主要用于六亲与核心人事；房子不是独立活人，不看“田宅的福德”这类过度推演" },
+          { src: "独立视角不越原盘", txt: "立太极只是切镜头细看局部对应关系，不可拿转换后的新宫名去硬叠原盘，更不能推翻原盘本有的吉凶大势" }
+        ]) +
+      '</div>';
+
+      var tjCite = renderCiteFold("《紫微斗数全书》十二宫安星与借宫转换法则、十天干星曜四化与建禄羊陀双轨交汇法则、空宫逢煞阻断与四化禄随忌走法则。");
+
+      artHtml =
+        quickBarHtml +
+        tjTopCard +
+        tjFoldToolbar +
+        renderStepSection("sec_1", "01", "以【" + PAL_NAMES[activeTjIdx] + "】立太极 · 十二宫转换对照表", (onlyCore ? "当前仅显核心位（点全部展开看满12宫）" : "逆时针 12 宫全展开"), "tjs1", tjTableHtml, "自测：从" + PAL_NAMES[activeTjIdx] + "逆时针数一圈，每格变成什么含义 → 点击展开核对 ▾") +
+        renderStepSection("sec_2", "02", "立太极高频口诀与防错边界", "哪些最准 · 哪些禁乱转", "tjs2", boundaryRowsHtml, "自测：立太极有哪两条红线不能碰 → 点击展开核对 ▾") +
+        renderBottomSummaryCard(
+          "换太极就是换镜头：把【" + PAL_NAMES[activeTjIdx] + "】当临时命宫逆时针数一圈，看其余 11 宫分别替它承担什么角色。",
+          "抓最值钱的黄金位：看钱分清「兄弟＝活钱库（财之田）」与「田宅＝不动产总家底（财之疾）」；看事业分清「田宅＝合伙人（官之兄）」与「疾厄＝厂房门店（官之田）」。",
+          "守住边界不绕晕：立太极看的是局部对应关系，绝不拿转换后的宫名去硬叠原盘，一切大吉凶仍以原盘命财官子田为准。",
+          tjCite
+        );
+    } else if (isDingWeiBespoke) {
       var dwChart = DINGWEI_BESPOKE[state.zwIdx];
       var pSum = PLAIN_2027_SUM[state.zwIdx];
       var dwCite = renderCiteFold(dwChart.cite);
@@ -3982,7 +4563,7 @@
       var dynBot1 = "在" + plainPalHuman(anchorB) + "上：" + modePlain + (oppHasJiDyn ? "，遇到对面甩来的突发压力别意气硬刚。" : "。");
       var dynBot2 = "别单打独斗，多借三合的" + plainPalHuman(bT12) + "、" + plainPalHuman(bT22) + "以及暗合的" + plainPalHuman(bA2) + "合力，并用" + stemObj.keStar + "化科的明文规矩理顺流程。";
       var dynBot3 = "记住钱和精力从哪回血：拿" + (luBAll !== -1 ? plainPalHuman(luBAll) : "") + stemObj.luStar + "化禄配" + plainPalHuman(stemObj.luB) + "的禄存活钱，去安抚填补" + (jiBAll !== -1 ? plainPalHuman(jiBAll) : ("本命" + stemObj.jiStar)) + "的化忌焦虑缺口。";
-      var dynCite = renderCiteFold("《六十星系同对宫合参要义》十天干双轨四化心法地支五行生克法则（地支五行与墓库生羊）、基础排盘与阻断法则（空宫羊陀阻断借星）、基础排盘与阻断法则（综合果菜汁合参法）。");
+      var dynCite = renderCiteFold("《紫微斗数全书》十二宫安星与借宫转换法则、十天干星曜四化与建禄羊陀双轨交汇法则、空宫逢煞阻断与四化禄随忌走法则。");
 
       artHtml =
         renderTopSummaryCard(dynHeadline, plainGanZhiFeel(stemObj, state.liuBranch), buildDynamicPlainTrouble(), buildDynamicPlainSolve()) +
@@ -4068,7 +4649,7 @@
 
       var genSh4 = '<div class="zw-kv-table">' + colRows.join("") + '</div>';
 
-      var genCite = renderCiteFold("十天干双轨四化心法（星曜四化轨 vs 八字建禄羊刃轨落盘相遇）、基础排盘与阻断法则（起于忌终于禄、禁拿禄补冲宫）、基础排盘与阻断法则（综合果菜汁解盘法）。");
+      var genCite = renderCiteFold("《紫微斗数全书》十二宫安星与借宫转换法则、十天干星曜四化与建禄羊陀双轨交汇法则、空宫逢煞阻断与四化禄随忌走法则。");
       var genPlainHead = stemObj.name + "干白话主线：" + stemObj.chain.replace(/→/g, "，接着");
       var genBot1 = "先看住心事源头：" + (jiB !== -1 ? plainPalHuman(jiB) : ("本命" + stemObj.jiStar + "位")) + "容易觉得不够而紧绷，别把怨气撒向对宫，同时留意" + plainPalHuman(stemObj.yangB) + "的急劲与" + plainPalHuman(stemObj.tuoB) + "的拖延。";
       var genBot2 = "抓对发力与解围点：在" + (quanB !== -1 ? plainPalHuman(quanB) : (stemObj.quanStar + "位")) + "主动拍板控场，遇到卡壳靠" + (keB !== -1 ? plainPalHuman(keB) : ("本命" + stemObj.keStar + "位")) + "的明文方案与好口碑解扣。";
@@ -4318,10 +4899,33 @@
     renderBoardAndOutput();
   });
 
+  var elTjStripBind = document.getElementById("taijiStrip");
+  if (elTjStripBind) {
+    elTjStripBind.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-taiji]");
+      if (!btn) return;
+      state.taijiIdx = parseInt(btn.getAttribute("data-taiji"), 10);
+      if (state.taijiIdx > 0 && state.liuBranch === -1) {
+        state.liuBranch = 7; // 自动锚定流命地支以便在方盘上清晰落出十二宫
+      }
+      if (state.taijiIdx > 0) {
+        state.entry = "taiji";
+      }
+      state.revealedSteps = {};
+      renderControls();
+      renderBoardAndOutput();
+    });
+  }
+
   document.getElementById("entryTabs").addEventListener("click", function(e) {
     var tab = e.target.closest("[data-entry]");
     if (!tab) return;
     state.entry = tab.getAttribute("data-entry");
+    if (state.entry === "taiji" && state.taijiIdx === 0) {
+      state.taijiIdx = 4; // 初次点进「宫位太极」默认切到最直观的「财帛宫（钱的视角）」
+      if (state.liuBranch === -1) state.liuBranch = 7;
+      renderControls();
+    }
     state.revealedSteps = {};
     renderBoardAndOutput();
   });
@@ -4341,6 +4945,15 @@
   });
 
   document.getElementById("zwArticle").addEventListener("click", function(e) {
+    var setTjBtn = e.target.closest("[data-set-taiji]");
+    if (setTjBtn) {
+      state.taijiIdx = parseInt(setTjBtn.getAttribute("data-set-taiji"), 10);
+      if (state.taijiIdx > 0 && state.liuBranch === -1) state.liuBranch = 7;
+      state.revealedSteps = {};
+      renderControls();
+      renderBoardAndOutput();
+      return;
+    }
     var presetBtn = e.target.closest("[data-fpreset]");
     if (presetBtn) {
       var mode = presetBtn.getAttribute("data-fpreset");
