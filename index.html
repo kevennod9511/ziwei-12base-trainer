@@ -2791,69 +2791,173 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   margin: 0 auto;
 }
 
-/* Collapsible Birth Capsule Bar */
-.zc-birth-shell {
-  margin-bottom: 12px;
+/* Two-Step Minimalist View Switching (Input Stage vs Fullscreen Chart Stage) */
+.zc-app[data-step="input"] .zc-result-stage { display: none; }
+.zc-app[data-step="chart"] .zc-input-stage { display: none; }
+
+/* Step 1: Pure Centered Birth Input Stage */
+.zc-input-stage {
+  max-width: 580px;
+  margin: 18px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
-.zc-birth-capsule {
-  width: 100%;
-  border: 1px solid var(--zc-line);
+.zc-input-card {
+  padding: 22px 22px 20px;
   background: var(--zc-group);
+  border: 1px solid var(--zc-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.035);
+}
+.zc-input-hero {
+  margin-bottom: 16px;
+}
+.zc-input-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--zc-ink);
-  border-radius: 13px;
-  padding: 10px 14px;
+  line-height: 1.25;
+}
+.zc-input-desc {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--zc-ink-3);
+  line-height: 1.45;
+}
+
+/* Step 1 Quick-Access Strip (Hub Cases or OSS Local Bookmarks) */
+.zc-quick-strip {
+  padding: 12px 14px;
+  background: var(--zc-surface);
+  border: 1px solid var(--zc-line);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.zc-quick-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.zc-birth-capsule:hover { border-color: var(--zc-line-strong); }
+.zc-quick-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--zc-ink-3);
+}
+.zc-quick-manage {
+  border: 0;
+  background: transparent;
+  color: var(--zc-accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.zc-quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.zc-quick-pill {
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-group);
+  color: var(--zc-ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+.zc-quick-pill:hover {
+  border-color: var(--zc-accent);
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-quick-pill small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+}
+.zc-quick-pill:hover small {
+  color: var(--zc-accent);
+}
+
+/* Step 2: Ultra-Slim Top Birth Summary Bar */
+.zc-result-bar {
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  background: var(--zc-group);
+  border: 1px solid var(--zc-line);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.zc-back-btn {
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-surface);
+  color: var(--zc-accent);
+  border-radius: 9px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.zc-back-btn:hover {
+  border-color: var(--zc-accent);
+  background: var(--zc-accent-soft);
+}
+.zc-result-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--zc-ink);
+  padding: 3px 4px;
+  text-align: left;
+  cursor: pointer;
+}
 .zc-bc-main {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 7px;
   min-width: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .zc-bc-case-tag {
   font-size: 11px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 1px 7px;
   border-radius: 999px;
   background: var(--zc-accent-soft);
   color: var(--zc-accent);
 }
 .zc-bc-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--zc-ink-3);
 }
-.zc-bc-caret {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--zc-accent);
-  flex-shrink: 0;
-}
 
-.zc-birth-form {
-  display: none;
-  margin-top: 8px;
-  padding: 14px;
-  background: var(--zc-group);
-  border: 1px solid var(--zc-line);
-  border-radius: 16px;
-}
-.zc-birth-form.open { display: block; }
 .zc-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 .zc-field {
   display: flex;
@@ -2904,9 +3008,46 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 .zc-input:focus, .zc-select:focus { border-color: var(--zc-accent); }
 .zc-lunar-row {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr auto;
+  grid-template-columns: 1.15fr 1fr 0.9fr auto;
   gap: 6px;
   align-items: center;
+}
+.zc-date-input {
+  min-height: 38px;
+  font-variant-numeric: tabular-nums;
+}
+.zc-leap-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-surface);
+  color: var(--zc-ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.zc-leap-pill input {
+  accent-color: var(--zc-accent);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+.zc-leap-pill.is-checked {
+  border-color: var(--zc-accent);
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-leap-pill.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .zc-check-inline {
   display: inline-flex;
@@ -2917,23 +3058,264 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   white-space: nowrap;
   cursor: pointer;
 }
+
+/* Apple Minimalist 13-Shichen Tap Grid + Inline Exact Clock Converter */
+.zc-time-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.zc-time-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--zc-accent);
+  font-variant-numeric: tabular-nums;
+}
+.zc-shichen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.zc-sc-btn {
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-surface);
+  color: var(--zc-ink);
+  border-radius: 11px;
+  padding: 8px 6px;
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+.zc-sc-btn:hover {
+  border-color: var(--zc-accent);
+}
+.zc-sc-btn:active {
+  transform: scale(0.97);
+}
+.zc-sc-btn.active {
+  background: var(--zc-accent);
+  border-color: var(--zc-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 113, 227, 0.25);
+}
+.zc-sc-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1.2;
+}
+.zc-sc-t {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.zc-sc-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  line-height: 1.25;
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-sc-badge.is-nextday {
+  background: var(--zc-block-bg);
+  color: var(--zc-block-ink);
+}
+.zc-sc-btn.active .zc-sc-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.zc-sc-r {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.zc-sc-btn.active .zc-sc-r {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Lightweight Toggle Button in Grid Slot 14 for Exact Clock / True Solar Time */
+.zc-exact-toggle {
+  grid-column: span 3;
+  border: 1px dashed var(--zc-line-strong);
+  background: var(--zc-surface);
+  color: var(--zc-ink-2);
+  border-radius: 11px;
+  padding: 8px 12px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+.zc-exact-toggle:hover {
+  border-color: var(--zc-accent);
+  color: var(--zc-accent);
+}
+.zc-exact-toggle.is-open,
+.zc-exact-toggle.is-active {
+  border-style: solid;
+  border-color: var(--zc-accent);
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-exact-toggle-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.zc-exact-toggle-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.zc-exact-toggle-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--zc-ink-3);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zc-exact-toggle.is-active .zc-exact-toggle-sub,
+.zc-exact-toggle.is-open .zc-exact-toggle-sub {
+  color: var(--zc-accent);
+  opacity: 0.85;
+}
+.zc-exact-toggle-caret {
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Collapsible Exact Clock & True Solar Time Panel */
+.zc-exact-panel {
+  margin-top: 6px;
+  padding: 11px 12px;
+  background: var(--zc-surface);
+  border: 1px solid var(--zc-line-strong);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.zc-exact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.zc-exact-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zc-ink);
+  white-space: nowrap;
+}
+.zc-exact-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.zc-clock-input {
+  min-width: 104px;
+  height: 34px;
+  border: 1px solid var(--zc-line-strong);
+  border-radius: 9px;
+  background: var(--zc-group);
+  color: var(--zc-ink);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 0 8px;
+  outline: none;
+  cursor: pointer;
+}
+.zc-clock-input:focus {
+  border-color: var(--zc-accent);
+}
+.zc-exact-clear {
+  border: 0;
+  background: var(--zc-group);
+  color: var(--zc-ink-2);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zc-exact-clear:hover {
+  color: var(--zc-accent);
+}
+.zc-time-hint {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.zc-time-hint.is-shifted {
+  background: var(--zc-block-bg);
+  color: var(--zc-block-ink);
+}
+
 .zc-tst-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 6px 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--zc-line);
+}
+.zc-tst-sub {
+  font-size: 11.5px;
+  color: var(--zc-ink-3);
+}
+.zc-tst-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  padding: 8px 10px;
-  background: var(--zc-surface);
-  border: 1px solid var(--zc-line);
-  border-radius: 10px;
+}
+.zc-city-select {
+  flex: 1 1 160px;
+  height: 34px;
+  font-size: 13px;
 }
 .zc-switch {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--zc-ink);
   cursor: pointer;
 }
@@ -2941,27 +3323,35 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 .zc-lon-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   color: var(--zc-ink-3);
+  flex-shrink: 0;
 }
-.zc-lon-wrap .zc-input { width: 82px; height: 30px; font-size: 12.5px; }
+.zc-lon-wrap .zc-input { width: 76px; height: 34px; font-size: 12.5px; text-align: center; font-variant-numeric: tabular-nums; }
 .zc-form-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 .zc-btn-primary {
   flex: 1 1 auto;
-  height: 38px;
+  height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--zc-accent);
   color: #ffffff;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+}
+.zc-btn-go {
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 3px 12px rgba(0, 113, 227, 0.22);
 }
 .zc-btn-primary:hover { filter: brightness(1.06); }
 .zc-btn-ghost {
@@ -3011,9 +3401,18 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   background: var(--zc-accent-soft);
   box-shadow: inset 0 0 0 2px var(--zc-accent);
 }
-.zc-cell.is-rel-opp { background: rgba(255, 59, 48, 0.035); }
-.zc-cell.is-rel-tri { background: rgba(0, 113, 227, 0.028); }
-.zc-cell.is-rel-anhe { background: rgba(88, 86, 214, 0.032); }
+.zc-cell.is-rel-opp {
+  background: rgba(255, 59, 48, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 59, 48, 0.45);
+}
+.zc-cell.is-rel-tri {
+  background: rgba(52, 199, 89, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(52, 199, 89, 0.48);
+}
+.zc-cell.is-rel-anhe {
+  background: rgba(88, 86, 214, 0.085);
+  box-shadow: inset 0 0 0 1.5px rgba(88, 86, 214, 0.46);
+}
 
 .zc-cell-top {
   display: flex;
@@ -3553,15 +3952,79 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 }
 .zc-sc-rows strong { color: var(--zc-ink); }
 
-/* Relations Grid (Opposite / Triads / Anhe) */
-.zc-rel-grid {
+/* Progressive Secondary Disclosure: On-Demand Relation Bar & Grid */
+.zc-rel-section {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--zc-line);
+}
+.zc-rel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.zc-rel-trigger {
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-group);
+  color: var(--zc-ink-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.zc-rel-trigger:hover {
+  border-color: var(--zc-accent);
+  color: var(--zc-accent);
+}
+.zc-rel-trigger.active {
+  background: var(--zc-ink);
+  border-color: var(--zc-ink);
+  color: var(--zc-surface);
+}
+.zc-rel-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.zc-rel-pill {
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-surface);
+  color: var(--zc-ink-2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.zc-rel-pill:hover { border-color: var(--zc-ink-3); }
+.zc-rel-pill.is-opp.active {
+  background: var(--zc-ji-bg);
+  color: var(--zc-ji-ink);
+  border-color: rgba(255, 59, 48, 0.45);
+}
+.zc-rel-pill.is-tri.active {
+  background: var(--zc-lu-bg);
+  color: var(--zc-lu-ink);
+  border-color: rgba(52, 199, 89, 0.5);
+}
+.zc-rel-pill.is-anhe.active {
+  background: var(--zc-ke-bg);
+  color: var(--zc-ke-ink);
+  border-color: rgba(88, 86, 214, 0.45);
+}
+.zc-rel-grid {
+  margin-top: 10px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
+.zc-rel-grid.is-count-1 { grid-template-columns: minmax(0, 1fr); }
+.zc-rel-grid.is-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .zc-rel-card {
   border: 1px solid var(--zc-line);
   background: var(--zc-group);
@@ -3573,6 +4036,9 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 .zc-rel-card:hover { border-color: var(--zc-accent); }
+.zc-rel-card.is-tone-opp { border-left: 3px solid var(--zc-ji-ink); }
+.zc-rel-card.is-tone-tri { border-left: 3px solid var(--zc-lu-ink); }
+.zc-rel-card.is-tone-anhe { border-left: 3px solid var(--zc-ke-ink); }
 .zc-rel-k {
   font-size: 10.5px;
   font-weight: 600;
@@ -3807,11 +4273,28 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     padding: 8px 8px 36px;
     overflow-x: clip;
   }
-  .zc-birth-capsule {
-    padding: 9px 11px;
-    border-radius: 12px;
+  .zc-input-stage {
+    margin-top: 6px;
+    gap: 10px;
   }
-  .zc-bc-main { font-size: 12.5px; }
+  .zc-input-card {
+    padding: 15px 13px 14px;
+    border-radius: 16px;
+  }
+  .zc-input-hero { margin-bottom: 12px; }
+  .zc-input-title { font-size: 18px; }
+  .zc-result-bar {
+    padding: 5px 7px;
+    border-radius: 12px;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .zc-back-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .zc-bc-main { font-size: 12px; }
+  .zc-bc-sub { font-size: 11px; }
   .zc-board-wrap { border-radius: 13px; }
   .zc-cell {
     padding: 5px 4px 4px;
@@ -3836,6 +4319,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   .zc-tracks { padding: 8px 9px; gap: 6px; }
   .zc-drilldown { padding: 12px 12px; border-radius: 14px; }
   .zc-rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zc-rel-grid.is-count-1 { grid-template-columns: minmax(0, 1fr); }
   .zc-drawer {
     top: auto;
     left: 0;
@@ -3848,6 +4332,38 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     transform: translateY(100%);
   }
   .zc-drawer.open { transform: translateY(0); }
+}
+
+@media (max-width: 519px) {
+  .zc-shichen-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .zc-sc-btn {
+    min-height: 48px;
+    padding: 6px 4px;
+  }
+  .zc-sc-t { font-size: 13.5px; }
+  .zc-sc-r { font-size: 10px; }
+  .zc-exact-toggle {
+    grid-column: span 2;
+    min-height: 48px;
+    padding: 6px 10px;
+  }
+  .zc-exact-toggle-title { font-size: 12px; }
+  .zc-exact-toggle-sub { font-size: 10px; }
+  .zc-lunar-row {
+    grid-template-columns: 1.15fr 1fr 0.9fr auto;
+    gap: 5px;
+  }
+  .zc-lunar-row .zc-select {
+    padding: 0 4px;
+    font-size: 12.5px;
+  }
+  .zc-leap-pill {
+    padding: 0 7px;
+    font-size: 12px;
+  }
 }
 
 /* === ZIWEI_CHART_UI_CSS_END === */
@@ -3868,22 +4384,16 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   </div>
 </header>
 
-<main class="zc-app" id="zcApp" aria-label="纯净三合紫微排盘与星性下钻">
+<main class="zc-app" id="zcApp" data-step="input" aria-label="纯净三合紫微排盘与星性下钻">
   <div class="zc-container">
-    <section class="zc-birth-shell">
-      <button type="button" class="zc-birth-capsule" id="zcBirthCapsule" aria-expanded="false">
-        <div class="zc-bc-main" id="zcBirthCapsuleMain">男 · 2000-01-01 午时 · 金四局</div>
-        <span class="zc-bc-caret" id="zcBirthCaret">排盘 ▾</span>
-      </button>
-      <div class="zc-birth-form" id="zcBirthForm">
+    <section class="zc-input-stage" id="zcInputStage" aria-label="生辰选择入口">
+      <div class="zc-input-card" id="zcBirthForm">
+        <div class="zc-input-hero">
+          <h1 class="zc-input-title">紫微排盘</h1>
+          <p class="zc-input-desc">点选出生信息，零键盘输入直达纯净三合命盘</p>
+        </div>
+
         <div class="zc-form-grid">
-          <div class="zc-field">
-            <span class="zc-label">历法</span>
-            <div class="zc-mini-seg">
-              <button type="button" class="active" data-cal="solar">阳历</button>
-              <button type="button" data-cal="lunar">农历</button>
-            </div>
-          </div>
           <div class="zc-field">
             <span class="zc-label">性别</span>
             <div class="zc-mini-seg">
@@ -3891,49 +4401,88 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
               <button type="button" data-gender="女">女</button>
             </div>
           </div>
-          <div class="zc-field" id="zcSolarField">
+          <div class="zc-field">
+            <span class="zc-label">历法</span>
+            <div class="zc-mini-seg">
+              <button type="button" class="active" data-cal="solar">阳历</button>
+              <button type="button" data-cal="lunar">农历</button>
+            </div>
+          </div>
+
+          <div class="zc-field span-2" id="zcSolarField">
             <label class="zc-label" for="zcInputDate">出生公历日期</label>
-            <input class="zc-input" id="zcInputDate" type="date" value="2000-01-01">
+            <input class="zc-input zc-date-input" id="zcInputDate" type="date" value="2000-01-01">
           </div>
           <div class="zc-field span-2" id="zcLunarField" style="display:none">
             <span class="zc-label">出生农历日期（年 / 月 / 日）</span>
             <div class="zc-lunar-row">
-              <input class="zc-input" id="zcInputLunarY" type="number" min="1900" max="2100" value="1999">
-              <input class="zc-input" id="zcInputLunarM" type="number" min="1" max="12" value="11">
-              <input class="zc-input" id="zcInputLunarD" type="number" min="1" max="30" value="25">
-              <label class="zc-check-inline"><input type="checkbox" id="zcInputLeap">闰月</label>
+              <select class="zc-select" id="zcInputLunarY" aria-label="农历年"></select>
+              <select class="zc-select" id="zcInputLunarM" aria-label="农历月"></select>
+              <select class="zc-select" id="zcInputLunarD" aria-label="农历日"></select>
+              <label class="zc-leap-pill" id="zcLeapWrap">
+                <input type="checkbox" id="zcInputLeap">
+                <span id="zcLeapText">闰月</span>
+              </label>
             </div>
           </div>
-          <div class="zc-field">
-            <label class="zc-label" for="zcInputTime">出生时间或时辰</label>
-            <input class="zc-input" id="zcInputTime" type="text" value="12:00" placeholder="如 13:30 或 未 / 晚子">
-          </div>
-          <div class="zc-field span-2">
-            <div class="zc-tst-row">
-              <label class="zc-switch">
-                <input type="checkbox" id="zcInputTst">
-                <span>启用真太阳时校正</span>
-              </label>
-              <span class="zc-lon-wrap">
-                东经 <input class="zc-input" id="zcInputLon" type="number" step="0.1" value="120" disabled> °E
-              </span>
+
+          <div class="zc-field span-2" id="zcTimeField">
+            <div class="zc-time-head">
+              <span class="zc-label">出生时辰</span>
+              <span class="zc-time-status" id="zcTimeStatus">午时 · 11:00-13:00</span>
+            </div>
+            <div class="zc-shichen-grid" id="zcShichenGrid" role="radiogroup" aria-label="出生十三时辰选择"></div>
+            <div class="zc-time-hint" id="zcTimeHint" style="display:none"></div>
+
+            <div class="zc-exact-panel" id="zcExactPanel" style="display:none">
+              <div class="zc-exact-row">
+                <label class="zc-exact-lbl" for="zcInputClock">按具体钟点换算</label>
+                <div class="zc-exact-right">
+                  <input class="zc-clock-input" id="zcInputClock" type="time" value="12:00" aria-label="选择具体出生钟点">
+                  <button type="button" class="zc-exact-clear" id="zcBtnClearClock" style="display:none">回时辰直选</button>
+                </div>
+              </div>
+              <div class="zc-tst-row">
+                <label class="zc-switch">
+                  <input type="checkbox" id="zcInputTst">
+                  <span>真太阳时校正</span>
+                </label>
+                <span class="zc-tst-sub" id="zcTstSummary">按出生地经度与均时差自动修正</span>
+              </div>
+              <div class="zc-tst-detail" id="zcTstDetail" style="display:none">
+                <select class="zc-select zc-city-select" id="zcSelectCityLon" aria-label="常用城市经度"></select>
+                <span class="zc-lon-wrap">
+                  东经 <input class="zc-input" id="zcInputLon" type="number" step="0.1" min="70" max="140" value="120"> °E
+                </span>
+              </div>
             </div>
           </div>
         </div>
+
         <div class="zc-form-actions">
-          <button type="button" class="zc-btn-primary" id="zcBtnDoChart">立即排盘</button>
-          <button type="button" class="zc-btn-ghost" id="zcBtnFormClose">收起</button>
+          <button type="button" class="zc-btn-primary zc-btn-go" id="zcBtnDoChart">排盘看图 →</button>
         </div>
       </div>
+
+      <section class="zc-quick-strip" id="zcQuickStrip" style="display:none" aria-label="快捷直达"></section>
     </section>
 
-    <section class="zc-board-wrap" aria-label="纯净实战档十二宫方盘">
-      <div class="zc-board" id="zcBoard"></div>
+    <section class="zc-result-stage" id="zcResultStage" aria-label="纯净看图与渐进下钻">
+      <div class="zc-result-bar" id="zcResultBar">
+        <button type="button" class="zc-back-btn" id="zcBtnBackInput">← 重选生辰</button>
+        <button type="button" class="zc-result-summary" id="zcBirthCapsule" title="点击返回微调生辰">
+          <div class="zc-bc-main" id="zcBirthCapsuleMain">男 · 2000-01-01 午时 · 金四局</div>
+        </button>
+      </div>
+
+      <section class="zc-board-wrap" aria-label="纯净实战档十二宫方盘">
+        <div class="zc-board" id="zcBoard"></div>
+      </section>
+
+      <section class="zc-tracks" id="zcHoroTracks" aria-label="大限流年流月叠盘控制轨"></section>
+
+      <section class="zc-drilldown" id="zcDrilldown" aria-label="宫位与星曜渐进下钻"></section>
     </section>
-
-    <section class="zc-tracks" id="zcHoroTracks" aria-label="大限流年流月叠盘控制轨"></section>
-
-    <section class="zc-drilldown" id="zcDrilldown" aria-label="宫位与星曜渐进下钻"></section>
   </div>
 
   <div class="zc-drawer-mask" id="zcDrawerMask"></div>
@@ -13081,6 +13630,60 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     { type: "cell", idx: 0 }, { type: "cell", idx: 11 }, { type: "cell", idx: 10 }, { type: "cell", idx: 9 }
   ];
 
+  var SHICHEN_LIST = [
+    { idx: 0, value: "早子", name: "早子", fullName: "早子时", range: "00:00-01:00", tag: "算当日", midClock: "00:30", midHour: 0, midMin: 30 },
+    { idx: 1, value: "丑", name: "丑时", fullName: "丑时", range: "01:00-03:00", tag: "", midClock: "02:00", midHour: 2, midMin: 0 },
+    { idx: 2, value: "寅", name: "寅时", fullName: "寅时", range: "03:00-05:00", tag: "", midClock: "04:00", midHour: 4, midMin: 0 },
+    { idx: 3, value: "卯", name: "卯时", fullName: "卯时", range: "05:00-07:00", tag: "", midClock: "06:00", midHour: 6, midMin: 0 },
+    { idx: 4, value: "辰", name: "辰时", fullName: "辰时", range: "07:00-09:00", tag: "", midClock: "08:00", midHour: 8, midMin: 0 },
+    { idx: 5, value: "巳", name: "巳时", fullName: "巳时", range: "09:00-11:00", tag: "", midClock: "10:00", midHour: 10, midMin: 0 },
+    { idx: 6, value: "午", name: "午时", fullName: "午时", range: "11:00-13:00", tag: "", midClock: "12:00", midHour: 12, midMin: 0 },
+    { idx: 7, value: "未", name: "未时", fullName: "未时", range: "13:00-15:00", tag: "", midClock: "14:00", midHour: 14, midMin: 0 },
+    { idx: 8, value: "申", name: "申时", fullName: "申时", range: "15:00-17:00", tag: "", midClock: "16:00", midHour: 16, midMin: 0 },
+    { idx: 9, value: "酉", name: "酉时", fullName: "酉时", range: "17:00-19:00", tag: "", midClock: "18:00", midHour: 18, midMin: 0 },
+    { idx: 10, value: "戌", name: "戌时", fullName: "戌时", range: "19:00-21:00", tag: "", midClock: "20:00", midHour: 20, midMin: 0 },
+    { idx: 11, value: "亥", name: "亥时", fullName: "亥时", range: "21:00-23:00", tag: "", midClock: "22:00", midHour: 22, midMin: 0 },
+    { idx: 12, value: "晚子", name: "晚子", fullName: "晚子时", range: "23:00-24:00", tag: "视隔日", midClock: "23:30", midHour: 23, midMin: 30 }
+  ];
+
+  var LUNAR_MONTH_NAMES = [
+    "", "正月", "二月", "三月", "四月", "五月", "六月",
+    "七月", "八月", "九月", "十月", "冬月", "腊月"
+  ];
+
+  var LUNAR_DAY_NAMES = [
+    "", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
+    "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
+    "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
+  ];
+
+  var CITY_LONGITUDES = [
+    { name: "东八区基准", lon: 120.0 },
+    { name: "北京", lon: 116.4 },
+    { name: "上海", lon: 121.5 },
+    { name: "广州", lon: 113.3 },
+    { name: "深圳", lon: 114.1 },
+    { name: "杭州", lon: 120.2 },
+    { name: "南京", lon: 118.8 },
+    { name: "苏州", lon: 120.6 },
+    { name: "武汉", lon: 114.3 },
+    { name: "成都", lon: 104.1 },
+    { name: "重庆", lon: 106.5 },
+    { name: "西安", lon: 108.9 },
+    { name: "长沙", lon: 112.9 },
+    { name: "郑州", lon: 113.6 },
+    { name: "青岛", lon: 120.4 },
+    { name: "天津", lon: 117.2 },
+    { name: "沈阳", lon: 123.4 },
+    { name: "哈尔滨", lon: 126.6 },
+    { name: "昆明", lon: 102.7 },
+    { name: "厦门", lon: 118.1 },
+    { name: "台北", lon: 121.5 },
+    { name: "香港", lon: 114.2 },
+    { name: "拉萨", lon: 91.1 },
+    { name: "乌鲁木齐", lon: 87.6 }
+  ];
+
   var DEFAULT_BIRTH = {
     calendar: "solar",
     date: "2000-01-01",
@@ -13088,11 +13691,89 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     lunarMonth: 11,
     lunarDay: 25,
     isLeapMonth: false,
-    time: "12:00",
+    time: "午",
     gender: "男",
     useTrueSolarTime: false,
     longitude: 120
   };
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function isClockTimeString(raw) {
+    return /^\d{1,2}[:：]\d{1,2}$/.test(String(raw || "").trim());
+  }
+
+  function parseBirthTimeSpec(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/时|時/g, "");
+    if (s === "早子" || s === "子") {
+      return { mode: "shichen", timeIndex: 0, hour: 0, minute: 30, clockStr: "00:30" };
+    }
+    if (s === "晚子" || s === "夜子") {
+      return { mode: "shichen", timeIndex: 12, hour: 23, minute: 30, clockStr: "23:30" };
+    }
+    for (var i = 1; i <= 11; i++) {
+      if (SHICHEN_LIST[i].value === s) {
+        return {
+          mode: "shichen",
+          timeIndex: i,
+          hour: SHICHEN_LIST[i].midHour,
+          minute: SHICHEN_LIST[i].midMin,
+          clockStr: SHICHEN_LIST[i].midClock
+        };
+      }
+    }
+    var hm = s.replace(/点|點|：/g, ":").split(":");
+    var h = parseInt(hm[0], 10);
+    var min = hm.length > 1 && hm[1] !== "" ? parseInt(hm[1], 10) : 0;
+    if (!Number.isNaN(h) && h >= 0 && h <= 23 && !Number.isNaN(min) && min >= 0 && min <= 59) {
+      var tIdx = h === 0 ? 0 : h === 23 ? 12 : Math.floor((h + 1) / 2);
+      return { mode: "clock", timeIndex: tIdx, hour: h, minute: min, clockStr: pad2(h) + ":" + pad2(min) };
+    }
+    return { mode: "shichen", timeIndex: 6, hour: 12, minute: 0, clockStr: "12:00" };
+  }
+
+  function resolveSolarYmdFromBirth(birth) {
+    try {
+      if (birth.calendar === "lunar") {
+        return Core.lunarToSolar(
+          Number(birth.lunarYear) || 1999,
+          Number(birth.lunarMonth) || 1,
+          Number(birth.lunarDay) || 1,
+          Boolean(birth.isLeapMonth)
+        );
+      }
+      var parts = String(birth.date || "2000-01-01").split("-").map(Number);
+      if (parts.length === 3 && !parts.some(Number.isNaN)) {
+        return { year: parts[0], month: parts[1], day: parts[2] };
+      }
+    } catch (_) {}
+    return { year: 2000, month: 1, day: 1 };
+  }
+
+  function previewTimeResolution(birth) {
+    var parsed = parseBirthTimeSpec(birth.time);
+    var solarYmd = resolveSolarYmdFromBirth(birth);
+    var tst = Core.applyTrueSolarTime(solarYmd, parsed, birth.longitude, Boolean(birth.useTrueSolarTime));
+    return {
+      parsed: parsed,
+      rawTimeIndex: parsed.timeIndex,
+      effectiveTimeIndex: tst.timeIndex,
+      trueSolarInfo: tst.trueSolarInfo
+    };
+  }
+
+  function matchCityPresetValue(lon) {
+    var num = Number(lon);
+    if (Number.isNaN(num)) return "120";
+    for (var i = 0; i < CITY_LONGITUDES.length; i++) {
+      if (Math.abs(CITY_LONGITUDES[i].lon - num) < 0.05) {
+        return String(CITY_LONGITUDES[i].lon);
+      }
+    }
+    return "custom";
+  }
 
   function loadSavedBirth() {
     try {
@@ -13183,11 +13864,13 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
   var state = {
     appMode: detectInitialMode(),
+    chartStep: "input", // "input" = 第1步选生辰入口, "chart" = 第2步纯净全屏看图
     birth: loadSavedBirth(),
-    formOpen: false,
+    exactOpen: false,
     chart: null,
     selectedPalaceIdx: null, // 0..11 (0=寅..11=丑)
     selectedChip: null, // { kind: 'star'|'sihua', name, brightness, mutagen, layer }
+    relMode: null, // null=仅亮当前1格(默认), 'all'|'opp'|'tri'|'anhe'=按需展开联动色
     activeDecadeIdx: null, // null=本命原盘, 0..11
     activeYear: null, // null=不叠流年, YYYY
     activeMonth: null, // null=全年, 1..12
@@ -13363,65 +14046,333 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
   }
 
-  function renderBirthCapsule() {
-    var b = state.chart.basicInfo;
-    var capMain = document.getElementById("zcBirthCapsuleMain");
-    var caret = document.getElementById("zcBirthCaret");
+  function setChartStep(step) {
+    state.chartStep = step === "chart" ? "chart" : "input";
+    var appEl = document.getElementById("zcApp");
+    if (appEl) appEl.setAttribute("data-step", state.chartStep);
+    if (state.chartStep === "chart" && !state.chart) {
+      recalcChart();
+    }
+    renderAll();
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+
+  function initBirthControls() {
+    var elLy = document.getElementById("zcInputLunarY");
+    if (elLy && !elLy.options.length) {
+      var yHtml = [];
+      for (var y = 1900; y <= 2100; y++) {
+        yHtml.push('<option value="' + y + '">' + y + "年</option>");
+      }
+      elLy.innerHTML = yHtml.join("");
+    }
+
+    var elLm = document.getElementById("zcInputLunarM");
+    if (elLm && !elLm.options.length) {
+      var mHtml = [];
+      for (var m = 1; m <= 12; m++) {
+        mHtml.push('<option value="' + m + '">' + LUNAR_MONTH_NAMES[m] + "</option>");
+      }
+      elLm.innerHTML = mHtml.join("");
+    }
+
+    var elCity = document.getElementById("zcSelectCityLon");
+    if (elCity && !elCity.options.length) {
+      var cHtml = CITY_LONGITUDES.map(function (c) {
+        return '<option value="' + c.lon + '">' + esc(c.name) + " · " + c.lon.toFixed(1) + "°E</option>";
+      });
+      cHtml.push('<option value="custom">自定义经度…</option>');
+      elCity.innerHTML = cHtml.join("");
+    }
+
+    var grid = document.getElementById("zcShichenGrid");
+    if (grid && !grid.children.length) {
+      var gHtml = SHICHEN_LIST.map(function (sc) {
+        var badge = sc.tag
+          ? '<span class="zc-sc-badge' + (sc.idx === 12 ? " is-nextday" : "") + '">' + sc.tag + "</span>"
+          : "";
+        return (
+          '<button type="button" class="zc-sc-btn" role="radio" aria-checked="false" data-shichen-idx="' + sc.idx + '">' +
+            '<span class="zc-sc-top"><span class="zc-sc-t">' + sc.name + "</span>" + badge + "</span>" +
+            '<span class="zc-sc-r">' + sc.range + "</span>" +
+          "</button>"
+        );
+      });
+      gHtml.push(
+        '<button type="button" class="zc-exact-toggle" id="zcExactToggleBtn" aria-expanded="false">' +
+          '<span class="zc-exact-toggle-main">' +
+            '<span class="zc-exact-toggle-title" id="zcExactToggleTitle">具体钟点 / 真太阳时</span>' +
+            '<span class="zc-exact-toggle-sub" id="zcExactToggleSub">按 HH:MM 自动换算（选填）</span>' +
+          "</span>" +
+          '<span class="zc-exact-toggle-caret" id="zcExactToggleCaret">▾</span>' +
+        "</button>"
+      );
+      grid.innerHTML = gHtml.join("");
+    }
+  }
+
+  function syncLunarDropdowns() {
+    var ly = Number(state.birth.lunarYear) || 1999;
+    if (ly < 1900) ly = 1900;
+    if (ly > 2100) ly = 2100;
+    state.birth.lunarYear = ly;
+
+    var lm = Number(state.birth.lunarMonth) || 1;
+    if (lm < 1) lm = 1;
+    if (lm > 12) lm = 12;
+    state.birth.lunarMonth = lm;
+
+    var months = Core.getLunarYearMonths(ly) || [];
+    var leapEntry = months.find(function (x) { return x.isLeap; }) || null;
+    if (!leapEntry || leapEntry.lunarMonth !== lm) {
+      if (state.birth.isLeapMonth) {
+        state.birth.isLeapMonth = false;
+      }
+    }
+
+    var activeMonthEntry = months.find(function (x) {
+      return x.lunarMonth === lm && Boolean(x.isLeap) === Boolean(state.birth.isLeapMonth);
+    }) || months.find(function (x) {
+      return x.lunarMonth === lm && !x.isLeap;
+    });
+    var dayCount = activeMonthEntry ? activeMonthEntry.dayCount : 30;
+    var ld = Number(state.birth.lunarDay) || 1;
+    if (ld < 1) ld = 1;
+    if (ld > dayCount) ld = dayCount;
+    state.birth.lunarDay = ld;
+
+    var elLy = document.getElementById("zcInputLunarY");
+    if (elLy && String(elLy.value) !== String(ly)) elLy.value = String(ly);
+
+    var elLm = document.getElementById("zcInputLunarM");
+    if (elLm && String(elLm.value) !== String(lm)) elLm.value = String(lm);
+
+    var elLd = document.getElementById("zcInputLunarD");
+    if (elLd) {
+      if (elLd.options.length !== dayCount) {
+        var dHtml = [];
+        for (var d = 1; d <= dayCount; d++) {
+          dHtml.push('<option value="' + d + '">' + LUNAR_DAY_NAMES[d] + "</option>");
+        }
+        elLd.innerHTML = dHtml.join("");
+      }
+      if (String(elLd.value) !== String(ld)) elLd.value = String(ld);
+    }
+
+    var elLeap = document.getElementById("zcInputLeap");
+    var leapWrap = document.getElementById("zcLeapWrap");
+    var leapText = document.getElementById("zcLeapText");
+    if (elLeap && leapWrap && leapText) {
+      if (leapEntry) {
+        elLeap.disabled = false;
+        elLeap.checked = Boolean(state.birth.isLeapMonth);
+        leapText.textContent = "闰" + LUNAR_MONTH_NAMES[leapEntry.lunarMonth].replace(/月$/, "");
+        leapWrap.classList.remove("is-disabled");
+        leapWrap.classList.toggle("is-checked", Boolean(state.birth.isLeapMonth));
+      } else {
+        elLeap.disabled = true;
+        elLeap.checked = false;
+        leapText.textContent = "无闰月";
+        leapWrap.classList.add("is-disabled");
+        leapWrap.classList.remove("is-checked");
+      }
+    }
+  }
+
+  function renderTopDrawerBtn() {
+    var topBtn = document.getElementById("zcTopDrawerBtn");
+    if (!topBtn) return;
+    if (state.isHub && !IS_OSS_BUILD) {
+      topBtn.classList.toggle("has-case", Boolean(state.activeCase));
+      topBtn.innerHTML = '<i class="zc-hub-dot-mini"></i><span>' + (state.activeCase ? "个案：" + esc(state.activeCase.name) : "个案") + "</span>";
+    } else {
+      topBtn.classList.remove("has-case");
+      topBtn.innerHTML = "<span>书签" + (state.bookmarks.length ? " (" + state.bookmarks.length + ")" : "") + "</span>";
+    }
+  }
+
+  function renderBirthInput() {
     var form = document.getElementById("zcBirthForm");
-    if (!capMain || !form) return;
+    if (!form) return;
 
-    var caseBadge = state.activeCase
-      ? '<span class="zc-bc-case-tag">' + esc(state.activeCase.case_id) + " · " + esc(state.activeCase.name) + "</span>"
-      : "";
-    var tstNote = state.chart.meta.trueSolarInfo.enabled ? " · 真太阳时" : "";
-    capMain.innerHTML =
-      caseBadge +
-      "<span>" + esc(state.chart.meta.gender) + " · " + esc(b.solarDatePadded) + " " + esc(b.time) + " · " + esc(b.fiveElementsClass) + "</span>" +
-      '<span class="zc-bc-sub">' + esc(b.lunarDate) + tstNote + "</span>";
-    if (caret) caret.textContent = state.formOpen ? "收起 ▴" : "排盘 ▾";
-    form.classList.toggle("open", state.formOpen);
-
-    // Sync form controls
     var calBtns = form.querySelectorAll("[data-cal]");
     calBtns.forEach(function (btn) { btn.classList.toggle("active", btn.getAttribute("data-cal") === state.birth.calendar); });
     var genBtns = form.querySelectorAll("[data-gender]");
     genBtns.forEach(function (btn) { btn.classList.toggle("active", btn.getAttribute("data-gender") === state.birth.gender); });
+
     var solarWrap = document.getElementById("zcSolarField");
     var lunarWrap = document.getElementById("zcLunarField");
     if (solarWrap) solarWrap.style.display = state.birth.calendar === "lunar" ? "none" : "flex";
     if (lunarWrap) lunarWrap.style.display = state.birth.calendar === "lunar" ? "flex" : "none";
 
     var elDate = document.getElementById("zcInputDate");
-    if (elDate && elDate.value !== state.birth.date) elDate.value = state.birth.date;
-    var elLy = document.getElementById("zcInputLunarY");
-    if (elLy) elLy.value = state.birth.lunarYear;
-    var elLm = document.getElementById("zcInputLunarM");
-    if (elLm) elLm.value = state.birth.lunarMonth;
-    var elLd = document.getElementById("zcInputLunarD");
-    if (elLd) elLd.value = state.birth.lunarDay;
-    var elLeap = document.getElementById("zcInputLeap");
-    if (elLeap) elLeap.checked = Boolean(state.birth.isLeapMonth);
-    var elTime = document.getElementById("zcInputTime");
-    if (elTime && elTime.value !== state.birth.time) elTime.value = state.birth.time;
-    var elTst = document.getElementById("zcInputTst");
-    if (elTst) elTst.checked = Boolean(state.birth.useTrueSolarTime);
-    var elLon = document.getElementById("zcInputLon");
-    if (elLon) {
-      elLon.value = state.birth.longitude;
-      elLon.disabled = !state.birth.useTrueSolarTime;
+    if (elDate && document.activeElement !== elDate && elDate.value !== state.birth.date) {
+      elDate.value = state.birth.date;
     }
 
-    // Top bar right button (Cases in Hub mode / Bookmarks in OSS mode)
-    var topBtn = document.getElementById("zcTopDrawerBtn");
-    if (topBtn) {
-      if (state.isHub && !IS_OSS_BUILD) {
-        topBtn.classList.toggle("has-case", Boolean(state.activeCase));
-        topBtn.innerHTML = '<i class="zc-hub-dot-mini"></i><span>' + (state.activeCase ? "个案：" + esc(state.activeCase.name) : "个案") + "</span>";
+    syncLunarDropdowns();
+
+    var preview = previewTimeResolution(state.birth);
+    var effSc = SHICHEN_LIST[preview.effectiveTimeIndex] || SHICHEN_LIST[6];
+    var inClockMode = preview.parsed.mode === "clock";
+    var tstOn = Boolean(state.birth.useTrueSolarTime);
+
+    var scBtns = form.querySelectorAll("[data-shichen-idx]");
+    scBtns.forEach(function (btn) {
+      var idx = parseInt(btn.getAttribute("data-shichen-idx"), 10);
+      var act = idx === preview.effectiveTimeIndex;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-checked", act ? "true" : "false");
+    });
+
+    var statusEl = document.getElementById("zcTimeStatus");
+    if (statusEl) {
+      if (tstOn) {
+        var adjHM = String(preview.trueSolarInfo.adjustedDateTime || "").split(" ")[1] || preview.parsed.clockStr;
+        statusEl.textContent = effSc.name + " · 真太阳时 " + adjHM;
+      } else if (inClockMode) {
+        statusEl.textContent = effSc.name + " · 按 " + preview.parsed.clockStr + " 换算";
       } else {
-        topBtn.classList.remove("has-case");
-        topBtn.innerHTML = "<span>书签" + (state.bookmarks.length ? " (" + state.bookmarks.length + ")" : "") + "</span>";
+        statusEl.textContent = effSc.name + " · " + effSc.range + (effSc.tag ? "（" + effSc.tag + "）" : "");
       }
     }
+
+    var toggleBtn = document.getElementById("zcExactToggleBtn");
+    var toggleSub = document.getElementById("zcExactToggleSub");
+    var toggleCaret = document.getElementById("zcExactToggleCaret");
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("is-open", state.exactOpen);
+      toggleBtn.classList.toggle("is-active", inClockMode || tstOn);
+      toggleBtn.setAttribute("aria-expanded", state.exactOpen ? "true" : "false");
+    }
+    if (toggleSub) {
+      if (tstOn) {
+        toggleSub.textContent = preview.parsed.clockStr + " · 东经" + Number(state.birth.longitude || 120).toFixed(1) + "°E";
+      } else if (inClockMode) {
+        toggleSub.textContent = "已选 " + preview.parsed.clockStr + " → " + effSc.name;
+      } else {
+        toggleSub.textContent = "按 HH:MM / 经度换算（选填）";
+      }
+    }
+    if (toggleCaret) {
+      toggleCaret.textContent = state.exactOpen ? "▴" : "▾";
+    }
+
+    var exactPanel = document.getElementById("zcExactPanel");
+    if (exactPanel) {
+      exactPanel.style.display = state.exactOpen ? "flex" : "none";
+    }
+
+    var elClock = document.getElementById("zcInputClock");
+    if (elClock && document.activeElement !== elClock) {
+      elClock.value = preview.parsed.clockStr;
+    }
+    var clearClockBtn = document.getElementById("zcBtnClearClock");
+    if (clearClockBtn) {
+      clearClockBtn.style.display = (inClockMode || tstOn) ? "inline-flex" : "none";
+    }
+
+    var elTst = document.getElementById("zcInputTst");
+    if (elTst) elTst.checked = tstOn;
+    var tstDetail = document.getElementById("zcTstDetail");
+    if (tstDetail) tstDetail.style.display = tstOn ? "flex" : "none";
+    var elLon = document.getElementById("zcInputLon");
+    if (elLon && document.activeElement !== elLon) {
+      elLon.value = state.birth.longitude;
+    }
+    var elCity = document.getElementById("zcSelectCityLon");
+    if (elCity) {
+      elCity.value = matchCityPresetValue(state.birth.longitude);
+    }
+
+    var hintEl = document.getElementById("zcTimeHint");
+    if (hintEl) {
+      if (tstOn && preview.trueSolarInfo && preview.trueSolarInfo.enabled) {
+        var info = preview.trueSolarInfo;
+        var origHM = String(info.originalDateTime || "").split(" ")[1] || preview.parsed.clockStr;
+        var adjHM2 = String(info.adjustedDateTime || "").split(" ")[1] || origHM;
+        var dayNote = info.dayShift > 0 ? "次日 " : info.dayShift < 0 ? "前一日 " : "";
+        var shifted = preview.effectiveTimeIndex !== preview.rawTimeIndex || info.dayShift !== 0;
+        var shiftSuffix = info.dayShift !== 0 ? " · 跨日修正" : (preview.effectiveTimeIndex !== preview.rawTimeIndex ? " · 跨时辰修正" : "");
+        hintEl.textContent = origHM + " → 真太阳时 " + dayNote + adjHM2 + "（" + effSc.name + shiftSuffix + "）";
+        hintEl.classList.toggle("is-shifted", shifted);
+        hintEl.style.display = "block";
+      } else if (inClockMode) {
+        hintEl.textContent = preview.parsed.clockStr + " → 自动换算 " + effSc.name + "（" + effSc.range + (effSc.tag ? " · " + effSc.tag : "") + "）";
+        hintEl.classList.remove("is-shifted");
+        hintEl.style.display = "block";
+      } else {
+        hintEl.style.display = "none";
+      }
+    }
+  }
+
+  function renderQuickStrip() {
+    var strip = document.getElementById("zcQuickStrip");
+    if (!strip) return;
+
+    if (state.isHub && !IS_OSS_BUILD) {
+      if (!state.cases.length) {
+        strip.style.display = "none";
+        return;
+      }
+      var cPills = state.cases.map(function (c) {
+        return (
+          '<button type="button" class="zc-quick-pill" data-quick-case="' + esc(c.case_id) + '">' +
+            "<span>" + esc(c.case_id + " · " + c.name) + "</span>" +
+            "<small>" + esc(c.gender + " · " + c.birth_date) + "</small>" +
+          "</button>"
+        );
+      }).join("");
+      strip.innerHTML =
+        '<div class="zc-quick-head">' +
+          '<span class="zc-quick-lbl">已建档个案 · 点选直达看图</span>' +
+          '<button type="button" class="zc-quick-manage" id="zcQuickManageBtn">管理个案</button>' +
+        "</div>" +
+        '<div class="zc-quick-list">' + cPills + "</div>";
+      strip.style.display = "flex";
+      return;
+    }
+
+    if (state.bookmarks.length > 0) {
+      var bPills = state.bookmarks.slice(0, 8).map(function (bm, idx) {
+        var dtTxt = bm.calendar === "lunar" ? ("农历" + bm.lunarYear + "-" + bm.lunarMonth + "-" + bm.lunarDay) : bm.date;
+        return (
+          '<button type="button" class="zc-quick-pill" data-quick-bm="' + idx + '">' +
+            "<span>" + esc(bm.label) + "</span>" +
+            "<small>" + esc(bm.gender + " · " + dtTxt) + "</small>" +
+          "</button>"
+        );
+      }).join("");
+      strip.innerHTML =
+        '<div class="zc-quick-head">' +
+          '<span class="zc-quick-lbl">本地生辰书签 · 点选直达看图</span>' +
+          '<button type="button" class="zc-quick-manage" id="zcQuickManageBtn">管理书签</button>' +
+        "</div>" +
+        '<div class="zc-quick-list">' + bPills + "</div>";
+      strip.style.display = "flex";
+      return;
+    }
+
+    strip.style.display = "none";
+  }
+
+  function renderResultSummary() {
+    if (!state.chart) return;
+    var b = state.chart.basicInfo;
+    var capMain = document.getElementById("zcBirthCapsuleMain");
+    if (!capMain) return;
+
+    var caseBadge = state.activeCase
+      ? '<span class="zc-bc-case-tag">' + esc(state.activeCase.case_id) + " · " + esc(state.activeCase.name) + "</span>"
+      : "";
+    var tstNote = state.chart.meta.trueSolarInfo.enabled
+      ? " · 真太阳时 " + String(state.chart.meta.trueSolarInfo.adjustedDateTime || "").split(" ")[1]
+      : "";
+    capMain.innerHTML =
+      caseBadge +
+      "<span>" + esc(state.chart.meta.gender) + " · " + esc(b.solarDatePadded) + " " + esc(b.time) + " · " + esc(b.fiveElementsClass) + "</span>" +
+      '<span class="zc-bc-sub">' + esc(b.lunarDate) + esc(tstNote) + "</span>";
   }
 
   function renderBoard() {
@@ -13488,17 +14439,20 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       var ov = getPalaceOverlayData(slot.idx);
       var cls = ["zc-cell"];
       var relLbl = "";
+      var relMode = state.relMode;
       if (slot.idx === selIdx) {
         cls.push("is-selected");
-      } else if (slot.idx === oppIdx) {
-        cls.push("is-rel-opp");
-        relLbl = "对";
-      } else if (triSet[slot.idx]) {
-        cls.push("is-rel-tri");
-        relLbl = "合";
-      } else if (slot.idx === anheIdx) {
-        cls.push("is-rel-anhe");
-        relLbl = "暗";
+      } else if (relMode) {
+        if (slot.idx === oppIdx && (relMode === "all" || relMode === "opp")) {
+          cls.push("is-rel-opp");
+          relLbl = "对";
+        } else if (triSet[slot.idx] && (relMode === "all" || relMode === "tri")) {
+          cls.push("is-rel-tri");
+          relLbl = "合";
+        } else if (slot.idx === anheIdx && (relMode === "all" || relMode === "anhe")) {
+          cls.push("is-rel-anhe");
+          relLbl = "暗";
+        }
       }
 
       var hTagsHtml = "";
@@ -13841,24 +14795,43 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
     var starCardHtml = renderStarCardHtml(p, activeChip);
 
-    var relItems = [
-      { k: "对宫照冲", pl: dd.opposite },
-      { k: "三合左翼", pl: dd.triads[0] },
-      { k: "三合右翼", pl: dd.triads[1] },
-      { k: "六合暗合", pl: dd.anhe }
+    var allRelItems = [
+      { key: "opp", k: "对宫照冲", pl: dd.opposite, tone: "opp" },
+      { key: "tri", k: "三合左翼", pl: dd.triads[0], tone: "tri" },
+      { key: "tri", k: "三合右翼", pl: dd.triads[1], tone: "tri" },
+      { key: "anhe", k: "六合暗合", pl: dd.anhe, tone: "anhe" }
     ];
-    var relHtml = relItems.map(function (it) {
+    var relMode = state.relMode;
+    var visibleRelItems = relMode
+      ? allRelItems.filter(function (it) { return relMode === "all" || it.key === relMode; })
+      : [];
+    var relHtml = visibleRelItems.map(function (it) {
       var stTxt = it.pl.majorStars.length
         ? it.pl.majorStars.map(function (s) { return s.name + (s.mutagen ? "(" + s.mutagen + ")" : ""); }).join("·")
         : (it.pl.borrowBlocked ? "空宫(阻断)" : "空宫");
       return (
-        '<button type="button" class="zc-rel-card" data-jump-pidx="' + it.pl.index + '">' +
+        '<button type="button" class="zc-rel-card is-tone-' + it.tone + '" data-jump-pidx="' + it.pl.index + '">' +
           '<span class="zc-rel-k">' + it.k + "</span>" +
           '<span class="zc-rel-v">' + esc(it.pl.name) + " · " + esc(it.pl.ganZhi) + "</span>" +
           '<span class="zc-rel-s">' + esc(stTxt) + "</span>" +
         "</button>"
       );
     }).join("");
+
+    var relSectionHtml =
+      '<div class="zc-rel-section">' +
+        '<div class="zc-rel-bar">' +
+          '<button type="button" class="zc-rel-trigger' + (relMode === "all" ? " active" : "") + '" data-rel-mode="all">' +
+            (relMode ? "收起联动 ▴" : "详细联动（三方四正 · 暗合）▾") +
+          "</button>" +
+          '<div class="zc-rel-pills">' +
+            '<button type="button" class="zc-rel-pill is-opp' + (relMode === "opp" ? " active" : "") + '" data-rel-mode="opp">对宫</button>' +
+            '<button type="button" class="zc-rel-pill is-tri' + (relMode === "tri" ? " active" : "") + '" data-rel-mode="tri">三合</button>' +
+            '<button type="button" class="zc-rel-pill is-anhe' + (relMode === "anhe" ? " active" : "") + '" data-rel-mode="anhe">暗合</button>' +
+          "</div>" +
+        "</div>" +
+        (visibleRelItems.length ? '<div class="zc-rel-grid is-count-' + visibleRelItems.length + '">' + relHtml + "</div>" : "") +
+      "</div>";
 
     // 若加载了 4319 私享个案，下方提供纯客观事实折叠卡（绝不自动展示历史推演结论！）
     var caseFactsHtml = "";
@@ -13896,13 +14869,13 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       (pBase ? '<p class="zc-dd-sub">本命态度：' + esc(pBase.natal) + " ｜ 运限现象：" + esc(pBase.horoscope) + "</p>" : "") +
       emptyBanner +
       '<div class="zc-chip-section">' +
-        '<div class="zc-chip-hint">点下方任意星曜或四化，原地展开星性特质参考卡</div>' +
+        '<div class="zc-chip-hint">点下方星曜或四化，单次展开该星特质</div>' +
         '<div class="zc-chip-strip" id="zcChipStrip">' + chipsHtml + "</div>" +
         '<div class="zc-star-card-wrap' + (starCardHtml ? " open" : "") + '" id="zcStarCardWrap">' +
           '<div class="zc-star-card-inner" id="zcStarCardInner">' + starCardHtml + "</div>" +
         "</div>" +
       "</div>" +
-      '<div class="zc-rel-grid">' + relHtml + "</div>" +
+      relSectionHtml +
       caseFactsHtml +
       '<div class="zc-dd-actions">' + actionBtns.join("") + "</div>";
 
@@ -13944,6 +14917,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       // 新建客观个案档
       parts.push('<button type="button" class="zc-btn-ghost" id="zcToggleNewCaseBtn">' + (state.drawerNewFormOpen ? "收起新建表单 ▴" : "+ 新建客观个案档") + "</button>");
       if (state.drawerNewFormOpen) {
+        var ncHourOpts = SHICHEN_LIST.map(function (sc) {
+          var sel = sc.idx === 6 ? " selected" : "";
+          var suffix = sc.tag ? "（" + sc.tag + "）" : "";
+          return '<option value="' + esc(sc.value) + '"' + sel + ">" + esc(sc.name + " " + sc.range + suffix) + "</option>";
+        }).join("");
         parts.push(
           '<div class="zc-drawer-subcard" id="zcNewCaseCard">' +
             '<input class="zc-input" id="zcNcName" placeholder="命主代号（如：好友A）">' +
@@ -13956,7 +14934,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
               '<input class="zc-input" id="zcNcDate" type="date" value="1995-01-01">' +
             "</div>" +
             '<div style="display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center">' +
-              '<input class="zc-input" id="zcNcHour" placeholder="时间或时辰（如 14:30 或 未）" value="12:00">' +
+              '<select class="zc-select" id="zcNcHour" aria-label="出生时辰">' + ncHourOpts + "</select>" +
               '<label class="zc-check-inline"><input type="checkbox" id="zcNcLeap">闰月</label>' +
             "</div>" +
             '<textarea class="zc-textarea" id="zcNcPortrait" placeholder="客观背景简述（仅写事实，禁写算命结论）"></textarea>' +
@@ -14048,8 +15026,17 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   }
 
   function renderAll() {
+    var appEl = document.getElementById("zcApp");
+    if (appEl) appEl.setAttribute("data-step", state.chartStep);
+    renderTopDrawerBtn();
+    if (state.chartStep === "input") {
+      renderBirthInput();
+      renderQuickStrip();
+      renderDrawer();
+      return;
+    }
     if (!state.chart) recalcChart();
-    renderBirthCapsule();
+    renderResultSummary();
     renderBoard();
     renderTracks();
     renderDrilldown();
@@ -14070,7 +15057,8 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         if (data && data.ok && Array.isArray(data.cases)) {
           state.cases = data.cases;
         }
-        renderBirthCapsule();
+        renderTopDrawerBtn();
+        renderQuickStrip();
         if (state.drawerOpen) renderDrawer();
       })
       .catch(function () {});
@@ -14092,7 +15080,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         lunarMonth: parts[1] || 1,
         lunarDay: parts[2] || 1,
         isLeapMonth: Boolean(c.leap_month),
-        time: c.birth_hour || "12:00",
+        time: c.birth_hour || "午",
         gender: c.gender || "男",
         useTrueSolarTime: false
       });
@@ -14100,20 +15088,23 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       state.birth = Object.assign({}, state.birth, {
         calendar: "solar",
         date: c.birth_date || "2000-01-01",
-        time: c.birth_hour || "12:00",
+        time: c.birth_hour || "午",
         gender: c.gender || "男",
         useTrueSolarTime: false
       });
     }
+    state.exactOpen = false;
     state.activeDecadeIdx = null;
     state.activeYear = null;
     state.activeMonth = null;
     state.selectedPalaceIdx = null;
     state.selectedChip = null;
-    state.formOpen = false;
+    state.relMode = null;
     state.drawerOpen = false;
+    state.chartStep = "chart";
     recalcChart();
     renderAll();
+    try { window.scrollTo(0, 0); } catch (_) {}
     showToast("已盲排：" + c.case_id + " " + c.name + "（已屏蔽历史推演单）");
   }
 
@@ -14156,11 +15147,53 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       });
     }
 
+    var backBtn = document.getElementById("zcBtnBackInput");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        setChartStep("input");
+      });
+    }
+
     var capBtn = document.getElementById("zcBirthCapsule");
     if (capBtn) {
       capBtn.addEventListener("click", function () {
-        state.formOpen = !state.formOpen;
-        renderBirthCapsule();
+        setChartStep("input");
+      });
+    }
+
+    var quickStrip = document.getElementById("zcQuickStrip");
+    if (quickStrip) {
+      quickStrip.addEventListener("click", function (e) {
+        if (e.target.closest("#zcQuickManageBtn")) {
+          state.drawerOpen = true;
+          state.saveConsultOpen = false;
+          state.consultationsOpen = false;
+          renderDrawer();
+          return;
+        }
+        var qc = e.target.closest("[data-quick-case]");
+        if (qc) {
+          loadCaseBlind(qc.getAttribute("data-quick-case"));
+          return;
+        }
+        var qb = e.target.closest("[data-quick-bm]");
+        if (qb) {
+          var bIdx = parseInt(qb.getAttribute("data-quick-bm"), 10);
+          var bm = state.bookmarks[bIdx];
+          if (bm) {
+            state.birth = Object.assign({}, DEFAULT_BIRTH, bm);
+            state.activeCase = null;
+            state.activeDecadeIdx = null;
+            state.activeYear = null;
+            state.activeMonth = null;
+            state.selectedPalaceIdx = null;
+            state.selectedChip = null;
+            saveBirth(state.birth);
+            recalcChart();
+            setChartStep("chart");
+            showToast("已进入：" + bm.label);
+          }
+        }
       });
     }
 
@@ -14169,48 +15202,182 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       birthForm.addEventListener("click", function (e) {
         var calBtn = e.target.closest("[data-cal]");
         if (calBtn) {
-          state.birth.calendar = calBtn.getAttribute("data-cal");
-          renderBirthCapsule();
+          var nextCal = calBtn.getAttribute("data-cal");
+          if (nextCal !== state.birth.calendar) {
+            try {
+              if (nextCal === "lunar") {
+                var sParts = String(state.birth.date || "2000-01-01").split("-").map(Number);
+                if (sParts.length === 3 && !sParts.some(Number.isNaN)) {
+                  var lun = Core.solarToLunar(sParts[0], sParts[1], sParts[2]);
+                  state.birth.lunarYear = lun.lunarYear;
+                  state.birth.lunarMonth = lun.lunarMonth;
+                  state.birth.lunarDay = lun.lunarDay;
+                  state.birth.isLeapMonth = Boolean(lun.isLeap);
+                }
+              } else {
+                var sol = Core.lunarToSolar(
+                  Number(state.birth.lunarYear),
+                  Number(state.birth.lunarMonth),
+                  Number(state.birth.lunarDay),
+                  Boolean(state.birth.isLeapMonth)
+                );
+                state.birth.date = sol.year + "-" + pad2(sol.month) + "-" + pad2(sol.day);
+              }
+            } catch (_) {}
+            state.birth.calendar = nextCal;
+            renderBirthInput();
+          }
           return;
         }
+
         var genBtn = e.target.closest("[data-gender]");
         if (genBtn) {
           state.birth.gender = genBtn.getAttribute("data-gender");
-          renderBirthCapsule();
+          renderBirthInput();
           return;
         }
-        if (e.target.closest("#zcBtnFormClose")) {
-          state.formOpen = false;
-          renderBirthCapsule();
+
+        var scBtn = e.target.closest("[data-shichen-idx]");
+        if (scBtn) {
+          var sIdx = parseInt(scBtn.getAttribute("data-shichen-idx"), 10);
+          var picked = SHICHEN_LIST[sIdx];
+          if (picked) {
+            var hadTst = Boolean(state.birth.useTrueSolarTime);
+            state.birth.time = picked.value;
+            if (hadTst) {
+              state.birth.useTrueSolarTime = false;
+              showToast("已直接选定" + picked.name);
+            }
+            renderBirthInput();
+          }
           return;
         }
+
+        if (e.target.closest("#zcExactToggleBtn")) {
+          state.exactOpen = !state.exactOpen;
+          renderBirthInput();
+          return;
+        }
+
+        if (e.target.closest("#zcBtnClearClock")) {
+          var pv = previewTimeResolution(state.birth);
+          var curSc = SHICHEN_LIST[pv.effectiveTimeIndex] || SHICHEN_LIST[6];
+          state.birth.time = curSc.value;
+          state.birth.useTrueSolarTime = false;
+          renderBirthInput();
+          return;
+        }
+
         if (e.target.closest("#zcBtnDoChart")) {
-          state.birth.date = (document.getElementById("zcInputDate") || {}).value || state.birth.date;
-          state.birth.lunarYear = Number((document.getElementById("zcInputLunarY") || {}).value || state.birth.lunarYear);
-          state.birth.lunarMonth = Number((document.getElementById("zcInputLunarM") || {}).value || state.birth.lunarMonth);
-          state.birth.lunarDay = Number((document.getElementById("zcInputLunarD") || {}).value || state.birth.lunarDay);
-          state.birth.isLeapMonth = Boolean((document.getElementById("zcInputLeap") || {}).checked);
-          state.birth.time = (document.getElementById("zcInputTime") || {}).value || "12:00";
-          state.birth.useTrueSolarTime = Boolean((document.getElementById("zcInputTst") || {}).checked);
-          state.birth.longitude = Number((document.getElementById("zcInputLon") || {}).value || 120);
+          var dEl = document.getElementById("zcInputDate");
+          if (dEl && dEl.value) state.birth.date = dEl.value;
+          var lyEl = document.getElementById("zcInputLunarY");
+          var lmEl = document.getElementById("zcInputLunarM");
+          var ldEl = document.getElementById("zcInputLunarD");
+          var lpEl = document.getElementById("zcInputLeap");
+          if (lyEl && lyEl.value) state.birth.lunarYear = Number(lyEl.value);
+          if (lmEl && lmEl.value) state.birth.lunarMonth = Number(lmEl.value);
+          if (ldEl && ldEl.value) state.birth.lunarDay = Number(ldEl.value);
+          if (lpEl) state.birth.isLeapMonth = Boolean(lpEl.checked && !lpEl.disabled);
+          var tstEl = document.getElementById("zcInputTst");
+          var lonEl = document.getElementById("zcInputLon");
+          if (tstEl) state.birth.useTrueSolarTime = Boolean(tstEl.checked);
+          if (lonEl && lonEl.value !== "") state.birth.longitude = Number(lonEl.value);
+
           state.activeCase = null;
           state.activeDecadeIdx = null;
           state.activeYear = null;
           state.activeMonth = null;
           state.selectedPalaceIdx = null;
           state.selectedChip = null;
-          state.formOpen = false;
+          state.relMode = null;
           saveBirth(state.birth);
           recalcChart();
-          renderAll();
-          showToast("已更新命盘");
+          setChartStep("chart");
         }
       });
+
       birthForm.addEventListener("change", function (e) {
-        if (e.target && e.target.id === "zcInputTst") {
-          state.birth.useTrueSolarTime = e.target.checked;
-          var lon = document.getElementById("zcInputLon");
-          if (lon) lon.disabled = !e.target.checked;
+        var t = e.target;
+        if (!t) return;
+        if (t.id === "zcInputDate" && t.value) {
+          state.birth.date = t.value;
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcInputLunarY") {
+          state.birth.lunarYear = Number(t.value) || 1999;
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcInputLunarM") {
+          state.birth.lunarMonth = Number(t.value) || 1;
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcInputLunarD") {
+          state.birth.lunarDay = Number(t.value) || 1;
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcInputLeap") {
+          var months = Core.getLunarYearMonths(Number(state.birth.lunarYear) || 1999) || [];
+          var leapEntry = months.find(function (x) { return x.isLeap; });
+          if (t.checked && leapEntry) {
+            state.birth.lunarMonth = leapEntry.lunarMonth;
+            state.birth.isLeapMonth = true;
+          } else {
+            state.birth.isLeapMonth = false;
+          }
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcInputClock" && t.value) {
+          state.birth.time = t.value;
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcInputTst") {
+          state.birth.useTrueSolarTime = t.checked;
+          if (t.checked && !isClockTimeString(state.birth.time)) {
+            var clockEl = document.getElementById("zcInputClock");
+            var pv2 = previewTimeResolution(state.birth);
+            state.birth.time = (clockEl && clockEl.value) ? clockEl.value : pv2.parsed.clockStr;
+          }
+          renderBirthInput();
+          return;
+        }
+        if (t.id === "zcSelectCityLon") {
+          if (t.value !== "custom") {
+            state.birth.longitude = Number(t.value);
+            renderBirthInput();
+          } else {
+            var lonInput = document.getElementById("zcInputLon");
+            if (lonInput) lonInput.focus();
+          }
+          return;
+        }
+        if (t.id === "zcInputLon" && t.value !== "") {
+          var v = Number(t.value);
+          if (!Number.isNaN(v)) {
+            state.birth.longitude = v;
+            renderBirthInput();
+          }
+        }
+      });
+
+      birthForm.addEventListener("input", function (e) {
+        var t = e.target;
+        if (!t) return;
+        if (t.id === "zcInputClock" && t.value) {
+          state.birth.time = t.value;
+          renderBirthInput();
+        } else if (t.id === "zcInputLon" && t.value !== "") {
+          var v = Number(t.value);
+          if (!Number.isNaN(v) && v >= 60 && v <= 150) {
+            state.birth.longitude = v;
+            renderBirthInput();
+          }
         }
       });
     }
@@ -14237,6 +15404,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         if (cell) {
           state.selectedPalaceIdx = parseInt(cell.getAttribute("data-pidx"), 10);
           state.selectedChip = null;
+          state.relMode = null;
           renderBoard();
           renderDrilldown();
         }
@@ -14329,7 +15497,9 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
               state.selectedChip = null;
             } else {
               state.selectedChip = picked;
+              state.relMode = null; // 一次交互只给一层信息：点星曜时收起宫位联动色
             }
+            renderBoard();
             renderDrilldown();
           }
           return;
@@ -14339,10 +15509,26 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           renderDrilldown();
           return;
         }
+        var relBtn = e.target.closest("[data-rel-mode]");
+        if (relBtn) {
+          var nextRel = relBtn.getAttribute("data-rel-mode");
+          if (nextRel === "all") {
+            state.relMode = state.relMode ? null : "all";
+          } else {
+            state.relMode = state.relMode === nextRel ? null : nextRel;
+          }
+          if (state.relMode) {
+            state.selectedChip = null; // 一次交互只给一层信息：看联动时收起星曜卡
+          }
+          renderBoard();
+          renderDrilldown();
+          return;
+        }
         var jumpBtn = e.target.closest("[data-jump-pidx]");
         if (jumpBtn) {
           state.selectedPalaceIdx = parseInt(jumpBtn.getAttribute("data-jump-pidx"), 10);
           state.selectedChip = null;
+          state.relMode = null;
           renderBoard();
           renderDrilldown();
           return;
@@ -14461,7 +15647,8 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           state.bookmarks.unshift(Object.assign({ label: lbl }, state.birth));
           saveBookmarks(state.bookmarks);
           showToast("已收藏到本地书签");
-          renderBirthCapsule();
+          renderTopDrawerBtn();
+          renderQuickStrip();
           renderDrawer();
           return;
         }
@@ -14470,7 +15657,8 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           var dIdx = parseInt(delBm.getAttribute("data-del-bm"), 10);
           state.bookmarks.splice(dIdx, 1);
           saveBookmarks(state.bookmarks);
-          renderBirthCapsule();
+          renderTopDrawerBtn();
+          renderQuickStrip();
           renderDrawer();
           return;
         }
@@ -14489,7 +15677,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
             state.drawerOpen = false;
             saveBirth(state.birth);
             recalcChart();
-            renderAll();
+            setChartStep("chart");
             showToast("已切换：" + bm.label);
           }
         }
@@ -14500,12 +15688,13 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   // Expose light inspection API for testing
   window.ZiweiChartUI = {
     setMode: setAppMode,
+    setStep: setChartStep,
     getState: function () { return state; },
     loadCaseBlind: loadCaseBlind
   };
 
+  initBirthControls();
   bindEvents();
-  recalcChart();
   setAppMode(state.appMode);
   probeHubCases();
 })();
