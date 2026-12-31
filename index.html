@@ -22,74 +22,95 @@
   }
 
   .zw-root {
-    --zw-red: #c8322b;
-    --zw-red-soft: rgba(200, 50, 43, 0.10);
-    --zw-red-line: rgba(200, 50, 43, 0.36);
-    --zw-amber: #b4690e;
-    --zw-amber-soft: rgba(180, 105, 14, 0.11);
-    --zw-blue: #2358b8;
-    --zw-blue-soft: rgba(35, 88, 184, 0.10);
-    --zw-green: #197a4b;
-    --zw-green-soft: rgba(25, 122, 75, 0.11);
-    --zw-purple: #6d3cc8;
-    --zw-purple-soft: rgba(109, 60, 200, 0.11);
+    --zw-red: #c42830;
+    --zw-red-soft: rgba(220, 48, 56, 0.10);
+    --zw-red-line: rgba(220, 48, 56, 0.34);
+    --zw-amber: #a85e08;
+    --zw-amber-soft: rgba(204, 132, 20, 0.11);
+    --zw-blue: #0071e3;
+    --zw-blue-soft: rgba(0, 113, 227, 0.09);
+    --zw-green: #1d7a46;
+    --zw-green-soft: rgba(45, 164, 92, 0.11);
+    --zw-purple: #5856d6;
+    --zw-purple-soft: rgba(88, 86, 214, 0.10);
     --zw-teal: #0f766e;
     --zw-teal-soft: rgba(15, 118, 110, 0.10);
-    --zw-teal-line: rgba(15, 118, 110, 0.36);
-    --zw-mark: rgba(180, 105, 14, 0.13);
-    --zw-surface: var(--card, #fafafa);
-    --zw-subtle: var(--muted, #f3f4f6);
-    --zw-ink-muted: var(--muted-foreground, #666666);
-    --zw-line: var(--border, #e5e7eb);
+    --zw-teal-line: rgba(15, 118, 110, 0.34);
+    --zw-sl: #b02a6f;
+    --zw-sl-soft: rgba(176, 42, 111, 0.10);
+    --zw-sl-line: rgba(176, 42, 111, 0.34);
+    --zw-mark: rgba(204, 132, 20, 0.13);
+    --zw-surface: var(--zc-group, #f5f5f7);
+    --zw-subtle: rgba(118, 118, 128, 0.11);
+    --zw-ink-muted: var(--zc-ink-3, #86868b);
+    --zw-line: var(--zc-line-strong, rgba(0, 0, 0, 0.09));
+    --zw-line-soft: var(--zc-line, rgba(0, 0, 0, 0.06));
+    color: var(--zc-ink, #1d1d1f);
     padding: 4px 0 14px;
   }
 
   @media (prefers-color-scheme: dark) {
     .zw-root:not([data-force-light="1"]) {
-      --zw-red: #f2726b;
-      --zw-red-soft: rgba(242, 114, 107, 0.16);
-      --zw-red-line: rgba(242, 114, 107, 0.45);
-      --zw-amber: #f0ad4e;
-      --zw-amber-soft: rgba(240, 173, 78, 0.16);
-      --zw-blue: #6ea4ff;
-      --zw-blue-soft: rgba(110, 164, 255, 0.16);
-      --zw-green: #4fd18b;
-      --zw-green-soft: rgba(79, 209, 139, 0.16);
-      --zw-purple: #b592ff;
-      --zw-purple-soft: rgba(181, 146, 255, 0.17);
+      --zw-red: #ff7b73;
+      --zw-red-soft: rgba(255, 69, 58, 0.18);
+      --zw-red-line: rgba(255, 69, 58, 0.45);
+      --zw-amber: #f5ba52;
+      --zw-amber-soft: rgba(245, 166, 35, 0.18);
+      --zw-blue: #2997ff;
+      --zw-blue-soft: rgba(41, 151, 255, 0.16);
+      --zw-green: #5ae27f;
+      --zw-green-soft: rgba(48, 209, 88, 0.16);
+      --zw-purple: #a8a6ff;
+      --zw-purple-soft: rgba(125, 122, 255, 0.18);
       --zw-teal: #2dd4bf;
       --zw-teal-soft: rgba(45, 212, 191, 0.16);
       --zw-teal-line: rgba(45, 212, 191, 0.45);
-      --zw-mark: rgba(240, 173, 78, 0.18);
+      --zw-sl: #f472b6;
+      --zw-sl-soft: rgba(244, 114, 182, 0.18);
+      --zw-sl-line: rgba(244, 114, 182, 0.45);
+      --zw-mark: rgba(245, 166, 35, 0.18);
+      --zw-surface: #1c1c1e;
+      --zw-subtle: rgba(118, 118, 128, 0.24);
+      --zw-ink-muted: #8e8e93;
+      --zw-line: rgba(255, 255, 255, 0.14);
+      --zw-line-soft: rgba(255, 255, 255, 0.09);
     }
   }
   .zw-root[data-dark="1"] {
-    --zw-red: #f2726b;
-    --zw-red-soft: rgba(242, 114, 107, 0.16);
-    --zw-red-line: rgba(242, 114, 107, 0.45);
-    --zw-amber: #f0ad4e;
-    --zw-amber-soft: rgba(240, 173, 78, 0.16);
-    --zw-blue: #6ea4ff;
-    --zw-blue-soft: rgba(110, 164, 255, 0.16);
-    --zw-green: #4fd18b;
-    --zw-green-soft: rgba(79, 209, 139, 0.16);
-    --zw-purple: #b592ff;
-    --zw-purple-soft: rgba(181, 146, 255, 0.17);
+    --zw-red: #ff7b73;
+    --zw-red-soft: rgba(255, 69, 58, 0.18);
+    --zw-red-line: rgba(255, 69, 58, 0.45);
+    --zw-amber: #f5ba52;
+    --zw-amber-soft: rgba(245, 166, 35, 0.18);
+    --zw-blue: #2997ff;
+    --zw-blue-soft: rgba(41, 151, 255, 0.16);
+    --zw-green: #5ae27f;
+    --zw-green-soft: rgba(48, 209, 88, 0.16);
+    --zw-purple: #a8a6ff;
+    --zw-purple-soft: rgba(125, 122, 255, 0.18);
     --zw-teal: #2dd4bf;
     --zw-teal-soft: rgba(45, 212, 191, 0.16);
     --zw-teal-line: rgba(45, 212, 191, 0.45);
-    --zw-mark: rgba(240, 173, 78, 0.18);
+    --zw-sl: #f472b6;
+    --zw-sl-soft: rgba(244, 114, 182, 0.18);
+    --zw-sl-line: rgba(244, 114, 182, 0.45);
+    --zw-mark: rgba(245, 166, 35, 0.18);
+    --zw-surface: #1c1c1e;
+    --zw-subtle: rgba(118, 118, 128, 0.24);
+    --zw-ink-muted: #8e8e93;
+    --zw-line: rgba(255, 255, 255, 0.14);
+    --zw-line-soft: rgba(255, 255, 255, 0.09);
   }
 
-  /* 顶部极简标题与盲练开关 */
+  /* 顶部极简标题与盲练开关（Apple HIG 统一视觉） */
   .zw-top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 6px 12px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--zw-line);
+    padding: 4px 2px 10px;
+    border-bottom: 1px solid var(--zw-line-soft);
     margin-bottom: 10px;
   }
   .zw-title-blk { min-width: 0; }
@@ -100,47 +121,50 @@
     line-height: 1.35;
   }
   .zw-title {
-    font-size: 17.5px;
+    font-size: 17px;
     font-weight: 700;
-    line-height: 1.35;
-    margin: 2px 0 0;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 0;
+    color: var(--zc-ink, #1d1d1f);
   }
   .zw-blind-btn {
     border: 1px solid var(--zw-line);
-    background: var(--zw-surface);
-    color: var(--foreground, #171717);
-    border-radius: var(--radius, 6px);
-    padding: 5px 10px;
+    background: var(--zc-surface, #ffffff);
+    color: var(--zc-ink, #1d1d1f);
+    border-radius: 999px;
+    padding: 5px 12px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .zw-blind-btn:hover { background: var(--zw-subtle); }
+  .zw-blind-btn:hover { background: var(--zw-surface); }
   .zw-blind-btn.on {
     background: var(--zw-blue-soft);
     color: var(--zw-blue);
     border-color: var(--zw-blue);
   }
 
-  /* 顶部精简选盘胶囊栏：默认收起 40 个按钮，点哪项展开哪项，配左右快翻 */
+  /* 顶部精简选盘胶囊栏：桌面端严格单排一行，Apple HIG 分组坞质感 */
   .zw-ctrl-dock {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    padding: 7px 9px;
+    gap: 5px;
+    padding: 6px 7px;
     margin-bottom: 8px;
     background: var(--zw-surface);
-    border: 1px solid var(--zw-line);
-    border-radius: 8px;
+    border: 1px solid var(--zw-line-soft);
+    border-radius: 13px;
   }
   .zw-dock-main {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -148,49 +172,58 @@
     display: inline-flex;
     align-items: stretch;
     border: 1px solid var(--zw-line);
-    border-radius: 6px;
+    border-radius: 9px;
     overflow: hidden;
-    background: var(--background, #ffffff);
+    background: var(--zc-surface, #ffffff);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    flex: 0 0 auto;
   }
   .zw-step-arrow {
     border: 0;
     background: transparent;
     color: var(--zw-ink-muted);
-    padding: 4px 8px;
-    font-size: 14px;
+    padding: 4px 7px;
+    font-size: 13.5px;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
   }
   .zw-step-arrow:hover {
     background: var(--zw-subtle);
-    color: var(--foreground, #171717);
+    color: var(--zc-ink, #1d1d1f);
   }
   .zw-dock-pill {
     border: 1px solid var(--zw-line);
-    background: var(--background, #ffffff);
-    color: var(--foreground, #171717);
-    border-radius: 6px;
-    padding: 5px 10px;
-    font-size: 12.5px;
+    background: var(--zc-surface, #ffffff);
+    color: var(--zc-ink, #1d1d1f);
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.3;
+    letter-spacing: -0.01em;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
+    flex: 0 1 auto;
+    min-width: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .zw-dock-stepper .zw-dock-pill {
     border: 0;
-    border-left: 1px solid var(--zw-line);
-    border-right: 1px solid var(--zw-line);
+    border-left: 1px solid var(--zw-line-soft);
+    border-right: 1px solid var(--zw-line-soft);
     border-radius: 0;
+    box-shadow: none;
   }
   .zw-dock-pill:hover { background: var(--zw-subtle); }
   .zw-dock-dot {
-    width: 7px;
-    height: 7px;
+    width: 6.5px;
+    height: 6.5px;
     border-radius: 50%;
     display: inline-block;
     flex: 0 0 auto;
@@ -198,6 +231,7 @@
   .zw-dock-dot.d-red { background: var(--zw-red); }
   .zw-dock-dot.d-blue { background: var(--zw-blue); }
   .zw-dock-dot.d-amber { background: var(--zw-amber); }
+  .zw-dock-dot.d-sl { background: var(--zw-sl); }
 
   .zw-dock-pill.open-base {
     background: var(--zw-red-soft);
@@ -217,46 +251,72 @@
     color: var(--zw-amber);
     border-color: var(--zw-amber);
   }
+  .zw-dock-pill.open-sl {
+    background: var(--zw-sl-soft);
+    color: var(--zw-sl);
+    border-color: var(--zw-sl);
+  }
+  .zw-dock-pill.has-sl {
+    border-color: var(--zw-sl);
+    color: var(--zw-sl);
+    background: var(--zw-sl-soft);
+  }
   .zw-dock-caret {
-    font-size: 10.5px;
+    font-size: 10px;
     color: var(--zw-ink-muted);
-    margin-left: 1px;
+    margin-left: 0;
+    flex: 0 0 auto;
   }
   .zw-dock-pill.open-base .zw-dock-caret,
   .zw-dock-pill.open-stem .zw-dock-caret,
-  .zw-dock-pill.open-branch .zw-dock-caret {
+  .zw-dock-pill.open-branch .zw-dock-caret,
+  .zw-dock-pill.open-sl .zw-dock-caret,
+  .zw-dock-pill.has-sl .zw-dock-caret {
     color: inherit;
   }
 
   .zw-dock-allbtn {
     border: 1px solid var(--zw-line);
-    background: var(--background, #ffffff);
+    background: var(--zc-surface, #ffffff);
     color: var(--zw-ink-muted);
-    border-radius: 6px;
+    border-radius: 9px;
     padding: 5px 9px;
     font-size: 12px;
     font-weight: 600;
     line-height: 1.3;
     cursor: pointer;
     white-space: nowrap;
+    flex: 0 0 auto;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .zw-dock-allbtn:hover {
-    color: var(--foreground, #171717);
+    color: var(--zc-ink, #1d1d1f);
     background: var(--zw-subtle);
   }
   .zw-dock-allbtn.active {
-    color: var(--foreground, #171717);
-    background: var(--zw-subtle);
+    color: var(--zw-blue);
+    background: var(--zw-blue-soft);
+    border-color: var(--zw-blue);
+  }
+
+  @media (min-width: 920px) and (max-width: 1180px) {
+    .zw-ctrl-dock { gap: 4px; padding: 5px 6px; }
+    .zw-dock-main { gap: 4px; }
+    .zw-dock-pill { padding: 4px 6px; font-size: 11.5px; gap: 3px; }
+    .zw-step-arrow { padding: 3px 5px; font-size: 12.5px; }
+    .zw-dock-allbtn { padding: 4px 7px; font-size: 11.5px; }
+    .zw-dock-extra { display: none; }
   }
 
   /* 选盘抽屉面板：默认隐藏，按需展开单层或全部 */
   .zw-ctrl-sec {
     display: none;
     margin-bottom: 8px;
-    padding: 8px 10px 9px;
+    padding: 10px 12px 11px;
     background: var(--zw-surface);
-    border: 1px solid var(--zw-line);
-    border-radius: 8px;
+    border: 1px solid var(--zw-line-soft);
+    border-radius: 14px;
   }
   .zw-ctrl-sec.is-open {
     display: block;
@@ -316,14 +376,14 @@
     border-color: var(--zw-red-line);
   }
 
-  /* 共享 1px 细线按钮条 */
+  /* 共享 1px 细线按钮条（Apple HIG 圆角） */
   .zw-strip-12 {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1px;
-    background: var(--zw-line);
+    background: var(--zw-line-soft);
     border: 1px solid var(--zw-line);
-    border-radius: 6px;
+    border-radius: 10px;
     overflow: hidden;
   }
   @media (min-width: 540px) {
@@ -333,9 +393,9 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1px;
-    background: var(--zw-line);
+    background: var(--zw-line-soft);
     border: 1px solid var(--zw-line);
-    border-radius: 6px;
+    border-radius: 10px;
     overflow: hidden;
   }
   @media (min-width: 500px) {
@@ -345,9 +405,9 @@
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 1px;
-    background: var(--zw-line);
+    background: var(--zw-line-soft);
     border: 1px solid var(--zw-line);
-    border-radius: 6px;
+    border-radius: 10px;
     overflow: hidden;
   }
   @media (min-width: 580px) {
@@ -392,15 +452,21 @@
   }
   .zw-sbtn.act-branch .zw-sbtn-sub { color: var(--zw-amber); font-weight: 600; }
 
-  /* 唯一主角：4x4 传统十二宫空间方盘 */
+  /* 唯一主角：4x4 传统十二宫空间方盘（对齐 Apple HIG 排盘页圆角质感） */
   .zw-board {
-    margin-top: 10px;
+    margin-top: 8px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
-    background: var(--zw-line);
+    background: var(--zw-line-soft);
     border: 1px solid var(--zw-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.03);
     user-select: none;
+  }
+  .zw-board.is-sl-board {
+    border-color: var(--zw-sl-line);
   }
   .zw-cell {
     background: var(--background, #ffffff);
@@ -883,6 +949,226 @@
   .zw-kv-key.k-teal .zw-kv-name { color: var(--zw-teal); }
   .zw-verdict-pts.v-teal li::before { color: var(--zw-teal); }
 
+  /* 虚岁小限心态交叉检验层样式（Apple Rose-Plum 主调，清晰区别于流年/流月/太极） */
+  .zw-sbtn.act-sl {
+    background: var(--zw-sl-soft);
+    color: var(--zw-sl);
+    box-shadow: inset 0 2px 0 var(--zw-sl);
+  }
+  .zw-sbtn.act-sl .zw-sbtn-sub { color: var(--zw-sl); font-weight: 600; }
+  .zw-cell.focus-sl {
+    background: var(--zw-sl-soft);
+    box-shadow: inset 0 0 0 2px var(--zw-sl);
+  }
+  .zw-pal-name.is-sl-ming { color: var(--zw-sl); }
+  .zw-chip-sl-yang { background: var(--zw-sl); color: #ffffff; }
+  .zw-chip-sl-tuo { background: var(--zw-sl-soft); color: var(--zw-sl); border: 1px solid var(--zw-sl-line); }
+  .zw-chip-sl-lu { background: var(--zw-green-soft); color: var(--zw-green); border: 1px solid rgba(45, 164, 92, 0.30); }
+  .zw-chip-sl-ji { background: var(--zw-red-soft); color: var(--zw-red); border: 1px solid var(--zw-red-line); }
+  .zw-chip-sl-quan { background: var(--zw-amber-soft); color: var(--zw-amber); }
+  .zw-chip-sl-ke { background: var(--zw-blue-soft); color: var(--zw-blue); }
+
+  .zw-sl-compare-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    margin: 6px 0 4px;
+    background: var(--zw-surface);
+    border: 1px solid var(--zw-line-soft);
+    border-radius: 13px;
+  }
+  .zw-sl-compare-bar.is-visible { display: flex; flex-wrap: wrap; }
+  .zw-sl-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 3px;
+    background: rgba(118, 118, 128, 0.13);
+    border-radius: 10px;
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .zw-sl-seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--zw-ink-muted);
+    border-radius: 7.5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .zw-sl-seg-btn.active {
+    background: var(--zc-seg-thumb, #ffffff);
+    color: var(--zc-ink, #1d1d1f);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09), 0 1px 1px rgba(0, 0, 0, 0.04);
+  }
+  .zw-sl-seg-btn.is-yr.active { color: var(--zw-amber); }
+  .zw-sl-seg-btn.is-sl.active { color: var(--zw-sl); }
+  .zw-sl-compare-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--zw-ink-muted);
+    flex-shrink: 0;
+  }
+  .zw-sl-close-btn {
+    border: 1px solid var(--zw-line);
+    background: var(--zc-surface, #ffffff);
+    color: var(--zw-ink-muted);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zw-sl-close-btn:hover { color: var(--zc-ink, #1d1d1f); background: var(--zw-subtle); }
+
+  .zw-sl-rule-note {
+    width: 100%;
+    font-size: 11.5px;
+    color: var(--zw-sl);
+    background: var(--zw-sl-soft);
+    border-radius: 8px;
+    padding: 4px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .zw-sl-grid-ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 10px;
+    margin: 7px 0 8px;
+  }
+  .zw-sl-ctrl-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .zw-sl-glbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--zw-ink-muted);
+    white-space: nowrap;
+  }
+  .zw-sl-chip-btn {
+    border: 1px solid var(--zw-line);
+    background: var(--zc-surface, #ffffff);
+    color: var(--zc-ink, #1d1d1f);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .zw-sl-chip-btn:hover { background: var(--zw-subtle); }
+  .zw-sl-chip-btn.active {
+    background: var(--zw-sl-soft);
+    color: var(--zw-sl);
+    border-color: var(--zw-sl);
+  }
+  .zw-sl-age-wrap {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--zw-line);
+    border-radius: 8px;
+    background: var(--zc-surface, #ffffff);
+    overflow: hidden;
+  }
+  .zw-sl-age-step {
+    border: 0;
+    background: transparent;
+    color: var(--zc-ink, #1d1d1f);
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .zw-sl-age-step:hover { background: var(--zw-subtle); }
+  .zw-sl-age-input {
+    width: 44px;
+    height: 28px;
+    border: 0;
+    border-left: 1px solid var(--zw-line-soft);
+    border-right: 1px solid var(--zw-line-soft);
+    background: transparent;
+    color: var(--zw-sl);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .zw-sl-btn {
+    border: 1px solid var(--zw-line);
+    background: var(--zc-surface, #ffffff);
+    color: var(--zc-ink, #1d1d1f);
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zw-sl-btn:hover { background: var(--zw-subtle); }
+  .zw-sl-btn.is-on {
+    background: var(--zw-sl);
+    color: #ffffff;
+    border-color: var(--zw-sl);
+  }
+  .zw-sl-btn.is-preset {
+    color: var(--zw-sl);
+    border-color: var(--zw-sl-line);
+    background: var(--zw-sl-soft);
+  }
+  .zw-c-sl-box {
+    margin-top: 5px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: var(--zw-sl-soft);
+    border: 1px solid var(--zw-sl-line);
+    font-size: 10.5px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .zw-c-sl-switch {
+    border: 0;
+    background: var(--zw-sl);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .zw-sum-card.is-sl { border-left-color: var(--zw-sl); }
+  .zw-sum-card.is-sl .zw-sum-badge { background: var(--zw-sl); }
+  .zw-kv-key.k-sl { border-left-color: var(--zw-sl); }
+  .zw-kv-key.k-sl .zw-kv-name { color: var(--zw-sl); }
+  .zw-verdict-pts.v-sl li::before { color: var(--zw-sl); }
+  .zw-etab.active[data-entry="smallLimit"] { color: var(--zw-sl); box-shadow: inset 0 -2.5px 0 var(--zw-sl); }
+
   /* 宫位太极页内快捷视角切换条 */
   .zw-tj-quickbar {
     display: flex;
@@ -929,8 +1215,12 @@
     .zw-entry-tabs {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .zw-entry-tabs.has-month-tab {
+    .zw-entry-tabs.has-month-tab,
+    .zw-entry-tabs.has-sl-tab {
       grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .zw-entry-tabs.has-month-tab.has-sl-tab {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
     }
   }
   .zw-etab {
@@ -973,14 +1263,14 @@
     padding-top: 6px;
   }
 
-  /* 醒目白话总结面板（首尾呼应，支持独立收起/展开） */
+  /* 醒目白话总结面板（首尾呼应，Apple HIG 卡片质感） */
   .zw-sum-card {
     margin: 12px 0 10px;
     padding: 15px 16px;
     background: var(--zw-surface);
-    border: 1px solid var(--zw-line);
+    border: 1px solid var(--zw-line-soft);
     border-left: 4px solid var(--zw-red);
-    border-radius: var(--radius, 8px);
+    border-radius: 14px;
   }
   .zw-sum-card.is-amber { border-left-color: var(--zw-amber); }
   .zw-sum-card.is-green { border-left-color: var(--zw-green); }
@@ -1077,11 +1367,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px 10px;
-    padding: 7px 10px;
+    padding: 7px 11px;
     margin: 6px 0 4px;
     background: var(--zw-surface);
-    border: 1px solid var(--zw-line);
-    border-radius: 6px;
+    border: 1px solid var(--zw-line-soft);
+    border-radius: 11px;
   }
   .zw-fold-lbl {
     font-size: 12px;
@@ -1401,16 +1691,17 @@
   }
   .zw-side-toggle-btn {
     border: 1px solid var(--zw-line);
-    background: var(--zw-surface);
-    color: var(--foreground, #171717);
-    border-radius: var(--radius, 6px);
-    padding: 5px 10px;
+    background: var(--zc-surface, #ffffff);
+    color: var(--zc-ink, #1d1d1f);
+    border-radius: 999px;
+    padding: 5px 12px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .zw-side-toggle-btn:hover { background: var(--zw-subtle); }
+  .zw-side-toggle-btn:hover { background: var(--zw-surface); }
   .zw-side-toggle-btn.has-notes {
     border-color: var(--zw-amber);
     color: var(--zw-amber);
@@ -1424,8 +1715,8 @@
   @media (min-width: 920px) {
     .zw-workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
       align-items: start;
     }
     .zw-workspace.side-collapsed {
@@ -1433,6 +1724,12 @@
     }
     .zw-workspace.side-collapsed .zw-sidebar {
       display: none;
+    }
+  }
+  @media (min-width: 1180px) {
+    .zw-workspace {
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
     }
   }
 
@@ -1469,9 +1766,11 @@
   @media (min-width: 920px) {
     .zw-sidebar {
       position: sticky;
-      top: 10px;
-      border-left: 1px solid var(--zw-line);
-      padding-left: 16px;
+      top: 58px;
+      background: var(--zw-surface);
+      border: 1px solid var(--zw-line-soft);
+      border-radius: 16px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
     }
@@ -2001,10 +2300,43 @@
       z-index: auto !important;
     }
     .zw-root[data-mtab="notes"] #entryTabs,
+    .zw-root[data-mtab="notes"] #zwSlCompareBar,
     .zw-root[data-mtab="notes"] #zwArticle,
     .zw-root[data-mtab="notes"] .zw-m-board-card,
     .zw-root[data-mtab="notes"] .zw-m-detail-bar,
     .zw-root[data-mtab="notes"] .zw-m-next-wrap { display: none !important; }
+    .zw-sl-compare-bar.is-visible {
+      padding: 5px 6px;
+      gap: 5px;
+      margin: 4px 0 6px;
+    }
+    .zw-sl-seg {
+      flex: 1 1 220px;
+    }
+    .zw-sl-seg-btn {
+      padding: 5px 5px;
+      font-size: 11.5px;
+    }
+    .zw-sl-close-btn {
+      padding: 5px 7px;
+      font-size: 11px;
+    }
+    .zw-sl-rule-note {
+      font-size: 10.5px;
+      padding: 3px 7px;
+    }
+    .zw-c-sl-box {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      gap: 4px;
+      padding: 4px 5px;
+      font-size: 9.5px;
+    }
+    .zw-c-sl-switch {
+      padding: 3px 6px;
+      font-size: 10px;
+    }
     .zw-drawer-close,
     .zw-backdrop { display: none !important; }
 
@@ -2385,9 +2717,9 @@
     }
     .zw-m-seg {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      padding: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
+      padding: 3px;
       background: var(--zw-subtle);
       border-radius: 10px;
       margin: 8px 0 4px;
@@ -2397,9 +2729,9 @@
       border: 0;
       background: transparent;
       color: var(--zw-ink-muted);
-      min-height: 40px;
+      min-height: 38px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       padding: 0 2px;
@@ -4870,40 +5202,45 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
   <div class="zw-workspace" id="zwWorkspace">
     <div class="zw-main-col">
-  <!-- 顶部精简选盘胶囊栏（默认收拢 40 个按钮，让 4x4 方盘首屏直达） -->
+  <!-- 顶部精简选盘胶囊栏（桌面端严格单排一行，含小限在内的 6 颗胶囊 + 展开钮） -->
   <div class="zw-ctrl-dock" id="topCtrlDock">
     <div class="zw-dock-main">
       <div class="zw-dock-stepper" id="dockStepperWrap">
         <button type="button" class="zw-step-arrow" id="btnPrevChart" title="上一张基本盘">‹</button>
         <button type="button" class="zw-dock-pill" id="dockBtnBase" data-tray="base">
           <span class="zw-dock-dot d-red"></span>
-          <span id="dockLblBase">紫微在丑</span>
+          <span id="dockLblBase">紫微在丑 2/12</span>
           <span class="zw-dock-caret" id="caretBase">▾</span>
         </button>
         <button type="button" class="zw-step-arrow" id="btnNextChart" title="下一张基本盘">›</button>
       </div>
       <button type="button" class="zw-dock-pill" id="dockBtnStem" data-tray="stem">
         <span class="zw-dock-dot d-blue"></span>
-        <span id="dockLblStem">丁干（巨忌·阴禄）</span>
+        <span id="dockLblStem">丁干<span class="zw-dock-extra">(巨忌·阴禄)</span></span>
         <span class="zw-dock-caret" id="caretStem">▾</span>
       </button>
       <button type="button" class="zw-dock-pill" id="dockBtnBranch" data-tray="branch">
         <span class="zw-dock-dot d-amber"></span>
-        <span id="dockLblBranch">2027 丁未年</span>
+        <span id="dockLblBranch">流年:27丁未</span>
         <span class="zw-dock-caret" id="caretBranch">▾</span>
       </button>
-      <button type="button" class="zw-dock-pill" id="dockBtnTaiji" data-tray="taiji">
-        <span class="zw-dock-dot d-purple"></span>
-        <span id="dockLblTaiji">太极：原盘(命宫)</span>
-        <span class="zw-dock-caret" id="caretTaiji">▾</span>
+      <button type="button" class="zw-dock-pill" id="dockBtnSmallLimit" data-tray="smallLimit">
+        <span class="zw-dock-dot d-sl"></span>
+        <span id="dockLblSmallLimit">小限:关</span>
+        <span class="zw-dock-caret" id="caretSmallLimit">▾</span>
       </button>
       <button type="button" class="zw-dock-pill" id="dockBtnMonth" data-tray="month">
         <span class="zw-dock-dot d-teal"></span>
-        <span id="dockLblMonth">流月：全年</span>
+        <span id="dockLblMonth">流月:全年</span>
         <span class="zw-dock-caret" id="caretMonth">▾</span>
       </button>
+      <button type="button" class="zw-dock-pill" id="dockBtnTaiji" data-tray="taiji">
+        <span class="zw-dock-dot d-purple"></span>
+        <span id="dockLblTaiji">太极:命宫</span>
+        <span class="zw-dock-caret" id="caretTaiji">▾</span>
+      </button>
     </div>
-    <button type="button" class="zw-dock-allbtn" id="dockBtnAll" data-tray="all">展开选盘 ▾</button>
+    <button type="button" class="zw-dock-allbtn" id="dockBtnAll" data-tray="all">展开 ▾</button>
   </div>
 
   <!-- 抽屉 1：十二基本盘底图 -->
@@ -4946,20 +5283,53 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     <div class="zw-strip-13" id="branchStrip"></div>
   </section>
 
-  <!-- 抽屉 4：十二宫立太极（换个主角重排 12 宫视角） -->
+  <!-- 抽屉 4：虚岁小限胶片（流年外界环境 ↔ 小限主动心态平行交叉检验） -->
+  <section class="zw-ctrl-sec" id="ctrlSecSmallLimit">
+    <div class="zw-ctrl-row-head">
+      <span class="zw-ctrl-lbl">④ 虚岁小限（生肖三合起盘 · 男顺女逆 · 宫干四化与小禄羊陀）</span>
+      <div class="zw-mth-actions">
+        <button type="button" class="zw-sl-btn" id="btnToggleSlLayer">开启小限检验</button>
+        <button type="button" class="zw-sl-btn is-preset" id="btnPresetBoss2027Sl">乙亥年示例 · 男 · 虚岁33 → 乙酉宫</button>
+        <button type="button" class="zw-tray-close" data-close-tray="1">收起 ▴</button>
+      </div>
+    </div>
+    <div class="zw-ctrl-hint" id="slHint" style="margin-bottom:6px">当前「小限：关」；开启后可与流年盘一键镜像切换对比（三合铁律：流年与小限不混叠，不用小限月）。</div>
+    <div class="zw-sl-grid-ctrl">
+      <div class="zw-sl-ctrl-group" id="slTriadBar"></div>
+      <div class="zw-sl-ctrl-group" id="slGenderBar">
+        <span class="zw-sl-glbl">顺逆：</span>
+        <button type="button" class="zw-sl-chip-btn active" data-sl-gender="男">男顺</button>
+        <button type="button" class="zw-sl-chip-btn" data-sl-gender="女">女逆</button>
+      </div>
+      <div class="zw-sl-ctrl-group">
+        <span class="zw-sl-glbl">虚岁：</span>
+        <div class="zw-sl-age-wrap">
+          <button type="button" class="zw-sl-age-step" id="btnSlAgeDown" aria-label="虚岁减一">−</button>
+          <input type="number" class="zw-sl-age-input" id="inputSlAge" min="1" max="120" value="33" aria-label="目标虚岁">
+          <button type="button" class="zw-sl-age-step" id="btnSlAgeUp" aria-label="虚岁加一">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="zw-ctrl-hint" style="margin-bottom:4px">生年天干（按五虎遁定十二宫宫干，自动推出小限命宫宫干）：</div>
+    <div class="zw-strip-10" id="slBirthStemStrip" style="margin-bottom:7px"></div>
+    <div class="zw-ctrl-hint" style="margin-bottom:4px">或直接点选小限命宫地支（点击即刻切到该格练小限盘，再次拨生肖/性别/虚岁恢复自动推算）：</div>
+    <div class="zw-strip-12" id="slBranchStrip"></div>
+  </section>
+
+  <!-- 抽屉 5：十二宫立太极（换个主角重排 12 宫视角） -->
   <section class="zw-ctrl-sec" id="ctrlSecTaiji">
     <div class="zw-ctrl-row-head">
-      <span class="zw-ctrl-lbl">④ 宫位立太极（把任一宫当临时命宫，逆时针看其余 11 宫新身份）</span>
+      <span class="zw-ctrl-lbl">⑤ 宫位立太极（把任一宫当临时命宫，逆时针看其余 11 宫新身份）</span>
       <button type="button" class="zw-tray-close" data-close-tray="1">收起 ▴</button>
     </div>
     <div class="zw-ctrl-hint" style="margin-bottom:5px">提示：选「财帛」即可看钱的 12 宫（如兄弟宫＝财之田即活钱库）；选「命宫」还原默认盘面。</div>
     <div class="zw-strip-12" id="taijiStrip"></div>
   </section>
 
-  <!-- 抽屉 5：流月节气胶片（斗君定宫 × 24 节气双干 × 三大机关演练） -->
+  <!-- 抽屉 6：流月节气胶片（斗君定宫 × 24 节气双干 × 三大机关演练） -->
   <section class="zw-ctrl-sec" id="ctrlSecMonth">
     <div class="zw-ctrl-row-head">
-      <span class="zw-ctrl-lbl">⑤ 流月节气胶片（斗君定宫 × 24 节气双天干）</span>
+      <span class="zw-ctrl-lbl">⑥ 流月节气胶片（斗君定宫 × 24 节气双天干）</span>
       <div class="zw-mth-actions">
         <button type="button" class="zw-mth-btn" id="btnToggleMonthLayer">开启流月层</button>
         <button type="button" class="zw-mth-btn is-preset" id="btnPresetBoss2027Month">演示：丑盘 2027 丁未 · 斗君巳宫</button>
@@ -4987,6 +5357,20 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   <div class="zw-m-note-refbar" id="mNoteRefBar">
     <span class="zw-m-db-info" id="mNoteSyncInfo">笔记 · 本地自动保存</span>
     <button type="button" class="zw-m-db-btn" id="mBtnToggleNoteBoard">看盘参考 ▾</button>
+  </div>
+
+  <!-- 流年盘(外界环境) ↔ 小限盘(主动心态) 一键镜像对比切换条（开启小限时显示） -->
+  <div class="zw-sl-compare-bar" id="zwSlCompareBar" role="region" aria-label="流年与小限镜像对比切换">
+    <div class="zw-sl-seg" role="tablist">
+      <button type="button" role="tab" class="zw-sl-seg-btn is-yr" id="btnCompareYearly" data-slview="yearly">流年盘(外界环境)</button>
+      <button type="button" role="tab" class="zw-sl-seg-btn is-sl" id="btnCompareSmallLimit" data-slview="smallLimit">小限盘(主动心态)</button>
+    </div>
+    <div class="zw-sl-compare-meta">
+      <button type="button" class="zw-sl-close-btn" id="btnCloseSlBar">关闭小限</button>
+    </div>
+    <div class="zw-sl-rule-note" id="zwSlRuleNote" style="display:none">
+      <span>三合规矩：流年与小限平行交叉检验绝不混叠；流月随流年斗君与节气走，不用小限月</span>
+    </div>
   </div>
 
   <!-- 唯一主角：4x4 方盘 -->
@@ -5020,6 +5404,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     <button type="button" class="zw-etab" data-entry="taiji">
       <span>宫位太极</span>
       <span class="zw-etab-sub" id="subTaiji">换视角看12宫</span>
+    </button>
+    <button type="button" class="zw-etab is-hidden" data-entry="smallLimit" id="etabSmallLimit">
+      <span>小限心态</span>
+      <span class="zw-etab-sub" id="subSmallLimit">环境↔心态</span>
     </button>
     <button type="button" class="zw-etab is-hidden" data-entry="month" id="etabMonth">
       <span>流月节气</span>
@@ -5103,15 +5491,16 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   <section class="zw-m-sheet" id="mPickerSheet" aria-label="选盘器">
     <div class="zw-m-sheet-handle"></div>
     <div class="zw-m-sheet-head">
-      <span class="zw-m-sheet-title" id="mPickerTitle">切换底图 / 天干 / 流年 / 太极 / 流月</span>
+      <span class="zw-m-sheet-title" id="mPickerTitle">切换底图 / 天干 / 流年 / 小限 / 流月 / 太极</span>
       <button type="button" class="zw-m-sheet-close" id="mPickerClose">完成</button>
     </div>
     <div class="zw-m-seg" id="mPickerSeg">
       <button type="button" class="zw-m-seg-btn active" data-pseg="base">底图</button>
       <button type="button" class="zw-m-seg-btn" data-pseg="stem">天干</button>
       <button type="button" class="zw-m-seg-btn" data-pseg="branch">流年</button>
-      <button type="button" class="zw-m-seg-btn" data-pseg="taiji">太极</button>
+      <button type="button" class="zw-m-seg-btn" data-pseg="smallLimit">小限</button>
       <button type="button" class="zw-m-seg-btn" data-pseg="month">流月</button>
+      <button type="button" class="zw-m-seg-btn" data-pseg="taiji">太极</button>
     </div>
     <div class="zw-m-sheet-body" id="mPickerBody"></div>
   </section>
@@ -5170,7 +5559,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   };
   var ANHE = {0:1, 1:0, 2:11, 11:2, 3:10, 10:3, 4:9, 9:4, 5:8, 8:5, 6:7, 7:6};
 
-  // 十天干双轨完整配置（严格核对《18-十天干四化详解与化忌字源心法》）
+  // 十天干双轨完整配置（严格核对《传统三合十天干四化》）
   var STEMS = [
     { name:"甲", wx:"木", nature:"阳木参天破土", luStar:"廉贞", quanStar:"破军", keStar:"武曲", jiStar:"太阳", luB:2, yangB:3, tuoB:1,
       chain:"起于太阳化忌（大旗权威与精力透支受挫）→ 破军化权（先破后立强行冲锋开新局）→ 武曲化科（亮出硬核财务与执行真本事定名声）→ 终于廉贞化禄（靠灵活交际与规则人脉把资源接回兜里）。" },
@@ -5215,7 +5604,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     "破军": ["得","陷","旺","平","庙","旺","得","陷","旺","平","庙","旺"]
   };
 
-  // 本库《01-我的核心笔记/02~16》六十星系血肉速查表（按主星组合+对宫精准提炼）
+  // 本库《传统三合紫微算理》六十星系血肉速查表（按主星组合+对宫精准提炼）
   var STAR_DNA = {
     "紫微": "孤高帝星（仰面朝斗），对拱贪狼解孤，极看重排面与团队辅佐，三方廉府武相怕煞忌。",
     "紫微+破军": "皇帝亲率敢死队（无吉凶恶胥吏），大破大立不按旧规，极需后方财库兜底，看对宫天相印章。",
@@ -6314,9 +6703,9 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     { // 2 夫妻宫立太极
       btnSub: "看感情/合作关系",
       theme: "这段感情 / 一对一契约关系本身的视角",
-      headline: "以【夫妻宫】立太极，看的是「这段婚姻或一对一合作关系本身」怎么运转；注意五阶铁律：若看配偶“那个人”的长相与事业，运限要改用【官禄宫】立太极更准。",
+      headline: "以【夫妻宫】立太极，看的是「这段婚姻或一对一合作关系本身」怎么运转；注意三合铁律：若看配偶“那个人”的长相与事业，运限要改用【官禄宫】立太极更准。",
       keyRels: [0, 4, 6, 9],
-      boundary: "五阶区分重点（《传统三合紫微算理》）：夫妻宫是你对感情的状态与这段关系本身；运限官禄宫才是另一半本人的命宫。",
+      boundary: "三合区分重点（《传统三合紫微算理》）：夫妻宫是你对感情的状态与这段关系本身；运限官禄宫才是另一半本人的命宫。",
       roles: [
         "【夫之命】这段感情或一对一深度合作关系本身的气氛基调",
         "【夫之兄】夹在这段关系旁边的近友、搭档现金往来（落在原盘子女宫）",
@@ -6337,7 +6726,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       theme: "孩子晚辈 / 直属下属 / 孵化新项目视角",
       headline: "以【子女宫】立太极，专门细看「孩子、直属徒弟下属或新孵化项目」的处境；比如原盘命宫就是「子之田」（孩子的家宅港湾、也是实务看自家停车位的借宫点）。",
       keyRels: [0, 4, 6, 9],
-      boundary: "五阶实务收录（《总纲》模块四）：子女立太极常看晚辈与直属团队，极少数非人借宫如「命宫＝子之田」可参看停车位。",
+      boundary: "三合实务收录（《总纲》模块四）：子女立太极常看晚辈与直属团队，极少数非人借宫如「命宫＝子之田」可参看停车位。",
       roles: [
         "【子之命】孩子、直属下属或新孵化项目本身的状态与潜力",
         "【子之兄】养育孩子或跑新项目随时要烧的预算活钱（落在原盘财帛宫）",
@@ -6379,7 +6768,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       theme: "身体精力负荷视角（实务兼作「官之田＝工厂门店」）",
       headline: "【疾厄宫】在原盘是身体脏器，在事业视角则是「官之田（工厂、门店、工作室硬场地）」；单以疾厄立太极主要看身体使用习惯与作息恢复链条。",
       keyRels: [0, 8, 6, 10],
-      boundary: "五阶提醒：判病首看运限父疾引动与脏器五行（疾厄见禄权科忌皆算敏感需保养），不靠繁琐叠转吓自己。",
+      boundary: "三合提醒：判病首看运限父疾引动与脏器五行（疾厄见禄权科忌皆算敏感需保养），不靠繁琐叠转吓自己。",
       roles: [
         "【疾之命】身体当下的敏感部位、精力底子与实务工作硬场地状态",
         "【疾之兄】出门奔波差旅对体力的直接消耗（落在原盘迁移宫）",
@@ -6400,7 +6789,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       theme: "外部大市场 / 异地发展 / 换工作视角（兼双胞胎老二命宫）",
       headline: "以【迁移宫】立太极，适合评估「出差拓荒、去外地发展或换新环境」的全景（另在双胞胎排盘中，老二直接以迁移宫立命宫，《传统三合紫微算理》）。",
       keyRels: [0, 4, 8, 9],
-      boundary: "五阶牌卡与实务：问换工作去新环境好不好，常以迁移宫立太极观察外部新舞台的资源与现金。",
+      boundary: "三合牌卡与实务：问换工作去新环境好不好，常以迁移宫立太极观察外部新舞台的资源与现金。",
       roles: [
         "【迁之命】外地新市场、外部大舞台本身的气象（或双胞胎老二命宫）",
         "【迁之兄】在外闯荡能随时帮把手的外地同行与客源现金（落在原盘仆役宫）",
@@ -6421,7 +6810,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       theme: "外部客户群 / 同行圈子 / 粉丝社群视角",
       headline: "以【仆役宫（交友宫）】立太极，用来观察「你的客户群、粉丝或外部同行圈」今年手头宽不宽裕、消费力旺不旺、好不好打交道。",
       keyRels: [0, 4, 6, 9],
-      boundary: "记住五阶合伙铁律：看股东合伙开公司首查「子田线（官之兄＝田宅）」，仆役宫只管外部散客、普通同行与上下游非绑定人脉。",
+      boundary: "记住三合合伙铁律：看股东合伙开公司首查「子田线（官之兄＝田宅）」，仆役宫只管外部散客、普通同行与上下游非绑定人脉。",
       roles: [
         "【仆之命】外部客户群、同行圈子今年的整体活跃度与脾气",
         "【仆之兄】客户与你日常主业项目的对接频次（落在原盘官禄宫）",
@@ -6442,7 +6831,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       theme: "事业公司视角（秒懂合伙看田宅·厂房看疾厄）｜运限兼作【配偶命宫】",
       headline: "站在【官禄宫（事业/公司）】逆数 12 宫：原盘【田宅宫】是「官之兄弟」（股东合伙人关系！），原盘【疾厄宫】是「官之田宅」（工厂厂房与实体门店！），原盘【兄弟宫】是「官之疾厄」（公司的现金流血脉）！同时在运限看感情时，官禄宫直接就是【另一半本人的命宫】。",
       keyRels: [0, 1, 9, 5, 2, 8],
-      boundary: "五阶两大高频实战王牌（《传统三合紫微算理》、《传统三合紫微算理》）：① 开公司看合伙查官之兄（田宅）、看厂房店面查官之田（疾厄）；② 运限推算配偶长相事业直接拿运限官禄当配偶命宫（此时福德宫＝官之夫＝配偶的夫妻宫，可查感情第三者）。",
+      boundary: "三合两大高频实战王牌（《传统三合紫微算理》、《传统三合紫微算理》）：① 开公司看合伙查官之兄（田宅）、看厂房店面查官之田（疾厄）；② 运限推算配偶长相事业直接拿运限官禄当配偶命宫（此时福德宫＝官之夫＝配偶的夫妻宫，可查感情第三者）。",
       roles: [
         "【官之命】主业公司本身的竞争力与打法（运限看感情时＝配偶本人的命宫）",
         "【官之兄】事业的平辈兄弟位（落原盘田宅宫！）：这就是为什么股东合伙首看田宅（子田线）！兼看办公大本营",
@@ -6460,10 +6849,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     },
     { // 9 田宅宫立太极
       btnSub: "看家宅/谨慎边界",
-      theme: "家宅不动产 / 家庭内部关系视角（注意五阶非人边界）",
+      theme: "家宅不动产 / 家庭内部关系视角（注意三合非人边界）",
       headline: "【田宅宫】主要看居家环境、家人相处与不动产总财库；三合体系特别提醒：房子不是独立活人或法人，切忌拿“田宅的福德”去硬编玄虚故事，重在看子田线与实景方位。",
       keyRels: [0, 6, 4, 8],
-      boundary: "五阶防走火入魔红线（《传统三合紫微算理》 Zona 老师亲批）：田宅宫不是独立法人个体，看“田宅的福德”没有实战意义！看房子好坏直接拆看田宅本宫星曜、对宫子女及财库禄忌即可。",
+      boundary: "三合防走火入魔红线（《传统三合紫微算理》 Zona 老师亲批）：田宅宫不是独立法人个体，看“田宅的福德”没有实战意义！看房子好坏直接拆看田宅本宫星曜、对宫子女及财库禄忌即可。",
       roles: [
         "【田之命】家宅居住环境、家庭内部相处气氛与不动产总库底子",
         "【田之兄】紧挨家庭气氛的个人精神松弛度与福分（落原盘福德宫，仅作方位参看，不作房子灵魂解）",
@@ -6484,7 +6873,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       theme: "精神底牌 / 投资心态 / 祖上福荫视角",
       headline: "以【福德宫】立太极，可细看「精神情绪由谁牵动、祖上家风余荫」，比如原盘仆役宫是「福之田」（传统借看祖坟阴宅），原盘父母宫是「福之兄」（父辈家风）。",
       keyRels: [0, 6, 4, 9],
-      boundary: "五阶收录（《总纲》模块四）：仆役＝福之田（传统参看阿公阴宅）；日常实战看精神内耗直接抓福德本宫及财福、命迁即可，无需过度绕圈。",
+      boundary: "三合收录（《总纲》模块四）：仆役＝福之田（传统参看阿公阴宅）；日常实战看精神内耗直接抓福德本宫及财福、命迁即可，无需过度绕圈。",
       roles: [
         "【福之命】精神底层安全感、睡眠质量、投资心态与祖上福分底牌",
         "【福之兄】原生家庭父辈家风与规矩对心态的塑形（落在原盘父母宫）",
@@ -6563,7 +6952,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 0,
       shortWei: "同巨",
       badge: "未宫权忌羊同度",
-      cite: "《01-我的核心笔记/07-天同星详解》（同巨黑屋小孩）、《18-十天干四化详解与化忌字源心法》、《传统三合紫微算理》第 8–9、22–23 页（墓库土生羊金、巳位太阴水火既济）、《传统三合紫微算理》（羊陀忌分轨倒叠法）。",
+      cite: "《传统三合紫微算理》（同巨黑屋小孩）、《传统三合十天干四化》、《传统三合紫微算理》第 8–9、22–23 页（墓库土生羊金、巳位太阴水火既济）、《传统三合紫微算理》（羊陀忌分轨倒叠法）。",
       yang: {
         sub: "同权+巨忌+羊",
         lead: "天同化权、巨门化忌与流年擎羊三颗硬筹码全撞进未宫燥土，越发慌越要硬撑主见。",
@@ -6622,7 +7011,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 1,
       shortWei: "天相",
       badge: "示例盘 · 契约重刻",
-      cite: "《01-我的核心笔记/13-天相星详解》（未位土火困水、逢羊防盖章官非）、《08-廉贞星详解》（巳位廉贪逢陀）、《18-十天干四化详解》、《传统三合紫微算理》（府相契约借贷与禄随忌走）。",
+      cite: "《传统三合紫微算理》（未位土火困水、逢羊防盖章官非）、《08-廉贞星详解》（巳位廉贪逢陀）、《传统三合十天干四化》、《传统三合紫微算理》（府相契约借贷与禄随忌走）。",
       yang: {
         sub: "天相+擎羊",
         lead: "土火困水里的宰相被架上燥土羊刃，对拱紫破逼着重刻规矩印章、切清模糊旧账。",
@@ -6681,7 +7070,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 2,
       shortWei: "天梁",
       badge: "厚土制羊 · 巳夫忌陀",
-      cite: "《01-我的核心笔记/14-天梁星详解》（阳土遇难呈祥、机梁防脊椎）、《传统三合紫微算理》第 9、26–27 页（天梁在未更稳且制煞）、《18-十天干四化详解》（巳宫巨门忌撞丁陀）。",
+      cite: "《传统三合紫微算理》（阳土遇难呈祥、机梁防脊椎）、《传统三合紫微算理》第 9、26–27 页（天梁在未更稳且制煞）、《传统三合十天干四化》（巳宫巨门忌撞丁陀）。",
       yang: {
         sub: "天梁+擎羊",
         lead: "阳土老人星坐进未宫本家厚土，把燥土羊刃压成硬朗原则，外头名利顺遂。",
@@ -6740,7 +7129,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 3,
       shortWei: "廉杀",
       badge: "双星刚猛 · 寅疾禄科",
-      cite: "《01-我的核心笔记/08-廉贞星详解》（廉杀自定规矩刚愎自用）、《09-天府星详解》（天相怕汇陀罗）、《传统三合紫微算理》（疾厄四化与外伤预防）。",
+      cite: "《传统三合紫微算理》（廉杀自定规矩刚愎自用）、《09-天府星详解》（天相怕汇陀罗）、《传统三合紫微算理》（疾厄四化与外伤预防）。",
       yang: {
         sub: "廉贞+七杀+羊",
         lead: "廉贞火生未燥土、燥土再生七杀金与擎羊金，两把热刀并肩冲阵，攻坚极猛但最忌伤身。",
@@ -6799,7 +7188,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 4,
       shortWei: "空·禁日月",
       badge: "空宫坐羊 · 阻断借日月",
-      cite: "《传统三合紫微算理》、《传统三合紫微算理》第 3、5、8 页（空宫坐运限羊陀当场阻断借星）、《传统三合紫微算理》（天同权在官禄优于财帛）、《18-十天干四化详解》（卯位机巨科忌）。",
+      cite: "《传统三合紫微算理》、《传统三合紫微算理》第 3、5、8 页（空宫坐运限羊陀当场阻断借星）、《传统三合紫微算理》（天同权在官禄优于财帛）、《传统三合十天干四化》（卯位机巨科忌）。",
       yang: {
         sub: "空宫坐羊·禁借日月",
         lead: "流羊踩入未宫把借星大门当场焊死，对面的太阳太阴化禄借不进来，原地干急不如出门接粮。",
@@ -6862,7 +7251,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       yang: {
         sub: "空宫坐羊·府相拱",
         lead: "流命虽是空宫坐羊阻断借武贪，但三合府相朝垣稳稳架住台子，是三张空宫羊里底盘最稳的一张。",
-        s1: "本盘未宫也是<strong>空宫坐流年擎羊</strong>，按五阶阻断铁律，正对宫丑位的「武曲 + 贪狼」被擎羊焊死在门外借不过来。单看未宫本宫，难免会有心里没谱、看到外面热闹赚钱机会（丑迁武贪）就心急冒火的毛躁感。",
+        s1: "本盘未宫也是<strong>空宫坐流年擎羊</strong>，按三合阻断铁律，正对宫丑位的「武曲 + 贪狼」被擎羊焊死在门外借不过来。单看未宫本宫，难免会有心里没谱、看到外面热闹赚钱机会（丑迁武贪）就心急冒火的毛躁感。",
         s2: "但一看三方四正立马心安：三合流财卯宫坐<strong>天相</strong>、流官亥宫坐<strong>天府</strong>，「府相朝垣」一左一右把空宫流命托得稳稳当当！不需要你去冒武贪的险，只要照着天府天相的成熟规矩、老客契约稳步履约，事业和正财大框架纹丝不动。",
         s3: "再看六合暗合更亮眼：未宫流命暗合隔壁午宫流兄（空宫独坐<strong>禄存</strong>，无煞阻断，直接借来对宫子仆的<strong>天同化权 + 太阴化禄</strong>）！表面上你自己心里发虚，台面下客源现金池却是双禄加权往你怀里涌。",
         rows: [
@@ -6917,11 +7306,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 6,
       shortWei: "空·吃忌冲",
       badge: "空宫坐羊 · 吃丑迁忌冲",
-      cite: "《传统三合紫微算理》（空宫坐煞阻断借星、忌冲对宫破坏力大于坐忌本宫）、《01-我的核心笔记/02-星曜类象与十二基本盘地图》（亥位月朗天门、午位仰面朝斗）。",
+      cite: "《传统三合紫微算理》（空宫坐煞阻断借星、忌冲对宫破坏力大于坐忌本宫）、《传统三合紫微算理》（亥位月朗天门、午位仰面朝斗）。",
       yang: {
         sub: "空宫坐羊·吃忌冲",
         lead: "流命空宫坐羊没主星护体，对面丑迁天同权+巨门忌还迎面直冲过来，今年在外硬刚必吃亏。",
-        s1: "本盘未宫是<strong>空宫坐流年擎羊</strong>，按五阶铁律当场阻断借星；雪上加霜的是正对宫丑位（流迁）坐着<strong>天同化权 + 巨门化忌</strong>。借不过来不说，反而变成<mark>对宫巨门忌携天同权正面直冲流命未羊</mark>（忌冲破坏力远大于坐忌本宫）：外界一有风吹草动或流言挑衅，流命空宫的擎羊极易应激拔刀，一冲动就撞枪口。",
+        s1: "本盘未宫是<strong>空宫坐流年擎羊</strong>，按三合铁律当场阻断借星；雪上加霜的是正对宫丑位（流迁）坐着<strong>天同化权 + 巨门化忌</strong>。借不过来不说，反而变成<mark>对宫巨门忌携天同权正面直冲流命未羊</mark>（忌冲破坏力远大于坐忌本宫）：外界一有风吹草动或流言挑衅，流命空宫的擎羊极易应激拔刀，一冲动就撞枪口。",
         s2: "救命牌全在三合财官：流官亥宫是鼎鼎大名的<strong>亥位太阴庙旺（「月朗天门」）拿到丁干化禄</strong>，流财卯宫又是光明稳重的<strong>太阳天梁</strong>（「日照天门」）！外面江湖（丑迁）是非凶险，退回自己的专业主业大本营（亥官月朗天门化禄），却是月朗风清、回报极厚。",
         s3: "未宫流命六合暗合隔壁午宫流兄（<strong>紫微 + 禄存</strong>）。「仰面朝斗」庙旺紫微帝星抱着禄存现金库在台面下撑住你，核心老本与实力派老友都在，完全没必要去外头争一时口舌。",
         rows: [
@@ -6976,7 +7365,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 7,
       shortWei: "紫破",
       badge: "紫破坐羊 · 巳夫空陀阻断",
-      cite: "《01-我的核心笔记/03-紫微星详解》（未位紫破非引通、防孤冲耗底）、《传统三合紫微算理》（巳宫空宫坐陀阻断借星）、《传统三合紫微算理》。",
+      cite: "《传统三合紫微算理》（未位紫破非引通、防孤冲耗底）、《传统三合紫微算理》（巳宫空宫坐陀阻断借星）、《传统三合紫微算理》。",
       yang: {
         sub: "紫微+破军+羊",
         lead: "皇帝带着敢死队又提上燥土羊刃，大破大立掀旧局，后方戌田太阴旺禄稳兜家底。",
@@ -7035,7 +7424,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 8,
       shortWei: "天机科",
       badge: "擎羊破土 · 天机科急变",
-      cite: "《传统三合紫微算理》（未位天机难克燥土、逢煞破土变动急猛）、《传统三合紫微算理》（天机化科流年防交通擦撞与脊椎劳损）、《01-我的核心笔记/04-天机星详解》。",
+      cite: "《传统三合紫微算理》（未位天机难克燥土、逢煞破土变动急猛）、《传统三合紫微算理》（天机化科流年防交通擦撞与脊椎劳损）、《传统三合紫微算理》。",
       yang: {
         sub: "天机科+擎羊",
         lead: "平时克不动未宫硬燥土的小灌木，被擎羊一铲子破开了土，脑力成名与剧烈变动齐飞。",
@@ -7094,7 +7483,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 9,
       shortWei: "天府",
       badge: "王爷制羊 · 申父禄科鸾",
-      cite: "《01-我的核心笔记/09-天府星详解》（恋爱脑武王爷、官禄天相守序）、《传统三合紫微算理》（天府制煞配擎羊）、《18-十天干四化详解》（寅申机阴禄科同宫）。",
+      cite: "《传统三合紫微算理》（恋爱脑武王爷、官禄天相守序）、《传统三合紫微算理》（天府制煞配擎羊）、《传统三合十天干四化》（寅申机阴禄科同宫）。",
       yang: {
         sub: "天府+擎羊",
         lead: "阳土王爷坐未宫本家土库稳制擎羊，去除了天府的懒散保守，掌盘既有城府又有狼性。",
@@ -7153,7 +7542,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 10,
       shortWei: "日月禄",
       badge: "日月禄坐羊 · 午兄武府禄",
-      cite: "《01-我的核心笔记/05-太阳星详解》（日月同宫逢煞劳碌奔波、太阴化禄反发财）、《07-天同星详解》（天同忌陀罗）、《传统三合紫微算理》。",
+      cite: "《传统三合紫微算理》（日月同宫逢煞劳碌奔波、太阴化禄反发财）、《07-天同星详解》（天同忌陀罗）、《传统三合紫微算理》。",
       yang: {
         sub: "太阳+太阴禄+羊",
         lead: "流命未宫把太阴化禄和燥土擎羊一把揣进怀里，汗水伴着真金白银落袋，是典型的劳碌大进财格。",
@@ -7212,7 +7601,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       zw: 11,
       shortWei: "武贪",
       badge: "武贪坐羊 · 午兄双禄权头牌",
-      cite: "《01-我的核心笔记/06-武曲星详解》（武贪百工之人怕羊陀）、《传统三合紫微算理》（丑未武贪逢墓库羊大动）、《18-十天干四化详解》（午兄双禄加权现金头牌）、《传统三合紫微算理》（贪狼取阳木事业）。",
+      cite: "《传统三合紫微算理》（武贪百工之人怕羊陀）、《传统三合紫微算理》（丑未武贪逢墓库羊大动）、《传统三合十天干四化》（午兄双禄加权现金头牌）、《传统三合紫微算理》（贪狼取阳木事业）。",
       yang: {
         sub: "武曲+贪狼+羊",
         lead: "平时稳重的丑未武贪被燥土擎羊一激，搞钱野心与专业手艺全醒了，商业爆发力极强。",
@@ -7288,6 +7677,28 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     "这个月家里琐事、库房场地与波段获利留存",
     "这个月情绪松紧、精神内耗与花钱买开心",
     "这个月官方审批、票据合同、大甲方与长辈沟通"
+  ];
+  var PAL_XIAO = ["小命", "小兄", "小夫", "小子", "小财", "小疾", "小迁", "小仆", "小官", "小田", "小福", "小父"];
+  var PAL_XIAO_FULL = ["小限命宫", "小限兄弟宫", "小限夫妻宫", "小限子女宫", "小限财帛宫", "小限疾厄宫", "小限迁移宫", "小限仆役宫", "小限官禄宫", "小限田宅宫", "小限福德宫", "小限父母宫"];
+  var PAL_XIAO_HUMAN = [
+    "今年你自己内心最在乎、最想主动拿主意的主心态",
+    "今年你自己对流动现金、周转安全垫与近友分账的真实打算",
+    "今年你自己对伴侣关系或一对一合作的真实态度与期待",
+    "今年你自己对带团队、晚辈教育或合伙产出的主观想法",
+    "今年你自己最想怎么赚钱、敢不敢花钱的主动意愿",
+    "今年你自己对身体状态、作息精力与情绪压力的内在感受",
+    "今年你自己想不想往外走、换赛道或打开外面的内心冲动",
+    "今年你自己对客源社交、同行圈子与人情往来的真实心态",
+    "今年你自己对主业打法、职场野心与工作节奏的主动规划",
+    "今年你自己对买房置业、居家安稳与守家底的真实念头",
+    "今年你自己心底舒不舒坦、爱不爱操心的情绪底色",
+    "今年你自己对权威规则、大平台背书与长辈上司的真实心态"
+  ];
+  var SL_TRIADS = [
+    { id: "yin_wu_xu", label: "寅午戌", zodiac: "虎马狗", startB: 4, startName: "辰" },
+    { id: "shen_zi_chen", label: "申子辰", zodiac: "猴鼠龙", startB: 10, startName: "戌" },
+    { id: "si_you_chou", label: "巳酉丑", zodiac: "蛇鸡牛", startB: 7, startName: "未" },
+    { id: "hai_mao_wei", label: "亥卯未", zodiac: "猪兔羊", startB: 1, startName: "丑" }
   ];
   var JIE_FALLBACK_NAMES = ["", "惊蛰", "清明", "立夏", "芒种", "小暑", "立秋", "白露", "寒露", "立冬", "大雪", "小寒", "立春"];
   var STEM_NAME_TO_IDX = { "甲": 0, "乙": 1, "丙": 2, "丁": 3, "戊": 4, "己": 5, "庚": 6, "辛": 7, "壬": 8, "癸": 9 };
@@ -7555,18 +7966,108 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     return "【" + PAL_YUE_HUMAN[mOff] + "】（" + BRANCHES[bIdx] + "宫" + PAL_YUE_FULL[mOff] + "）";
   }
 
+  function getPalaceStemByBirthStem(birthStemIdx, branchIdx) {
+    var yinStem = ((birthStemIdx % 5) * 2 + 2) % 10;
+    var offsetFromYin = (branchIdx - 2 + 12) % 12;
+    return (yinStem + offsetFromYin) % 10;
+  }
+
+  function computeSmallLimitRuntime(gStars) {
+    var triad = SL_TRIADS[state.slTriadIdx] || SL_TRIADS[3];
+    var age = Math.min(120, Math.max(1, parseInt(state.slNominalAge, 10) || 1));
+    var autoBranch = state.slGender === "男"
+      ? (triad.startB + (age - 1)) % 12
+      : (((triad.startB - (age - 1)) % 12) + 12) % 12;
+    var slMingBranch = state.slUseManual ? state.slManualBranch : autoBranch;
+    var autoStemIdx = getPalaceStemByBirthStem(state.slBirthStemIdx, slMingBranch);
+    var slStemIdx = (state.slUseManual && state.slManualStemIdx >= 0) ? state.slManualStemIdx : autoStemIdx;
+    var slStemObj = STEMS[slStemIdx];
+    var slSihuaMap = getStarSihuaMap(slStemObj);
+    var slSihuaLoc = { "禄": -1, "权": -1, "科": -1, "忌": -1 };
+    for (var bi = 0; bi < 12; bi++) {
+      gStars[bi].forEach(function(sn) {
+        if (slSihuaMap[sn]) slSihuaLoc[slSihuaMap[sn]] = bi;
+      });
+    }
+    var emptySlBlocks = [];
+    var cellMeta = {};
+    for (var b = 0; b < 12; b++) {
+      var slOff = (slMingBranch - b + 12) % 12;
+      var stars = gStars[b];
+      var isEmpty = stars.length === 0;
+      var slYang = (b === slStemObj.yangB);
+      var slTuo = (b === slStemObj.tuoB);
+      var slLu = (b === slStemObj.luB);
+      var blockedBySl = isEmpty && (slYang || slTuo);
+      if (blockedBySl) {
+        var oppB = (b + 6) % 12;
+        emptySlBlocks.push({
+          branch: b,
+          slPalFull: PAL_XIAO_FULL[slOff],
+          blocker: slYang ? "小限擎羊" : "小限陀罗",
+          blockerShort: slYang ? "小羊" : "小陀",
+          oppStars: gStars[oppB].slice()
+        });
+      }
+      cellMeta[b] = {
+        slOff: slOff,
+        slPalShort: PAL_XIAO[slOff],
+        slPalFull: PAL_XIAO_FULL[slOff],
+        slYang: slYang,
+        slTuo: slTuo,
+        slLu: slLu,
+        blockedBySl: blockedBySl
+      };
+    }
+    return {
+      triad: triad,
+      gender: state.slGender,
+      direction: state.slGender === "男" ? "男顺" : "女逆",
+      nominalAge: age,
+      birthStemIdx: state.slBirthStemIdx,
+      birthStemName: STEMS[state.slBirthStemIdx].name,
+      useManual: !!state.slUseManual,
+      slMingBranch: slMingBranch,
+      slStemIdx: slStemIdx,
+      slStemObj: slStemObj,
+      gz: slStemObj.name + BRANCHES[slMingBranch],
+      slSihuaMap: slSihuaMap,
+      slSihuaLoc: slSihuaLoc,
+      emptySlBlocks: emptySlBlocks,
+      cellMeta: cellMeta
+    };
+  }
+
+  function isSmallLimitView() {
+    return !!(state.slEnabled && state.slView === "smallLimit");
+  }
+
+  function plainSlPalHuman(bIdx, slCtx) {
+    var slOff = (slCtx.slMingBranch - bIdx + 12) % 12;
+    return "【" + PAL_XIAO_HUMAN[slOff] + "】（" + BRANCHES[bIdx] + "宫" + PAL_XIAO_FULL[slOff] + "）";
+  }
+
   var state = {
-    zwIdx: 1,       // 默认打开「紫微在丑」（示例盘底图），12盘随时一键切
+    zwIdx: 1,       // 默认打开「紫微在丑」（示例基本盘），12盘随时一键切
     stemIdx: 3,     // 默认「丁」干
     liuBranch: 7,   // 默认「未」年（即 2027 丁未年）；-1 代表不套流年宫名纯看底图
     taijiIdx: 0,    // 0=命宫(原盘)，1~11=以兄弟..父母立太极（如4=财帛立太极，8=官禄立太极）
+    slEnabled: false,     // 默认「小限：关」，保持原有流年/底图盘面零干扰
+    slView: "yearly",     // "yearly"=流年外界环境 | "smallLimit"=虚岁小限主动心态
+    slBirthStemIdx: 1,    // 生年天干（五虎遁定宫干，默认 1=乙）
+    slTriadIdx: 3,        // 生肖三合组（0=寅午戌 1=申子辰 2=巳酉丑 3=亥卯未）
+    slGender: "男",       // 性别定顺逆（男顺女逆，不分阴阳年干）
+    slNominalAge: 33,     // 目标虚岁（乙亥年示例男 2027虚岁33 → 乙酉宫）
+    slUseManual: false,   // 是否直接在12地支条手选小限命宫
+    slManualBranch: 9,    // 手选小限命宫地支（默认 9=酉）
+    slManualStemIdx: -1,  // -1=按五虎遁自动推算宫干
     monthEnabled: false, // 默认保持「全年 / 不套流月」，不增首屏负担
     doujunBranch: 5,     // 斗君正月落宫：默认 5=巳宫（对应紫微在丑雇主盘 2027 丁未年）
     lunarMonth: 6,       // 农历月份 1..12（默认六月，2027 跨小暑丙午→丁未同干倍增）
     jieqiSegIdx: 1,      // 跨节气段索引 0=前段 1=后段
     simJieKong: -1,      // 可选演练：-1=未标，0~11=模拟本命截空所在宫
     simXunKong: -1,      // 可选演练：-1=未标，0~11=模拟本命旬空所在宫
-    entry: "yang",  // yang | tuo | lu | sihua | cell | taiji | month
+    entry: "yang",  // yang | tuo | lu | sihua | cell | taiji | smallLimit | month
     tappedBranch: 7,
     blindMode: false,
     revealedSteps: {},
@@ -7633,7 +8134,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       key: "空宫",
       oppTxt: oppTxt,
       fullText: isBlocked
-        ? ("空宫（踩入" + stemObj.name + "干" + (bIdx === stemObj.yangB ? "擎羊" : "陀罗") + "，按五阶铁律当场阻断不可借对宫" + oppTxt + "）")
+        ? ("空宫（踩入" + stemObj.name + "干" + (bIdx === stemObj.yangB ? "擎羊" : "陀罗") + "，按三合铁律当场阻断不可借对宫" + oppTxt + "）")
         : ("空宫（本轮羊陀未踩入，可借对宫" + BRANCHES[oppIdx] + "位 " + oppTxt + "；若个人盘坐四煞昌曲则阻断）")
     };
   }
@@ -7754,12 +8255,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       var act = i === state.zwIdx ? " act-base" : "";
       bHtml += '<button type="button" class="zw-sbtn' + act + '" data-zw="' + i + '">' +
         '<span class="zw-sbtn-main">紫在' + BRANCHES[i] + '</span>' +
-        '<span class="zw-sbtn-sub">' + (i === 1 ? "未:相·本盘" : ("未:" + weiS)) + '</span>' +
+        '<span class="zw-sbtn-sub">' + (i === 1 ? "未:相·示例" : ("未:" + weiS)) + '</span>' +
       '</button>';
     }
     document.getElementById("baseStrip").innerHTML = bHtml;
     document.getElementById("baseHint").textContent =
-      "当前骨架：" + (state.zwIdx + 1) + "/12 紫微在" + BRANCHES[state.zwIdx] + (state.zwIdx === 1 ? "（示例盘底图）" : "盘");
+      "当前骨架：" + (state.zwIdx + 1) + "/12 紫微在" + BRANCHES[state.zwIdx] + (state.zwIdx === 1 ? "（示例基本盘）" : "盘");
 
     // 2. 十天干条
     var sHtml = "";
@@ -7796,22 +8297,22 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
     document.getElementById("ganzhiHint").textContent = describeGanZhi(STEMS[state.stemIdx], state.liuBranch);
 
-    // 同步顶部精简胶囊栏文字与抽屉显隐状态
+    // 同步顶部精简胶囊栏文字（桌面端严格单排一行，零多余前缀词）
     var curSt = STEMS[state.stemIdx];
     var curJ = SHORT_STAR[curSt.jiStar] || AUX_SHORT[curSt.jiStar] || curSt.jiStar[0];
     var curL = SHORT_STAR[curSt.luStar] || AUX_SHORT[curSt.luStar] || curSt.luStar[0];
-    var YEAR_LOOKUP = { "2_6": "2026 丙午年", "3_7": "2027 丁未年", "4_8": "2028 戊申年", "5_9": "2029 己酉年", "6_10": "2030 庚戌年" };
+    var YEAR_SHORT = { "2_6": "26丙午", "3_7": "27丁未", "4_8": "28戊申", "5_9": "29己酉", "6_10": "30庚戌" };
     var yKey = state.stemIdx + "_" + state.liuBranch;
     var brPillTxt = state.liuBranch === -1
-      ? "纯底图（不套流宫）"
-      : (YEAR_LOOKUP[yKey] ? (YEAR_LOOKUP[yKey] + "·" + BRANCH_WX[state.liuBranch]) : (curSt.name + BRANCHES[state.liuBranch] + "年·" + BRANCH_WX[state.liuBranch]));
+      ? "纯底图"
+      : (YEAR_SHORT[yKey] || (curSt.name + BRANCHES[state.liuBranch]));
 
     var elLblBase = document.getElementById("dockLblBase");
     var elLblStem = document.getElementById("dockLblStem");
     var elLblBranch = document.getElementById("dockLblBranch");
-    if (elLblBase) elLblBase.textContent = "底图：紫微在" + BRANCHES[state.zwIdx] + " (" + (state.zwIdx + 1) + "/12)";
-    if (elLblStem) elLblStem.textContent = "天干：" + curSt.name + "（" + curJ + "忌·" + curL + "禄）";
-    if (elLblBranch) elLblBranch.textContent = "流年：" + brPillTxt;
+    if (elLblBase) elLblBase.textContent = "紫微在" + BRANCHES[state.zwIdx] + " " + (state.zwIdx + 1) + "/12";
+    if (elLblStem) elLblStem.innerHTML = curSt.name + '干<span class="zw-dock-extra">(' + curJ + '忌·' + curL + '禄)</span>';
+    if (elLblBranch) elLblBranch.textContent = "流年:" + brPillTxt;
 
     // 4. 十二宫立太极条
     var tjHtml = "";
@@ -7828,26 +8329,95 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var elLblTaiji = document.getElementById("dockLblTaiji");
     if (elLblTaiji) {
       elLblTaiji.textContent = state.taijiIdx === 0
-        ? "太极：原盘(命宫)"
-        : ("太极：" + PAL_NAMES[state.taijiIdx] + "视角");
+        ? "太极:命宫"
+        : ("太极:" + PAL_NAMES[state.taijiIdx]);
     }
 
     var openBase = (state.topTray === "base" || state.topTray === "all");
     var openStem = (state.topTray === "stem" || state.topTray === "all");
     var openBranch = (state.topTray === "branch" || state.topTray === "all");
+    var openSl = (state.topTray === "smallLimit" || state.topTray === "all");
     var openTaiji = (state.topTray === "taiji" || state.topTray === "all");
     var openMonth = (state.topTray === "month" || state.topTray === "all");
 
-    // 5. 流月节气胶片抽屉与胶囊同步
+    // 4.5 虚岁小限胶片抽屉与胶囊同步
     var gStarsCtrl = buildGridStars(state.zwIdx);
+    var slCtxCtrl = computeSmallLimitRuntime(gStarsCtrl);
+    var elLblSl = document.getElementById("dockLblSmallLimit");
+    if (elLblSl) {
+      elLblSl.textContent = !state.slEnabled
+        ? "小限:关"
+        : (state.slUseManual
+            ? ("小限:" + slCtxCtrl.gz)
+            : ("小限:虚" + slCtxCtrl.nominalAge + BRANCHES[slCtxCtrl.slMingBranch]));
+    }
+    var btnToggleSl = document.getElementById("btnToggleSlLayer");
+    if (btnToggleSl) {
+      btnToggleSl.textContent = state.slEnabled ? "关闭小限" : "开启小限检验";
+      btnToggleSl.classList.toggle("is-on", !!state.slEnabled);
+    }
+    var elSlHint = document.getElementById("slHint");
+    if (elSlHint) {
+      if (!state.slEnabled) {
+        elSlHint.textContent = "当前「小限：关」；预设已对准「" + slCtxCtrl.birthStemName + "年生 · " + slCtxCtrl.triad.label + "起" + slCtxCtrl.triad.startName + " · " + slCtxCtrl.direction + "虚" + slCtxCtrl.nominalAge + "岁 → " + slCtxCtrl.gz + "宫」，点击开启即可与流年盘镜像对照。";
+      } else {
+        elSlHint.textContent = (state.slView === "smallLimit" ? "【当前盘面：小限心态视图】" : "【当前盘面：流年环境视图，可一键切小限】") +
+          (slCtxCtrl.useManual ? "手选小限命宫 " : (slCtxCtrl.triad.label + "起" + slCtxCtrl.triad.startName + " · " + slCtxCtrl.direction + "至虚" + slCtxCtrl.nominalAge + "岁 → ")) +
+          slCtxCtrl.gz + "宫（" + slCtxCtrl.slStemObj.name + "干：" + slCtxCtrl.slStemObj.luStar + "禄·" + slCtxCtrl.slStemObj.quanStar + "权·" + slCtxCtrl.slStemObj.keStar + "科·" + slCtxCtrl.slStemObj.jiStar + "忌 ｜ " +
+          BRANCHES[slCtxCtrl.slStemObj.luB] + "小禄·" + BRANCHES[slCtxCtrl.slStemObj.yangB] + "小羊·" + BRANCHES[slCtxCtrl.slStemObj.tuoB] + "小陀）。";
+      }
+    }
+    var elSlTriadBar = document.getElementById("slTriadBar");
+    if (elSlTriadBar) {
+      elSlTriadBar.innerHTML = '<span class="zw-sl-glbl">生肖三合：</span>' + SL_TRIADS.map(function(tr, idx) {
+        var actT = (!state.slUseManual && idx === state.slTriadIdx) ? " active" : "";
+        return '<button type="button" class="zw-sl-chip-btn' + actT + '" data-sl-triad="' + idx + '">' + tr.label + '(' + tr.zodiac + '→' + tr.startName + '起1岁)</button>';
+      }).join("");
+    }
+    var gBtns = document.querySelectorAll("#slGenderBar [data-sl-gender]");
+    for (var gi = 0; gi < gBtns.length; gi++) {
+      gBtns[gi].classList.toggle("active", !state.slUseManual && gBtns[gi].getAttribute("data-sl-gender") === state.slGender);
+    }
+    var inpSlAge = document.getElementById("inputSlAge");
+    if (inpSlAge && parseInt(inpSlAge.value, 10) !== state.slNominalAge) {
+      inpSlAge.value = String(state.slNominalAge);
+    }
+    var elSlBsStrip = document.getElementById("slBirthStemStrip");
+    if (elSlBsStrip) {
+      elSlBsStrip.innerHTML = STEMS.map(function(st, idx) {
+        var yinSt = STEMS[((idx % 5) * 2 + 2) % 10].name;
+        var actBs = (idx === state.slBirthStemIdx) ? " act-sl" : "";
+        return '<button type="button" class="zw-sbtn' + actBs + '" data-sl-bstem="' + idx + '">' +
+          '<span class="zw-sbtn-main">' + st.name + '年</span>' +
+          '<span class="zw-sbtn-sub">寅起' + yinSt + '</span>' +
+        '</button>';
+      }).join("");
+    }
+    var elSlBrStrip = document.getElementById("slBranchStrip");
+    if (elSlBrStrip) {
+      var slBrHtml = "";
+      for (var sbi = 0; sbi < 12; sbi++) {
+        var pStIdx = getPalaceStemByBirthStem(state.slBirthStemIdx, sbi);
+        var pSt = STEMS[pStIdx];
+        var hitEmp = (gStarsCtrl[pSt.yangB].length === 0) || (gStarsCtrl[pSt.tuoB].length === 0);
+        var actSb = (state.slEnabled && sbi === slCtxCtrl.slMingBranch) ? " act-sl" : "";
+        slBrHtml += '<button type="button" class="zw-sbtn' + actSb + '" data-sl-branch="' + sbi + '">' +
+          '<span class="zw-sbtn-main">' + pSt.name + BRANCHES[sbi] + '</span>' +
+          '<span class="zw-sbtn-sub">' + (sbi === slCtxCtrl.slMingBranch ? "小限命" : (hitEmp ? "有空阻" : (BRANCH_WX[sbi]))) + '</span>' +
+        '</button>';
+      }
+      elSlBrStrip.innerHTML = slBrHtml;
+    }
+
+    // 5. 流月节气胶片抽屉与胶囊同步
     var mSolarCur = getMonthSolarInfo(state.stemIdx, state.liuBranch, state.lunarMonth);
     var curSegIdx = Math.min(Math.max(0, state.jieqiSegIdx), mSolarCur.segments.length - 1);
     var curSeg = mSolarCur.segments[curSegIdx];
     var elLblMonth = document.getElementById("dockLblMonth");
     if (elLblMonth) {
       elLblMonth.textContent = state.monthEnabled
-        ? ("流月：" + LUNAR_MONTH_SHORT[state.lunarMonth] + "·" + curSeg.gz)
-        : "流月：全年";
+        ? ("流月:" + LUNAR_MONTH_SHORT[state.lunarMonth].replace(/月$/, "") + "·" + curSeg.gz)
+        : "流月:全年";
     }
     var btnToggleM = document.getElementById("btnToggleMonthLayer");
     if (btnToggleM) {
@@ -7936,9 +8506,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var secBase = document.getElementById("ctrlSecBase");
     var secStem = document.getElementById("ctrlSecStem");
     var secBranch = document.getElementById("ctrlSecBranch");
+    var secSl = document.getElementById("ctrlSecSmallLimit");
     if (secBase) secBase.classList.toggle("is-open", openBase);
     if (secStem) secStem.classList.toggle("is-open", openStem);
     if (secBranch) secBranch.classList.toggle("is-open", openBranch);
+    if (secSl) secSl.classList.toggle("is-open", openSl);
     var secTaiji = document.getElementById("ctrlSecTaiji");
     if (secTaiji) secTaiji.classList.toggle("is-open", openTaiji);
     var secMonth = document.getElementById("ctrlSecMonth");
@@ -7948,11 +8520,16 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var dStepWrap = document.getElementById("dockStepperWrap");
     var dBtnStem = document.getElementById("dockBtnStem");
     var dBtnBranch = document.getElementById("dockBtnBranch");
+    var dBtnSl = document.getElementById("dockBtnSmallLimit");
     var dBtnAll = document.getElementById("dockBtnAll");
     if (dBtnBase) dBtnBase.classList.toggle("open-base", state.topTray === "base");
     if (dStepWrap) dStepWrap.classList.toggle("open-base", state.topTray === "base");
     if (dBtnStem) dBtnStem.classList.toggle("open-stem", state.topTray === "stem");
     if (dBtnBranch) dBtnBranch.classList.toggle("open-branch", state.topTray === "branch");
+    if (dBtnSl) {
+      dBtnSl.classList.toggle("open-sl", state.topTray === "smallLimit");
+      dBtnSl.classList.toggle("has-sl", !!state.slEnabled);
+    }
     var dBtnTaiji = document.getElementById("dockBtnTaiji");
     if (dBtnTaiji) {
       dBtnTaiji.classList.toggle("open-taiji", state.topTray === "taiji");
@@ -7967,18 +8544,47 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var cBase = document.getElementById("caretBase");
     var cStem = document.getElementById("caretStem");
     var cBranch = document.getElementById("caretBranch");
+    var cSl = document.getElementById("caretSmallLimit");
     if (cBase) cBase.textContent = openBase ? "▴" : "▾";
     if (cStem) cStem.textContent = openStem ? "▴" : "▾";
     if (cBranch) cBranch.textContent = openBranch ? "▴" : "▾";
+    if (cSl) cSl.textContent = openSl ? "▴" : "▾";
     var cTaiji = document.getElementById("caretTaiji");
     if (cTaiji) cTaiji.textContent = openTaiji ? "▴" : "▾";
     var cMonth = document.getElementById("caretMonth");
     if (cMonth) cMonth.textContent = openMonth ? "▴" : "▾";
 
     if (dBtnAll) {
-      var anyOpen = (state.topTray !== "none");
       dBtnAll.classList.toggle("active", state.topTray === "all");
-      dBtnAll.textContent = state.topTray === "all" ? "收起选盘 ▴" : (anyOpen ? "全部展开 ▾" : "展开选盘 ▾");
+      dBtnAll.textContent = state.topTray === "all" ? "收起 ▴" : "展开 ▾";
+    }
+
+    // 同步方盘上方「流年盘(外界环境) ↔ 小限盘(主动心态)」一键镜像对比条
+    var slBar = document.getElementById("zwSlCompareBar");
+    if (slBar) {
+      slBar.classList.toggle("is-visible", !!state.slEnabled);
+      var btnYr = document.getElementById("btnCompareYearly");
+      var btnSl = document.getElementById("btnCompareSmallLimit");
+      var ruleNote = document.getElementById("zwSlRuleNote");
+      if (btnYr) {
+        btnYr.classList.toggle("active", state.slView !== "smallLimit");
+        var isMobBar = (typeof window !== "undefined" && window.innerWidth < 920);
+        btnYr.textContent = isMobBar
+          ? ("流年环境 · " + brPillTxt)
+          : ("流年盘(外界环境 · " + brPillTxt + ")");
+      }
+      if (btnSl) {
+        btnSl.classList.toggle("active", state.slView === "smallLimit");
+        var isMobBar2 = (typeof window !== "undefined" && window.innerWidth < 920);
+        btnSl.textContent = isMobBar2
+          ? (state.slUseManual ? ("小限心态 · " + slCtxCtrl.gz) : ("小限心态 · 虚" + slCtxCtrl.nominalAge + slCtxCtrl.gz))
+          : (state.slUseManual
+              ? ("小限盘(" + slCtxCtrl.gz + " · 主动心态)")
+              : ("小限盘(虚" + slCtxCtrl.nominalAge + "岁" + slCtxCtrl.gz + " · 主动心态)"));
+      }
+      if (ruleNote) {
+        ruleNote.style.display = (state.slEnabled && state.slView === "smallLimit") ? "flex" : "none";
+      }
     }
   }
 
@@ -7986,40 +8592,67 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var gStars = buildGridStars(state.zwIdx);
     var stemObj = STEMS[state.stemIdx];
     var sihuaMap = getStarSihuaMap(stemObj);
-    var luanB = state.liuBranch !== -1 ? ((3 - state.liuBranch + 12) % 12) : -1;
+    var slCtx = computeSmallLimitRuntime(gStars);
+    var isSlView = isSmallLimitView();
+    var luanB = (!isSlView && state.liuBranch !== -1) ? ((3 - state.liuBranch + 12) % 12) : -1;
     var xiB = luanB !== -1 ? ((luanB + 6) % 12) : -1;
-    var mCtx = computeMonthlyRuntime(gStars, stemObj);
-    if (!mCtx && state.entry === "month") state.entry = "yang";
+    var mCtx = isSlView ? null : computeMonthlyRuntime(gStars, stemObj);
+    if (!mCtx && state.entry === "month") state.entry = isSlView ? "smallLimit" : "yang";
+    if (!state.slEnabled && state.entry === "smallLimit") state.entry = "yang";
 
-    // 定位四化落宫（辅星标注“随生时/生月”）
+    var activeStemObj = isSlView ? slCtx.slStemObj : stemObj;
+    var activeSihuaMap = isSlView ? slCtx.slSihuaMap : sihuaMap;
+    function getBoardPalLabel(bIdx) {
+      return isSlView ? slCtx.cellMeta[bIdx].slPalShort : getPalLabel(bIdx);
+    }
+
+    // 定位流年四化落宫 & 当前视图四化落宫（辅星标注“随生时/生月”）
     var sihuaLoc = { "禄": -1, "权": -1, "科": -1, "忌": -1 };
     for (var bi = 0; bi < 12; bi++) {
       gStars[bi].forEach(function(s) {
         if (sihuaMap[s]) sihuaLoc[sihuaMap[s]] = bi;
       });
     }
+    var activeSihuaLoc = isSlView ? slCtx.slSihuaLoc : sihuaLoc;
     function locText(hType, starName) {
-      var loc = sihuaLoc[hType];
-      if (loc !== -1) return BRANCHES[loc] + "·" + getPalLabel(loc);
+      var loc = activeSihuaLoc[hType];
+      if (loc !== -1) return BRANCHES[loc] + "·" + getBoardPalLabel(loc);
       if (starName === "文昌" || starName === "文曲") return "随生时" + starName + "(无流曜)";
       return "随生月" + starName + "(无流曜)";
     }
 
     // 计算命宫基准（纯底图模式下以未宫作十二宫相对排布演示基准）与太极定位
-    var mingBaseB = state.liuBranch !== -1 ? state.liuBranch : 7;
+    var mingBaseB = isSlView ? slCtx.slMingBranch : (state.liuBranch !== -1 ? state.liuBranch : 7);
     var activeTjIdx = (state.entry === "taiji" && state.taijiIdx === 0) ? 4 : state.taijiIdx;
     var tjOriginB = (mingBaseB - activeTjIdx + 12) % 12;
 
     // 计算当前切入口对应的目标宫位与几何高亮
     var anchorB = -1;
-    if (state.entry === "yang") anchorB = stemObj.yangB;
-    else if (state.entry === "tuo") anchorB = stemObj.tuoB;
-    else if (state.entry === "lu") anchorB = stemObj.luB;
+    if (state.entry === "yang") anchorB = activeStemObj.yangB;
+    else if (state.entry === "tuo") anchorB = activeStemObj.tuoB;
+    else if (state.entry === "lu") anchorB = activeStemObj.luB;
     else if (state.entry === "cell") anchorB = state.tappedBranch;
 
     var focusMap = {};
     var relMap = {};
-    if (state.entry === "month" && mCtx) {
+    if (state.entry === "smallLimit" && state.slEnabled) {
+      focusMap[slCtx.slMingBranch] = "focus-sl";
+      if (slCtx.slSihuaLoc["忌"] !== -1 && slCtx.slSihuaLoc["忌"] !== slCtx.slMingBranch) {
+        relMap[slCtx.slSihuaLoc["忌"]] = { cls: "rel-opp", txt: "小忌" };
+      }
+      if (slCtx.slSihuaLoc["禄"] !== -1 && slCtx.slSihuaLoc["禄"] !== slCtx.slMingBranch && !relMap[slCtx.slSihuaLoc["禄"]]) {
+        relMap[slCtx.slSihuaLoc["禄"]] = { cls: "rel-tri", txt: "小禄" };
+      }
+      slCtx.emptySlBlocks.forEach(function(eb) {
+        if (!focusMap[eb.branch]) relMap[eb.branch] = { cls: "rel-opp", txt: eb.blockerShort + "阻" };
+      });
+      if (!focusMap[(slCtx.slMingBranch + 6) % 12] && !relMap[(slCtx.slMingBranch + 6) % 12]) {
+        relMap[(slCtx.slMingBranch + 6) % 12] = { cls: "rel-opp", txt: "小迁" };
+      }
+      if (!focusMap[ANHE[slCtx.slMingBranch]] && !relMap[ANHE[slCtx.slMingBranch]]) {
+        relMap[ANHE[slCtx.slMingBranch]] = { cls: "rel-anhe", txt: "暗合" };
+      }
+    } else if (state.entry === "month" && mCtx) {
       focusMap[mCtx.monthMingBranch] = "focus-teal";
       if (mCtx.mSihuaLoc["忌"] !== -1 && mCtx.mSihuaLoc["忌"] !== mCtx.monthMingBranch) {
         relMap[mCtx.mSihuaLoc["忌"]] = { cls: "rel-opp", txt: "月忌" };
@@ -8050,31 +8683,48 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       relMap[(anchorB + 8) % 12] = { cls: "rel-tri", txt: "三合" };
       relMap[ANHE[anchorB]] = { cls: "rel-anhe", txt: "暗合" };
     } else {
-      if (sihuaLoc["禄"] !== -1) focusMap[sihuaLoc["禄"]] = "focus-green";
-      if (sihuaLoc["权"] !== -1) focusMap[sihuaLoc["权"]] = "focus-amber";
-      if (sihuaLoc["科"] !== -1) focusMap[sihuaLoc["科"]] = "focus-blue";
-      if (sihuaLoc["忌"] !== -1) {
-        focusMap[sihuaLoc["忌"]] = "focus-red";
-        var jOpp = (sihuaLoc["忌"] + 6) % 12;
+      if (activeSihuaLoc["禄"] !== -1) focusMap[activeSihuaLoc["禄"]] = "focus-green";
+      if (activeSihuaLoc["权"] !== -1) focusMap[activeSihuaLoc["权"]] = "focus-amber";
+      if (activeSihuaLoc["科"] !== -1) focusMap[activeSihuaLoc["科"]] = "focus-blue";
+      if (activeSihuaLoc["忌"] !== -1) {
+        focusMap[activeSihuaLoc["忌"]] = "focus-red";
+        var jOpp = (activeSihuaLoc["忌"] + 6) % 12;
         if (!focusMap[jOpp]) relMap[jOpp] = { cls: "rel-opp", txt: "忌冲" };
       }
     }
 
-    // 更新切入口副标题与流月切入口显隐
-    var ySt = gStars[stemObj.yangB].length ? gStars[stemObj.yangB].map(function(x){return SHORT_STAR[x];}).join("") : "空阻";
-    var tSt = gStars[stemObj.tuoB].length ? gStars[stemObj.tuoB].map(function(x){return SHORT_STAR[x];}).join("") : "空阻";
-    var lSt = gStars[stemObj.luB].length ? gStars[stemObj.luB].map(function(x){return SHORT_STAR[x];}).join("") : "空借";
-    document.getElementById("subYang").textContent = BRANCHES[stemObj.yangB] + getPalLabel(stemObj.yangB) + "·" + ySt;
-    document.getElementById("subTuo").textContent = BRANCHES[stemObj.tuoB] + getPalLabel(stemObj.tuoB) + "·" + tSt;
-    document.getElementById("subLu").textContent = BRANCHES[stemObj.luB] + getPalLabel(stemObj.luB) + "·" + lSt;
-    document.getElementById("subSihua").textContent = stemObj.jiStar + "忌→" + stemObj.luStar + "禄";
-    document.getElementById("subCell").textContent = BRANCHES[state.tappedBranch] + "·" + getPalLabel(state.tappedBranch);
+    // 更新切入口副标题与小限/流月切入口显隐
+    var ySt = gStars[activeStemObj.yangB].length ? gStars[activeStemObj.yangB].map(function(x){return SHORT_STAR[x];}).join("") : "空阻";
+    var tSt = gStars[activeStemObj.tuoB].length ? gStars[activeStemObj.tuoB].map(function(x){return SHORT_STAR[x];}).join("") : "空阻";
+    var lSt = gStars[activeStemObj.luB].length ? gStars[activeStemObj.luB].map(function(x){return SHORT_STAR[x];}).join("") : "空借";
+    var etabYangLbl = document.querySelector('#entryTabs [data-entry="yang"] > span:first-child');
+    var etabTuoLbl = document.querySelector('#entryTabs [data-entry="tuo"] > span:first-child');
+    var etabLuLbl = document.querySelector('#entryTabs [data-entry="lu"] > span:first-child');
+    var etabShLbl = document.querySelector('#entryTabs [data-entry="sihua"] > span:first-child');
+    if (etabYangLbl) etabYangLbl.textContent = isSlView ? "小羊切入" : "擎羊切入";
+    if (etabTuoLbl) etabTuoLbl.textContent = isSlView ? "小陀切入" : "陀罗切入";
+    if (etabLuLbl) etabLuLbl.textContent = isSlView ? "小禄存切入" : "禄存切入";
+    if (etabShLbl) etabShLbl.textContent = isSlView ? "小限四化" : "四化链切入";
+    document.getElementById("subYang").textContent = BRANCHES[activeStemObj.yangB] + getBoardPalLabel(activeStemObj.yangB) + "·" + ySt;
+    document.getElementById("subTuo").textContent = BRANCHES[activeStemObj.tuoB] + getBoardPalLabel(activeStemObj.tuoB) + "·" + tSt;
+    document.getElementById("subLu").textContent = BRANCHES[activeStemObj.luB] + getBoardPalLabel(activeStemObj.luB) + "·" + lSt;
+    document.getElementById("subSihua").textContent = activeStemObj.jiStar + "忌→" + activeStemObj.luStar + "禄";
+    document.getElementById("subCell").textContent = BRANCHES[state.tappedBranch] + "·" + getBoardPalLabel(state.tappedBranch);
     var elSubTj = document.getElementById("subTaiji");
     if (elSubTj) elSubTj.textContent = state.taijiIdx > 0 ? (PAL_NAMES[state.taijiIdx] + "视角") : (state.entry === "taiji" ? "财帛视角" : "换视角看12宫");
     var elTabsWrap = document.getElementById("entryTabs");
     var elEtabMonth = document.getElementById("etabMonth");
     var elSubMonth = document.getElementById("subMonth");
-    if (elTabsWrap) elTabsWrap.classList.toggle("has-month-tab", !!mCtx);
+    var elEtabSl = document.getElementById("etabSmallLimit");
+    var elSubSl = document.getElementById("subSmallLimit");
+    if (elTabsWrap) {
+      elTabsWrap.classList.toggle("has-month-tab", !!mCtx);
+      elTabsWrap.classList.toggle("has-sl-tab", !!state.slEnabled);
+    }
+    if (elEtabSl) elEtabSl.classList.toggle("is-hidden", !state.slEnabled);
+    if (elSubSl) {
+      elSubSl.textContent = state.slUseManual ? (slCtx.gz + "·心态") : ("虚" + slCtx.nominalAge + "·" + slCtx.gz);
+    }
     if (elEtabMonth) elEtabMonth.classList.toggle("is-hidden", !mCtx);
     if (elSubMonth) {
       elSubMonth.textContent = mCtx ? (mCtx.monthShort + "·" + mCtx.activeSeg.gz) : "未开启";
@@ -8086,19 +8736,23 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
 
     // 渲染 4x4 方盘
-    var filmLabel = state.liuBranch === -1
-      ? (stemObj.name + "干投射（纯底图）")
-      : (stemObj.name + BRANCHES[state.liuBranch] + "流年盘");
-    var focusHeadline = (state.entry === "month" && mCtx)
-      ? ("流月：" + mCtx.monthFull + " · " + mCtx.activeSeg.gz + "干（月命在" + BRANCHES[mCtx.monthMingBranch] + "宫）")
-      : (state.entry === "taiji"
-          ? ("立太极：以【" + BRANCHES[tjOriginB] + "宫·" + PAL_NAMES[activeTjIdx] + "】作临时命宫看12宫")
-          : (anchorB !== -1
-              ? ("切入口：" + BRANCHES[anchorB] + "宫" + getPalLabel(anchorB) + "（" + formatPalStars(gStars, anchorB, stemObj, sihuaMap).key + "）")
-              : ("切入口：" + stemObj.name + "干四化全链（起忌终禄）")));
+    var filmLabel = isSlView
+      ? ((state.slUseManual ? "小限盘 · " : ("虚" + slCtx.nominalAge + "岁小限 · ")) + slCtx.gz + "(" + slCtx.slStemObj.name + "干)")
+      : (state.liuBranch === -1
+          ? (stemObj.name + "干投射（纯底图）")
+          : (stemObj.name + BRANCHES[state.liuBranch] + "流年盘"));
+    var focusHeadline = isSlView && state.entry === "smallLimit"
+      ? ("小限心态：小命在" + slCtx.gz + "（" + (formatPalStars(gStars, slCtx.slMingBranch, slCtx.slStemObj, slCtx.slSihuaMap).key) + "）↔ 对照" + (state.liuBranch === -1 ? (stemObj.name + "干底图") : (stemObj.name + BRANCHES[state.liuBranch] + "流年")))
+      : ((state.entry === "month" && mCtx)
+          ? ("流月：" + mCtx.monthFull + " · " + mCtx.activeSeg.gz + "干（月命在" + BRANCHES[mCtx.monthMingBranch] + "宫）")
+          : (state.entry === "taiji"
+              ? ("立太极：以【" + BRANCHES[tjOriginB] + "宫·" + PAL_NAMES[activeTjIdx] + "】作临时命宫看12宫")
+              : (anchorB !== -1
+                  ? ("切入口：" + BRANCHES[anchorB] + "宫" + getBoardPalLabel(anchorB) + "（" + formatPalStars(gStars, anchorB, activeStemObj, activeSihuaMap).key + "）")
+                  : ("切入口：" + activeStemObj.name + "干" + (isSlView ? "小限" : "") + "四化全链（起忌终禄）"))));
 
     var centerMonthHtml = "";
-    if (mCtx) {
+    if (mCtx && !isSlView) {
       var mAlerts = [];
       if (mCtx.sameStemAsYear) mAlerts.push("同流年干倍增");
       if (mCtx.emptyMonthBlocks.some(function(x){ return !x.alreadyYearBlocked; })) mAlerts.push("空宫月煞阻断");
@@ -8116,6 +8770,23 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         '</div>' +
       '</div>';
     }
+    var centerSlHtml = "";
+    if (state.slEnabled) {
+      if (isSlView) {
+        centerSlHtml = '<div class="zw-c-sl-box">' +
+          '<span>平行检验：当前仅显<strong>小限筹码</strong>（无鸾喜·不混流年）</span>' +
+          '<button type="button" class="zw-c-sl-switch" data-center-slview="yearly">切回流年环境 ⇄</button>' +
+        '</div>';
+      } else {
+        centerSlHtml = '<div class="zw-c-sl-box">' +
+          '<span>平行小限：<strong>' + (state.slUseManual ? slCtx.gz : ("虚" + slCtx.nominalAge + "岁·" + slCtx.gz)) + '</strong>（' + slCtx.slStemObj.name + '干心态镜）</span>' +
+          '<button type="button" class="zw-c-sl-switch" data-center-slview="smallLimit">切小限心态 ⇄</button>' +
+        '</div>';
+      }
+    }
+
+    var boardEl = document.getElementById("zwBoard");
+    if (boardEl) boardEl.classList.toggle("is-sl-board", isSlView);
 
     var boardHtml = "";
     BOARD_ORDER.forEach(function(item) {
@@ -8124,20 +8795,21 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           '<div>' +
             '<div class="zw-c-top">' +
               '<span class="zw-c-name">紫微在' + BRANCHES[state.zwIdx] + '底图</span>' +
-              '<span class="zw-c-film">' + filmLabel + '</span>' +
+              '<span class="zw-c-film" style="' + (isSlView ? 'color:var(--zw-sl)' : '') + '">' + filmLabel + '</span>' +
             '</div>' +
             '<div class="zw-c-mid">' +
-              '<span style="color:var(--zw-ink-muted)">' + stemObj.name + '干神煞：' +
-                BRANCHES[stemObj.luB] + '禄 · ' + BRANCHES[stemObj.yangB] + '羊 · ' + BRANCHES[stemObj.tuoB] + '陀</span>' +
-              '<div class="zw-c-focus-val" style="color:' + (state.entry === "month" ? 'var(--zw-teal)' : 'var(--zw-red)') + '">' + focusHeadline + '</div>' +
+              '<span style="color:var(--zw-ink-muted)">' + activeStemObj.name + '干' + (isSlView ? '小限神煞：' : '神煞：') +
+                BRANCHES[activeStemObj.luB] + (isSlView ? '小禄' : '禄') + ' · ' + BRANCHES[activeStemObj.yangB] + (isSlView ? '小羊' : '羊') + ' · ' + BRANCHES[activeStemObj.tuoB] + (isSlView ? '小陀' : '陀') + '</span>' +
+              '<div class="zw-c-focus-val" style="color:' + (isSlView ? 'var(--zw-sl)' : (state.entry === "month" ? 'var(--zw-teal)' : 'var(--zw-red)')) + '">' + focusHeadline + '</div>' +
             '</div>' +
             '<div class="zw-c-sihua">' +
-              '<span><strong style="color:var(--zw-green)">' + stemObj.luStar + '禄</strong>→' + locText("禄", stemObj.luStar) + '</span>' +
-              '<span><strong style="color:var(--zw-amber)">' + stemObj.quanStar + '权</strong>→' + locText("权", stemObj.quanStar) + '</span>' +
-              '<span><strong style="color:var(--zw-blue)">' + stemObj.keStar + '科</strong>→' + locText("科", stemObj.keStar) + '</span>' +
-              '<span><strong style="color:var(--zw-red)">' + stemObj.jiStar + '忌</strong>→' + locText("忌", stemObj.jiStar) + '</span>' +
+              '<span><strong style="color:var(--zw-green)">' + (isSlView ? '小' : '') + activeStemObj.luStar + '禄</strong>→' + locText("禄", activeStemObj.luStar) + '</span>' +
+              '<span><strong style="color:var(--zw-amber)">' + (isSlView ? '小' : '') + activeStemObj.quanStar + '权</strong>→' + locText("权", activeStemObj.quanStar) + '</span>' +
+              '<span><strong style="color:var(--zw-blue)">' + (isSlView ? '小' : '') + activeStemObj.keStar + '科</strong>→' + locText("科", activeStemObj.keStar) + '</span>' +
+              '<span><strong style="color:var(--zw-red)">' + (isSlView ? '小' : '') + activeStemObj.jiStar + '忌</strong>→' + locText("忌", activeStemObj.jiStar) + '</span>' +
             '</div>' +
             centerMonthHtml +
+            centerSlHtml +
           '</div>' +
           '<div class="zw-c-foot">' +
             '<span>' +
@@ -8158,9 +8830,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       if (focusMap[bIdx]) cls.push(focusMap[bIdx]);
       else if (relMap[bIdx]) cls.push(relMap[bIdx].cls);
 
-      var pLbl = getPalLabel(bIdx);
-      var isMing = (state.liuBranch !== -1 && bIdx === state.liuBranch);
+      var pLbl = getBoardPalLabel(bIdx);
+      var isMing = isSlView ? (bIdx === slCtx.slMingBranch) : (state.liuBranch !== -1 && bIdx === state.liuBranch);
       var cm = mCtx ? mCtx.cellMeta[bIdx] : null;
+      var slCm = slCtx.cellMeta[bIdx];
 
       var row2 = "";
       if (stars.length > 0) {
@@ -8169,62 +8842,85 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           return '<span class="zw-star-item">' + s + (b ? '<sub class="zw-star-b">' + b + '</sub>' : '') + '</span>';
         }).join("") + '</div>';
       } else {
-        var isYearBlk = (bIdx === stemObj.yangB || bIdx === stemObj.tuoB);
-        var isMonthBlk = !!(cm && cm.emptyBlockedByMonth);
         var oppS = oppStars.length === 2 ? (SHORT_STAR[oppStars[0]] + SHORT_STAR[oppStars[1]]) : oppStars.join("");
-        if (isYearBlk && isMonthBlk) {
-          row2 = '<span class="zw-empty-line blocked">空·双煞阻断</span>';
-        } else if (isMonthBlk) {
-          row2 = '<span class="zw-empty-line blocked">空·' + (cm.monthYang ? '月羊阻断' : '月陀阻断') + '</span>';
-        } else if (isYearBlk) {
-          row2 = '<span class="zw-empty-line blocked">空·禁借' + oppS + '</span>';
+        if (isSlView) {
+          if (slCm.blockedBySl) {
+            row2 = '<span class="zw-empty-line blocked">空·' + (slCm.slYang ? '小羊阻断' : '小陀阻断') + '</span>';
+          } else {
+            row2 = '<span class="zw-empty-line">空·借' + oppS + '</span>';
+          }
         } else {
-          row2 = '<span class="zw-empty-line">空·借' + oppS + '</span>';
+          var isYearBlk = (bIdx === stemObj.yangB || bIdx === stemObj.tuoB);
+          var isMonthBlk = !!(cm && cm.emptyBlockedByMonth);
+          if (isYearBlk && isMonthBlk) {
+            row2 = '<span class="zw-empty-line blocked">空·双煞阻断</span>';
+          } else if (isMonthBlk) {
+            row2 = '<span class="zw-empty-line blocked">空·' + (cm.monthYang ? '月羊阻断' : '月陀阻断') + '</span>';
+          } else if (isYearBlk) {
+            row2 = '<span class="zw-empty-line blocked">空·禁借' + oppS + '</span>';
+          } else {
+            row2 = '<span class="zw-empty-line">空·借' + oppS + '</span>';
+          }
         }
       }
 
       var chips = "";
-      stars.forEach(function(s) {
-        var h = sihuaMap[s];
-        var mh = mCtx ? mCtx.mSihuaMap[s] : null;
-        var sShort = SHORT_STAR[s] || s[0];
-        if (h && mh && h === mh && h === "忌") {
-          chips += '<span class="zw-chip zw-chip-dbl-red">双' + sShort + '忌</span>';
-        } else if (h && mh && h === mh && h === "禄") {
-          chips += '<span class="zw-chip zw-chip-dbl-green">双' + sShort + '禄</span>';
-        } else {
-          if (h === "禄") chips += '<span class="zw-chip zw-chip-lu">' + sShort + '禄</span>';
-          if (h === "权") chips += '<span class="zw-chip zw-chip-quan">' + sShort + '权</span>';
-          if (h === "科") chips += '<span class="zw-chip zw-chip-ke">' + sShort + '科</span>';
-          if (h === "忌") chips += '<span class="zw-chip zw-chip-ji">' + sShort + '忌</span>';
-          if (mh === "忌") chips += '<span class="zw-chip zw-chip-m-ji">月' + sShort + '忌</span>';
-          else if (mh) chips += '<span class="zw-chip zw-chip-m-hua">月' + sShort + mh + '</span>';
-        }
-      });
+      if (isSlView) {
+        // 小限平行视图：严格只放小限四化与小限禄羊陀，绝不混入流年四化/禄羊陀/红鸾天喜/流月
+        stars.forEach(function(s) {
+          var sh = slCtx.slSihuaMap[s];
+          var sShort = SHORT_STAR[s] || s[0];
+          if (sh === "禄") chips += '<span class="zw-chip zw-chip-sl-lu">小' + sShort + '禄</span>';
+          if (sh === "权") chips += '<span class="zw-chip zw-chip-sl-quan">小' + sShort + '权</span>';
+          if (sh === "科") chips += '<span class="zw-chip zw-chip-sl-ke">小' + sShort + '科</span>';
+          if (sh === "忌") chips += '<span class="zw-chip zw-chip-sl-ji">小' + sShort + '忌</span>';
+        });
+        if (slCm.slYang) chips += '<span class="zw-chip zw-chip-sl-yang">小羊</span>';
+        if (slCm.slLu) chips += '<span class="zw-chip zw-chip-sl-lu">小禄存</span>';
+        if (slCm.slTuo) chips += '<span class="zw-chip zw-chip-sl-tuo">小陀</span>';
+      } else {
+        stars.forEach(function(s) {
+          var h = sihuaMap[s];
+          var mh = mCtx ? mCtx.mSihuaMap[s] : null;
+          var sShort = SHORT_STAR[s] || s[0];
+          if (h && mh && h === mh && h === "忌") {
+            chips += '<span class="zw-chip zw-chip-dbl-red">双' + sShort + '忌</span>';
+          } else if (h && mh && h === mh && h === "禄") {
+            chips += '<span class="zw-chip zw-chip-dbl-green">双' + sShort + '禄</span>';
+          } else {
+            if (h === "禄") chips += '<span class="zw-chip zw-chip-lu">' + sShort + '禄</span>';
+            if (h === "权") chips += '<span class="zw-chip zw-chip-quan">' + sShort + '权</span>';
+            if (h === "科") chips += '<span class="zw-chip zw-chip-ke">' + sShort + '科</span>';
+            if (h === "忌") chips += '<span class="zw-chip zw-chip-ji">' + sShort + '忌</span>';
+            if (mh === "忌") chips += '<span class="zw-chip zw-chip-m-ji">月' + sShort + '忌</span>';
+            else if (mh) chips += '<span class="zw-chip zw-chip-m-hua">月' + sShort + mh + '</span>';
+          }
+        });
 
-      if (cm && cm.dblYang) {
-        chips += '<span class="zw-chip zw-chip-dbl-red">双羊</span>';
-      } else {
-        if (bIdx === stemObj.yangB) chips += '<span class="zw-chip zw-chip-yang">擎羊</span>';
-        if (cm && cm.monthYang) chips += '<span class="zw-chip zw-chip-m-yang">月羊</span>';
+        if (cm && cm.dblYang) {
+          chips += '<span class="zw-chip zw-chip-dbl-red">双羊</span>';
+        } else {
+          if (bIdx === stemObj.yangB) chips += '<span class="zw-chip zw-chip-yang">擎羊</span>';
+          if (cm && cm.monthYang) chips += '<span class="zw-chip zw-chip-m-yang">月羊</span>';
+        }
+        if (cm && cm.dblLuCun) {
+          chips += '<span class="zw-chip zw-chip-dbl-green">双禄存</span>';
+        } else {
+          if (bIdx === stemObj.luB) chips += '<span class="zw-chip zw-chip-lu">禄存</span>';
+          if (cm && cm.monthLu) chips += '<span class="zw-chip zw-chip-m-lu">月禄存</span>';
+        }
+        if (cm && cm.dblTuo) {
+          chips += '<span class="zw-chip zw-chip-dbl-amber">双陀</span>';
+        } else {
+          if (bIdx === stemObj.tuoB) chips += '<span class="zw-chip zw-chip-tuo">陀罗</span>';
+          if (cm && cm.monthTuo) chips += '<span class="zw-chip zw-chip-m-tuo">月陀</span>';
+        }
+        if (cm && cm.isThreeSha) {
+          chips += '<span class="zw-chip zw-chip-dbl-red">三煞</span>';
+        }
+        if (bIdx === luanB) { chips += '<span class="zw-chip zw-chip-luan">红鸾</span>'; }
+        if (bIdx === xiB) { chips += '<span class="zw-chip zw-chip-luan">天喜</span>'; }
       }
-      if (cm && cm.dblLuCun) {
-        chips += '<span class="zw-chip zw-chip-dbl-green">双禄存</span>';
-      } else {
-        if (bIdx === stemObj.luB) chips += '<span class="zw-chip zw-chip-lu">禄存</span>';
-        if (cm && cm.monthLu) chips += '<span class="zw-chip zw-chip-m-lu">月禄存</span>';
-      }
-      if (cm && cm.dblTuo) {
-        chips += '<span class="zw-chip zw-chip-dbl-amber">双陀</span>';
-      } else {
-        if (bIdx === stemObj.tuoB) chips += '<span class="zw-chip zw-chip-tuo">陀罗</span>';
-        if (cm && cm.monthTuo) chips += '<span class="zw-chip zw-chip-m-tuo">月陀</span>';
-      }
-      if (cm && cm.isThreeSha) {
-        chips += '<span class="zw-chip zw-chip-dbl-red">三煞</span>';
-      }
-      if (bIdx === luanB) { chips += '<span class="zw-chip zw-chip-luan">红鸾</span>'; }
-      if (bIdx === xiB) { chips += '<span class="zw-chip zw-chip-luan">天喜</span>'; }
       if (relMap[bIdx]) {
         chips += '<span class="zw-rel-tag">' + relMap[bIdx].txt + '</span>';
       }
@@ -8238,7 +8934,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       }
 
       var ymRowHtml = "";
-      if (cm) {
+      if (cm && !isSlView) {
         var isMMing = (bIdx === mCtx.monthMingBranch);
         var jkChip = "";
         if (state.simJieKong === bIdx) {
@@ -8250,7 +8946,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
       boardHtml += '<div class="' + cls.join(" ") + '" data-branch="' + bIdx + '">' +
         '<div class="zw-cell-row1">' +
-          '<span class="zw-pal-name' + (isMing ? ' is-ming' : '') + '">' + pLbl + '</span>' +
+          '<span class="zw-pal-name' + (isMing ? (isSlView ? ' is-sl-ming' : ' is-ming') : '') + '">' + pLbl + '</span>' +
           '<span class="zw-branch-wx">' + BRANCHES[bIdx] + '·' + BRANCH_WX[bIdx] + '</span>' +
         '</div>' +
         ymRowHtml +
@@ -8394,8 +9090,187 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
     // 组装全文
     var artHtml = "";
-    var isDingWeiBespoke = (state.stemIdx === 3 && state.liuBranch === 7 && (state.entry === "yang" || state.entry === "tuo" || state.entry === "lu" || state.entry === "sihua"));
-    if (state.entry === "month" && mCtx) {
+    var isDingWeiBespoke = (!isSlView && state.stemIdx === 3 && state.liuBranch === 7 && (state.entry === "yang" || state.entry === "tuo" || state.entry === "lu" || state.entry === "sihua"));
+    if (state.entry === "smallLimit" && state.slEnabled) {
+      var slSt = slCtx.slStemObj;
+      var slMingB = slCtx.slMingBranch;
+      var slMingInfo = formatPalStars(gStars, slMingB, slSt, slCtx.slSihuaMap);
+      var slOppB = (slMingB + 6) % 12;
+      var slOppInfo = formatPalStars(gStars, slOppB, slSt, slCtx.slSihuaMap);
+      var slJiB = slCtx.slSihuaLoc["忌"];
+      var slLuB = slCtx.slSihuaLoc["禄"];
+      var slQuanB = slCtx.slSihuaLoc["权"];
+      var slKeB = slCtx.slSihuaLoc["科"];
+      var yrMingB = state.liuBranch;
+      var yrJiB = sihuaLoc["忌"];
+      var yrLuB = sihuaLoc["禄"];
+
+      // 环境(流年) vs 心态(小限) 命宫关系判定
+      var mingCrossNote = "";
+      if (yrMingB === -1) {
+        mingCrossNote = "当前流年设在「纯底图」，先以「" + stemObj.name + "干」为外界气场底色，对照小限「" + slCtx.gz + "（" + slSt.name + "干）」的个人主动心态；选定具体流年地支后，即可立刻核查流年命宫与小限命宫是否重叠或对冲。";
+      } else if (yrMingB === slMingB) {
+        mingCrossNote = "流年命宫与小限命宫恰好落在同一个【" + BRANCHES[slMingB] + "宫】！代表外界大环境推着你走的方向，和你自己心里最想干的事完全拧成一股绳，行动力和体感都最直接。";
+      } else if ((yrMingB + 6) % 12 === slMingB) {
+        mingCrossNote = "流年命宫（" + BRANCHES[yrMingB] + "宫）与小限命宫（" + BRANCHES[slMingB] + "宫）刚好正对面相照！外界推着你走的方向，和你自己心里的念头形成一进一退的拉扯感，切忌赌气硬逆大势，宜借对宫互补。";
+      } else if ((yrMingB + 4) % 12 === slMingB || (yrMingB + 8) % 12 === slMingB) {
+        mingCrossNote = "流年命宫（" + BRANCHES[yrMingB] + "宫）与小限命宫（" + BRANCHES[slMingB] + "宫）构成三合呼应！外界给的舞台资源和你自己主动想发力的方向顺路配合，借力使力最省劲。";
+      } else if (ANHE[yrMingB] === slMingB) {
+        mingCrossNote = "流年命宫（" + BRANCHES[yrMingB] + "宫）与小限命宫（" + BRANCHES[slMingB] + "宫）构成六合暗合！明面上在应付流年环境，私底下心里一直悄悄盘算小限这一格的事，明暗两条线互相牵引。";
+      } else {
+        mingCrossNote = "外界环境主舞台在" + plainPalHuman(yrMingB) + "，你自己内心主动想折腾的重心在" + BRANCHES[slMingB] + "宫（叠流年" + getPalLabel(slMingB) + "）；两张盘平行分轨，既要顺应外界节奏，也别忽略自己心底真实想推进的事。";
+      }
+
+      // 判定流年 vs 小限的空宫阻断与吉凶配合
+      var yrEmptyBlocks = [];
+      if (gStars[stemObj.yangB].length === 0) yrEmptyBlocks.push(BRANCHES[stemObj.yangB] + "宫空宫踩流年擎羊阻断借星");
+      if (gStars[stemObj.tuoB].length === 0) yrEmptyBlocks.push(BRANCHES[stemObj.tuoB] + "宫空宫踩流年陀罗阻断借星");
+      var slSameLuCunWarn = (slSt.luB === stemObj.luB)
+        ? ("特别提醒：小限禄存与流年禄存恰好都落在" + BRANCHES[slSt.luB] + "宫，但按三合规矩，两张盘各自独立检验，绝不可把流年禄存和小限禄存混叠在一起当双禄计算。")
+        : ("流年禄存在" + BRANCHES[stemObj.luB] + "宫、小限禄存在" + BRANCHES[slSt.luB] + "宫，按三合规矩两张盘分开独立看，绝不混叠算双禄。");
+
+      var slHeadline = (slCtx.useManual ? ("小限命宫在" + slCtx.gz) : ("虚" + slCtx.nominalAge + "岁小限落" + slCtx.gz + "宫")) +
+        "（" + slSt.name + "干主导个人主动心态）：" + slSt.chain.replace(/→/g, "，接着");
+      var slFeelLine = (slCtx.useManual ? "手选小限命宫 " : (slCtx.triad.label + "生肖起" + slCtx.triad.startName + "，按" + slCtx.direction + "排至虚" + slCtx.nominalAge + "岁落 ")) +
+        slCtx.gz + "宫（" + (slMingInfo.isEmpty ? (slMingInfo.isBlocked ? "空宫坐小限煞曜阻断借星" : ("空宫借对宫" + slOppInfo.key)) : ("坐星：" + slMingInfo.key)) + "），" +
+        "小限宫干走" + slSt.name + "干，小禄存在" + BRANCHES[slSt.luB] + "宫、小擎羊在" + BRANCHES[slSt.yangB] + "宫、小陀罗在" + BRANCHES[slSt.tuoB] + "宫（无红鸾天喜、无流昌曲）。";
+      var slTroubleLine = "心里最容易放不下、自己跟自己较劲的卡点在" +
+        (slJiB !== -1 ? (plainSlPalHuman(slJiB, slCtx) + "的" + slSt.jiStar + "化忌") : ("本命位" + slSt.jiStar + "化忌")) +
+        (slCtx.emptySlBlocks.length
+          ? ("；同时" + slCtx.emptySlBlocks.map(function(eb){ return BRANCHES[eb.branch] + "宫（" + eb.slPalFull + "）空宫踩入" + eb.blocker + "，当场焊死借星门"; }).join("、"))
+          : ("；同时留意" + plainSlPalHuman(slSt.yangB, slCtx) + "行动偏急、" + plainSlPalHuman(slSt.tuoB, slCtx) + "心里慢磨反复")) + "。";
+      var slSolveLine = "顺着自己最舒服的出口去发力：" +
+        (slKeB !== -1 ? ("在" + plainSlPalHuman(slKeB, slCtx) + "靠" + slSt.keStar + "化科立口碑与体面方案") : ("借" + slSt.keStar + "化科立规矩")) +
+        "，在" + (slLuB !== -1 ? (plainSlPalHuman(slLuB, slCtx) + "接住" + slSt.luStar + "化禄") : ("本命位接住" + slSt.luStar + "化禄")) +
+        "，再与" + (yrMingB === -1 ? (stemObj.name + "干") : (stemObj.name + BRANCHES[yrMingB] + "流年")) + "大环境核对节奏后再落子。";
+
+      // 步骤 01：小限起盘定位与命宫心态底色
+      var slStep1Rows = [
+        renderKvRow("k-sl", "起盘与顺逆", slCtx.useManual ? ("手选 " + slCtx.gz) : (slCtx.triad.label + " · " + slCtx.direction), [
+          { src: "生肖三合定1虚岁", txt: slCtx.triad.label + "（" + slCtx.triad.zodiac + "）统一从" + slCtx.triad.startName + "宫起 1 虚岁；小限不分阴阳年干，男命一律顺时针、女命一律逆时针排至目标虚岁。" },
+          { src: "五虎遁定宫干", txt: "生年天干为" + slCtx.birthStemName + "干（寅宫起" + STEMS[((slCtx.birthStemIdx % 5) * 2 + 2) % 10].name + "），顺推至" + BRANCHES[slMingB] + "宫得出小限命宫干支【" + slCtx.gz + "】，逆时针排小限十二宫。" }
+        ]),
+        renderKvRow("k-star", "小限命宫坐星", BRANCHES[slMingB] + "宫 · 小限命宫", [
+          { src: "本宫星曜与五行", txt: BRANCH_TERRAIN[slMingB] + "；本宫" + slMingInfo.fullText },
+          { src: "对宫小限迁移", txt: "对宫" + BRANCHES[slOppB] + "宫坐 " + slOppInfo.fullText + "，映照你对外界期待的内心投影。" }
+        ])
+      ];
+      if (slCtx.emptySlBlocks.length > 0) {
+        slStep1Rows.push(renderKvRow("k-red", "空宫小煞阻断", "当场禁借对宫主星", slCtx.emptySlBlocks.map(function(eb) {
+          return {
+            src: "三合空宫阻断铁律",
+            txt: BRANCHES[eb.branch] + "宫（" + eb.slPalFull + "）为空宫，被" + slSt.name + "干" + eb.blocker + "踩入，借星大门当场焊死，无法借入对宫「" + eb.oppStars.join(" + ") + "」，在这一块心里更容易一时没底或急躁。"
+          };
+        })));
+      }
+      var slStep1Verdict = "流年看外头环境怎么推你，小限看你自己脑子里今年最想主动干什么。" +
+        (slMingInfo.isEmpty
+          ? (slMingInfo.isBlocked ? "今年小限命宫落入空宫且踩小限煞曜，最怕自己心里发虚而仓促拍板。" : ("今年小限命宫为空宫可借对宫「" + slOppInfo.key + "」，心态跟着外部机会和身边参照物走。"))
+          : ("今年小限命宫坐「" + slMingInfo.key + "」，" + (STAR_DNA[slMingInfo.key] || "按该星系脾气主导你的主观发力方向")));
+      var slStep1Html = '<div class="zw-kv-table">' +
+        wrapCollapsibleIng("ing_s1", slStep1Rows.length, slStep1Rows.join("")) +
+        renderVerdictRow("合起来看", "今年主观心态定调", slStep1Verdict, "v-sl", "s1") +
+      '</div>';
+
+      // 步骤 02：小限宫干四化与小限禄羊陀
+      function fmtSlLocDesc(bLoc, starName, huaName) {
+        if (bLoc === -1) return "属辅星四化（小限无流昌曲左右），按个人本命生时或生月落宫感应小限" + starName + "化" + huaName;
+        var oppB = (bLoc + 6) % 12;
+        var flv = (SIHUA_FLAVOR[starName + "化" + huaName] && SIHUA_FLAVOR[starName + "化" + huaName][0]) ? SIHUA_FLAVOR[starName + "化" + huaName][0].txt : "";
+        var extra = huaName === "忌" ? ("，并把这股心理执念正面冲向对面的" + plainSlPalHuman(oppB, slCtx)) : "";
+        return "落在" + plainSlPalHuman(bLoc, slCtx) + "（叠流年" + getPalLabel(bLoc) + "）：" + flv + extra;
+      }
+      var slStep2Rows = [
+        renderKvRow("k-red", "小限" + slSt.jiStar + "化忌", slSt.name + "干 · 心病执念", [{ src: "起于忌 · 最放不下处", txt: fmtSlLocDesc(slJiB, slSt.jiStar, "忌") }]),
+        renderKvRow("k-amber", "小限" + slSt.quanStar + "化权", slSt.name + "干 · 主动发力", [{ src: "化权 · 最想掌控处", txt: fmtSlLocDesc(slQuanB, slSt.quanStar, "权") }]),
+        renderKvRow("k-star", "小限" + slSt.keStar + "化科", slSt.name + "干 · 体面解扣", [{ src: "化科 · 最重口碑处", txt: fmtSlLocDesc(slKeB, slSt.keStar, "科") }]),
+        renderKvRow("k-green", "小限" + slSt.luStar + "化禄", slSt.name + "干 · 心理回补", [{ src: "终于禄 · 顺心甜头处", txt: fmtSlLocDesc(slLuB, slSt.luStar, "禄") }]),
+        renderKvRow("k-sl", "小限禄存与羊陀", slSt.name + "干三筹码 · 无鸾喜", [
+          { src: "小限禄存", txt: "落在" + plainSlPalHuman(slSt.luB, slCtx) + "（前格小羊、后格小陀夹守，代表你主观上最舍得守住的资源）" },
+          { src: "小限擎羊", txt: "落在" + plainSlPalHuman(slSt.yangB, slCtx) + "（最容易自己按捺不住想快刀动手、硬顶冲锋的领域）" },
+          { src: "小限陀罗", txt: "落在" + plainSlPalHuman(slSt.tuoB, slCtx) + "（心里最容易反复纠结、放不下又拖着慢磨的领域）" }
+        ])
+      ];
+      var slStep2Verdict = "小限动态筹码严格只看「小限宫干四化」与「小限禄存、小擎羊、小陀罗」，没有小限红鸾天喜、没有流昌曲魁钺。看懂这四颗四化，就知道今年你心里的焦虑源在" + slSt.jiStar + "化忌，最后想靠" + slSt.luStar + "化禄把踏实感补回来。";
+      var slStep2Html = '<div class="zw-kv-table">' +
+        wrapCollapsibleIng("ing_s2", slStep2Rows.length, slStep2Rows.join("")) +
+        renderVerdictRow("合起来看", "小限四化与神煞", slStep2Verdict, "v-blue", "sh4") +
+      '</div>';
+
+      // 步骤 03：流年外界环境 ↔ 小限主动心态 平行交叉检验
+      var jiCompareTxt = "外界流年（" + stemObj.name + "干）化忌在" +
+        (yrJiB !== -1 ? plainPalHuman(yrJiB) : ("本命" + stemObj.jiStar + "位")) + "（" + stemObj.jiStar + "化忌），代表外头环境给你的客观压力；" +
+        "自身小限（" + slSt.name + "干）化忌在" + (slJiB !== -1 ? plainSlPalHuman(slJiB, slCtx) : ("本命" + slSt.jiStar + "位")) + "（" + slSt.jiStar + "化忌），代表你自己心里最放不下的焦虑点。" +
+        (yrJiB !== -1 && slJiB !== -1 && yrJiB === slJiB ? "【两盘化忌恰好落在同一宫】：外界压力和内心执念盯上同一件事，这块是今年最需冷静降温的头号焦点。" : "两盘化忌落在不同宫位，说明外头的客观难题和你心里的操心点并不是同一件事，切忌把心里的烦躁错撒到外界项目上。");
+      var luCompareTxt = "外界流年（" + stemObj.name + "干）化禄在" +
+        (yrLuB !== -1 ? plainPalHuman(yrLuB) : ("本命" + stemObj.luStar + "位")) + "（" + stemObj.luStar + "化禄），是今年市场愿意给你送钱送顺路的地方；" +
+        "自身小限（" + slSt.name + "干）化禄在" + (slLuB !== -1 ? plainSlPalHuman(slLuB, slCtx) : ("本命" + slSt.luStar + "位")) + "（" + slSt.luStar + "化禄），是你自己心里最乐意投入热情的地方。";
+
+      var slStep3Rows = [
+        renderKvRow("k-sl", "双盘命宫对照", "环境舞台 ↔ 主观重心", [{ src: "流年命宫 vs 小限命宫", txt: mingCrossNote }]),
+        renderKvRow("k-red", "双盘四化对照", "外界压力 ↔ 内心执念", [
+          { src: "化忌双镜检验", txt: jiCompareTxt },
+          { src: "化禄双镜检验", txt: luCompareTxt }
+        ]),
+        renderKvRow("k-amber", "不混叠防错核查", "严禁流年小限混算", [
+          { src: "禄存羊陀分盘独立", txt: slSameLuCunWarn },
+          { src: "空宫阻断分别核验", txt: "流年侧：" + (yrEmptyBlocks.length ? yrEmptyBlocks.join("；") : "未踩空宫") + " ｜ 小限侧：" + (slCtx.emptySlBlocks.length ? slCtx.emptySlBlocks.map(function(e){ return BRANCHES[e.branch] + "宫空宫踩" + e.blocker + "阻断借星"; }).join("；") : "未踩空宫") + "。" }
+        ]),
+        renderKvRow("k-green", "四种交叉组合口诀", "流年好坏 × 小限好坏", [
+          { src: "流年好 + 小限好", txt: "外头顺风、心里也敢冲，最适合顺水推舟把计划干成。" },
+          { src: "流年好 + 小限卡", txt: "外头其实有机会，纯属自己心里想太多、纠结内耗或瞎折腾，稳住心态就能赢。" },
+          { src: "流年紧 + 小限稳", txt: "外头环境压力大，但自己心里稳得住有条理，适合低头练内功、靠制度熬出头。" },
+          { src: "流年紧 + 小限急", txt: "外头有风浪、心里又憋不住想硬冲，最防冲动辞职、乱签合同或情绪化大投资，务必双向踩刹车。" }
+        ])
+      ];
+      var slStep3Html = '<div class="zw-kv-table">' + slStep3Rows.join("") + '</div>';
+
+      // 步骤 04：行动建议与流月铁律
+      var slStep4Rows = [
+        renderKvRow("k-sl", "顺势纠偏动作", "把主动心态放对地方", [
+          { src: "先看流年定大盘", txt: "做重大现实决策（签大单、换赛道、大额置业）必须先以流年外界环境为底盘，再拿小限检验自己是不是一时上头或过度悲观。" },
+          { src: "表演宫位化解压抑", txt: "若小限化忌或小擎羊让你憋得慌，主动把精力引到小限" + slSt.keStar + "化科（写方案、立明文规矩、晒专业口碑）与" + slSt.luStar + "化禄（温和攒回正向反馈）的宫位上去做实事。" }
+        ]),
+        renderKvRow("k-teal", "流月分轨铁律", "不用小限月", [
+          { src: "三合流月规矩", txt: "推算具体哪个月发生事情，一律切回「流年盘」按斗君配 24 节气双天干走流月，绝不从小限盘派生「小限月」。点上方切换钮可一键回流年盘继续套流月。" }
+        ])
+      ];
+      var slStep4Html = '<div class="zw-kv-table">' + slStep4Rows.join("") + '</div>';
+
+      var slBot1 = "分清「外界给的压力」和「自己心里的执念」：流年" + stemObj.jiStar + "化忌是外头考题，小限" + slSt.jiStar + "化忌是你自己心里最放不下的卡点，两张镜子分开照，绝不混叠算双禄。";
+      var slBot2 = "拿住自己最顺手的心态出口：小限" + slSt.keStar + "化科给你明文体面，" + slSt.luStar + "化禄给你心理回血，遇上空宫踩小羊小陀时先缓一拍再拍板。";
+      var slBot3 = "落到具体月份行动时，一键切回流年盘配斗君与 24 节气看流月，顺着外环境与内心态的重合处出牌最省力。";
+      var slCite = renderCiteFold("《传统三合紫微算理》（虚岁小限起盘：寅午戌起辰、申子辰起戌、巳酉丑起未、亥卯未起丑，男顺女逆不分阴阳干）；《传统三合紫微算理》第 2、10、14–15 页（流年主外界环境 vs 小限主自身主动心态、空宫羊陀阻断借星、两盘不混叠）；《传统三合紫微算理》第 3、6、11 页（流月随流年斗君与节气推算，不用小限月）；《传统三合紫微算理》（流年与小限平行交叉检验实战心法）。");
+
+      var slSumOpen = !state.collapsedSecs["sum_sl_top"];
+      var slTopCard = '<section class="zw-sum-card is-sl" aria-label="虚岁小限白话总结">' +
+        '<div class="zw-sum-toprow" data-toggle-sec="sum_sl_top">' +
+          '<div class="zw-sum-top-left">' +
+            '<span class="zw-sum-badge">小限心态总结</span>' +
+            '<span class="zw-sum-coord">紫微在' + BRANCHES[state.zwIdx] + ' · ' + (slCtx.useManual ? ("小限" + slCtx.gz) : ("虚" + slCtx.nominalAge + "岁小限" + slCtx.gz)) + '（' + slSt.name + '干）</span>' +
+          '</div>' +
+          '<button type="button" class="zw-fold-pill">' + (slSumOpen ? "收起 ▴" : "展开 ▾") + '</button>' +
+        '</div>' +
+        (slSumOpen ? '<div class="zw-sum-body">' + wrapAnswer("sl_top",
+          '<p class="zw-sum-headline">' + slHeadline + '</p>' +
+          '<div class="zw-sum-rows">' +
+            '<div class="zw-sum-row"><span class="zw-sum-k">小限底色</span><span class="zw-sum-v">' + slFeelLine + '</span></div>' +
+            '<div class="zw-sum-row"><span class="zw-sum-k">内心卡点</span><span class="zw-sum-v">' + slTroubleLine + '</span></div>' +
+            '<div class="zw-sum-row"><span class="zw-sum-k">心态出口</span><span class="zw-sum-v">' + slSolveLine + '</span></div>' +
+          '</div>',
+          "盲练自测中：先看方盘说出小限命宫、小限四化、小羊小陀阻断与流年对比 → 点击展开核对 ▾"
+        ) + '</div>' : '') +
+      '</section>';
+
+      artHtml =
+        slTopCard +
+        renderFoldToolbar() +
+        renderStepSection("sec_1", "01", "小限命宫定位与心态底色", "小命" + slCtx.gz + " ｜ " + (slCtx.useManual ? "手选落宫" : (slCtx.triad.label + "·" + slCtx.direction + "虚" + slCtx.nominalAge + "岁")), "sls1", slStep1Html, "自测第1步：按生肖三合与男顺女逆推出小限命宫与五虎遁宫干 → 点击展开 ▾") +
+        renderStepSection("sec_2", "02", "小限宫干四化与小禄羊陀", slSt.jiStar + "忌→" + slSt.luStar + "禄 ｜ " + BRANCHES[slSt.luB] + "小禄·" + BRANCHES[slSt.yangB] + "小羊·" + BRANCHES[slSt.tuoB] + "小陀", "sls2", slStep2Html, "自测第2步：看小限宫干四化起忌终禄与小禄羊陀落宫 → 点击展开 ▾") +
+        renderStepSection("sec_3", "03", "环境 vs 心态交叉检验（流年 ↔ 小限）", (yrMingB === -1 ? (stemObj.name + "干") : (stemObj.name + BRANCHES[yrMingB] + "流年")) + " ↔ " + slCtx.gz + "小限", "sls3", slStep3Html, "自测第3步：对比流年外界环境与小限主动心态是同向共振还是互相拉扯 → 点击展开 ▾") +
+        renderStepSection("sec_4", "04", "心态纠偏与不用小限月铁律", "先看流年定大盘 · 流月回流年走", "sls4", slStep4Html, "自测第4步：给出心态微调与现实落地节奏建议 → 点击展开 ▾") +
+        renderBottomSummaryCard(slBot1, slBot2, slBot3, slCite);
+    } else if (state.entry === "month" && mCtx) {
       var mSt = mCtx.mStemObj;
       var mSeg = mCtx.activeSeg;
       var mMingB = mCtx.monthMingBranch;
@@ -8766,7 +9641,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         renderKvRow("k-purple", "当前视角边界", PAL_NAMES[activeTjIdx] + "立太极要点", [
           { src: "本视角实战提醒", txt: tjM.boundary }
         ]) +
-        renderKvRow("k-star", "高频必背四组", "五阶最常用转换", [
+        renderKvRow("k-star", "高频必背四组", "三合最常用转换", [
           { src: "兄弟＝财之田", txt: "从财帛逆退 9 格是兄弟宫，所以兄弟宫是【流动现金库】，原盘田宅宫是【不动产总家底】" },
           { src: "田宅＝官之兄", txt: "从官禄逆退 1 格是田宅宫，所以开公司找【股东合伙人】首看子田线，不单看交友宫" },
           { src: "疾厄＝官之田", txt: "从官禄逆退 9 格是疾厄宫，所以看雇主的【工厂厂房、实体门店】好不好看疾厄宫" },
@@ -8886,32 +9761,36 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
           renderBottomSummaryCard(pSum.t1, pSum.t2, pSum.t3, dwCite);
       }
     } else if (anchorB !== -1) {
-      var sp = generateSpeakingSteps(gStars, stemObj, sihuaMap, anchorB, state.entry);
+      var viewStem = activeStemObj;
+      var viewSihua = activeSihuaMap;
+      var viewPalHuman = function(b) { return isSlView ? plainSlPalHuman(b, slCtx) : plainPalHuman(b); };
+      var viewPalLabel = function(b) { return isSlView ? slCtx.cellMeta[b].slPalShort : getPalLabel(b); };
+      var sp = generateSpeakingSteps(gStars, viewStem, viewSihua, anchorB, state.entry);
       var bO2 = (anchorB + 6) % 12, bT12 = (anchorB + 4) % 12, bT22 = (anchorB + 8) % 12, bA2 = ANHE[anchorB];
       var prevB2 = (anchorB - 1 + 12) % 12, nextB2 = (anchorB + 1) % 12;
-      var hasJia2 = ((prevB2 === stemObj.tuoB && nextB2 === stemObj.yangB) || (prevB2 === stemObj.yangB && nextB2 === stemObj.tuoB));
+      var hasJia2 = ((prevB2 === viewStem.tuoB && nextB2 === viewStem.yangB) || (prevB2 === viewStem.yangB && nextB2 === viewStem.tuoB));
       var jiaRow2 = hasJia2
         ? renderKvRow("k-red", "羊陀夹本宫", BRANCHES[prevB2] + " · " + BRANCHES[nextB2], [
             { src: "前羊后陀固定夹局", txt: "左右邻宫一羊一陀夹守本宫，外部边界收紧，利守成蓄水、忌盲目铺摊" }
           ])
         : '';
 
-      var dynKv1 = buildPalaceKvRows(gStars, anchorB, stemObj, sihuaMap);
+      var dynKv1 = buildPalaceKvRows(gStars, anchorB, viewStem, viewSihua);
       var dynStep1 = '<div class="zw-kv-table">' +
         wrapCollapsibleIng("ing_s1", dynKv1.count, dynKv1.html) +
         renderVerdictRow("合起来看", "本宫白话结论", sp.s1, "", "s1") +
       '</div>';
 
       var dynS2Ing =
-        buildBriefPalaceKvRow(gStars, bO2, stemObj, sihuaMap, "对宫照冲") +
-        buildBriefPalaceKvRow(gStars, bT12, stemObj, sihuaMap, "三合左翼") +
-        buildBriefPalaceKvRow(gStars, bT22, stemObj, sihuaMap, "三合右翼");
+        buildBriefPalaceKvRow(gStars, bO2, viewStem, viewSihua, "对宫照冲") +
+        buildBriefPalaceKvRow(gStars, bT12, viewStem, viewSihua, "三合左翼") +
+        buildBriefPalaceKvRow(gStars, bT22, viewStem, viewSihua, "三合右翼");
       var dynStep2 = '<div class="zw-kv-table">' +
         wrapCollapsibleIng("ing_s2", 3, dynS2Ing) +
         renderVerdictRow("合起来看", "四正联动结论", sp.s2, "v-blue", "s2") +
       '</div>';
 
-      var dynS3Ing = buildBriefPalaceKvRow(gStars, bA2, stemObj, sihuaMap, "六合暗合") + jiaRow2;
+      var dynS3Ing = buildBriefPalaceKvRow(gStars, bA2, viewStem, viewSihua, "六合暗合") + jiaRow2;
       var dynStep3 = '<div class="zw-kv-table">' +
         wrapCollapsibleIng("ing_s3", hasJia2 ? 2 : 1, dynS3Ing) +
         renderVerdictRow("合起来看", "台面下暗线结论", sp.s3, "v-amber", "s3") +
@@ -8927,97 +9806,105 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       }).join("");
       var dynStep4 = '<div class="zw-kv-table">' + dynStep4Rows + '</div>';
 
-      var curPInfo = formatPalStars(gStars, anchorB, stemObj, sihuaMap);
+      var curPInfo = formatPalStars(gStars, anchorB, viewStem, viewSihua);
       var starPlain = curPInfo.isEmpty
         ? (curPInfo.isBlocked ? "宫内无主星且被煞星焊死借星门，容易心里没谱或本能急躁" : ("宫内借来对宫「" + curPInfo.oppTxt + "」的能量做主心骨"))
         : ("坐「" + curPInfo.key + "」（" + (STAR_INGREDIENT[gStars[anchorB][0]] ? STAR_INGREDIENT[gStars[anchorB][0]].short : "") + "）");
-      var modePlain = anchorB === stemObj.yangB ? "再叠擎羊明刀，这件事今年必须快刀切旧账、主动立规矩，防硬碰摩擦" :
-                      (anchorB === stemObj.tuoB ? "再缠陀罗慢磨，这件事今年急不得，只能耐着性子慢工抠细节" :
-                      (anchorB === stemObj.luB ? "再抱禄存活钱池（羊陀左右夹守），这块资金底子厚实，捂紧口袋稳步做最赢" : "重点顺应这组星曜脾气，结合三方与暗合协同推进"));
-      var oppHasJiDyn = gStars[bO2].some(function(s){ return sihuaMap[s] === "忌"; });
-      var dynHeadline = "聚焦" + plainPalHuman(anchorB) + "：" + starPlain + "；" + modePlain + (oppHasJiDyn ? "（且对面有" + stemObj.jiStar + "化忌冲过来，切忌正面硬顶）。" : "。");
-      var dynBot1 = "在" + plainPalHuman(anchorB) + "上：" + modePlain + (oppHasJiDyn ? "，遇到对面甩来的突发压力别意气硬刚。" : "。");
-      var dynBot2 = "别单打独斗，多借三合的" + plainPalHuman(bT12) + "、" + plainPalHuman(bT22) + "以及暗合的" + plainPalHuman(bA2) + "合力，并用" + stemObj.keStar + "化科的明文规矩理顺流程。";
-      var dynBot3 = "记住钱和精力从哪回血：拿" + (luBAll !== -1 ? plainPalHuman(luBAll) : "") + stemObj.luStar + "化禄配" + plainPalHuman(stemObj.luB) + "的禄存活钱，去安抚填补" + (jiBAll !== -1 ? plainPalHuman(jiBAll) : ("本命" + stemObj.jiStar)) + "的化忌焦虑缺口。";
-      var dynCite = renderCiteFold("《01-我的核心笔记/02~16 六十星系详解》《18-十天干四化详解》《传统三合紫微算理》第 1、8–10 页（地支五行与墓库生羊）、《传统三合紫微算理》（空宫羊陀阻断借星）、《传统三合紫微算理》（综合果菜汁合参法）。");
+      var modePlain = anchorB === viewStem.yangB ? ("再叠" + (isSlView ? "小限擎羊" : "擎羊") + "明刀，这件事今年容易按捺不住想快刀切旧账、主动立规矩，防硬碰摩擦") :
+                      (anchorB === viewStem.tuoB ? ("再缠" + (isSlView ? "小限陀罗" : "陀罗") + "慢磨，这件事急不得，只能耐着性子慢工抠细节") :
+                      (anchorB === viewStem.luB ? ("再抱" + (isSlView ? "小限禄存" : "禄存") + "活钱池（羊陀左右夹守），这块底子厚实，捂紧口袋稳步做最赢") : "重点顺应这组星曜脾气，结合三方与暗合协同推进"));
+      var oppHasJiDyn = gStars[bO2].some(function(s){ return viewSihua[s] === "忌"; });
+      var vJiB = activeSihuaLoc["忌"], vLuB = activeSihuaLoc["禄"];
+      var dynHeadline = (isSlView ? "【小限心态单宫】聚焦" : "聚焦") + viewPalHuman(anchorB) + "：" + starPlain + "；" + modePlain + (oppHasJiDyn ? "（且对面有" + viewStem.jiStar + "化忌冲过来，切忌正面硬顶）。" : "。");
+      var dynBot1 = "在" + viewPalHuman(anchorB) + "上：" + modePlain + (oppHasJiDyn ? "，遇到对面甩来的突发压力别意气硬刚。" : "。");
+      var dynBot2 = "别单打独斗，多借三合的" + viewPalHuman(bT12) + "、" + viewPalHuman(bT22) + "以及暗合的" + viewPalHuman(bA2) + "合力，并用" + viewStem.keStar + "化科的明文规矩理顺流程。";
+      var dynBot3 = "记住钱和精力从哪回血：拿" + (vLuB !== -1 ? viewPalHuman(vLuB) : "") + viewStem.luStar + "化禄配" + viewPalHuman(viewStem.luB) + "的禄存，去安抚填补" + (vJiB !== -1 ? viewPalHuman(vJiB) : ("本命" + viewStem.jiStar)) + "的化忌焦虑缺口。";
+      var dynCite = renderCiteFold("《传统三合紫微算理》《传统三合十天干四化》《传统三合紫微算理》第 1、8–10 页（地支五行与墓库生羊）、《传统三合紫微算理》（空宫羊陀阻断借星）、《传统三合紫微算理》（综合果菜汁合参法）。");
+      var dynFeel = isSlView
+        ? ("小限心态盘走【" + slCtx.gz + "（" + viewStem.name + "干）】，与流年环境盘分开独立检验（无红鸾天喜、不混流年筹码）。")
+        : plainGanZhiFeel(viewStem, state.liuBranch);
 
       artHtml =
-        renderTopSummaryCard(dynHeadline, plainGanZhiFeel(stemObj, state.liuBranch), buildDynamicPlainTrouble(), buildDynamicPlainSolve()) +
+        renderTopSummaryCard(dynHeadline, dynFeel, buildDynamicPlainTrouble(), buildDynamicPlainSolve()) +
         renderFoldToolbar() +
-        renderStepSection("sec_1", "01", "本宫拆解", sp.coordTitle, "s1", dynStep1, "自测第1步：拆解本宫地支、宫职、主星与煞禄来源 → 点击展开 ▾") +
-        renderStepSection("sec_2", "02", "三方四正联动", sp.oppTitle, "s2", dynStep2, "自测第2步：看对宫照冲与三合两翼联动 → 点击展开 ▾") +
-        renderStepSection("sec_3", "03", "暗合与夹宫暗线", sp.ahTitle, "s3", dynStep3, "自测第3步：左右对折看暗合宫牵引 → 点击展开 ▾") +
-        renderStepSection("sec_4", "04", "叠个人盘六线应事", "上层流年事 × 下层个人盘", "s4", dynStep4, "自测第4步：叠入个人盘六条线各应何事 → 点击展开 ▾") +
+        renderStepSection("sec_1", "01", "本宫拆解", BRANCHES[anchorB] + "宫 · " + viewPalLabel(anchorB) + "（" + curPInfo.key + "）", "s1", dynStep1, "自测第1步：拆解本宫地支、宫职、主星与煞禄来源 → 点击展开 ▾") +
+        renderStepSection("sec_2", "02", "三方四正联动", "对:" + BRANCHES[bO2] + viewPalLabel(bO2) + " ｜ 合:" + BRANCHES[bT12] + viewPalLabel(bT12) + "·" + BRANCHES[bT22] + viewPalLabel(bT22), "s2", dynStep2, "自测第2步：看对宫照冲与三合两翼联动 → 点击展开 ▾") +
+        renderStepSection("sec_3", "03", "暗合与夹宫暗线", BRANCHES[anchorB] + "↔" + BRANCHES[bA2] + "（" + viewPalLabel(bA2) + "）", "s3", dynStep3, "自测第3步：左右对折看暗合宫牵引 → 点击展开 ▾") +
+        renderStepSection("sec_4", "04", "叠个人盘六线应事", isSlView ? "小限心态 × 下层个人盘" : "上层流年事 × 下层个人盘", "s4", dynStep4, "自测第4步：叠入个人盘六条线各应何事 → 点击展开 ▾") +
         renderBottomSummaryCard(dynBot1, dynBot2, dynBot3, dynCite);
     } else {
-      var jiB = sihuaLoc["忌"], luB = sihuaLoc["禄"], quanB = sihuaLoc["权"], keB = sihuaLoc["科"];
+      var viewStemS = activeStemObj;
+      var viewSihuaS = activeSihuaMap;
+      var viewPalHumanS = function(b) { return isSlView ? plainSlPalHuman(b, slCtx) : plainPalHuman(b); };
+      var viewPalLabelS = function(b) { return isSlView ? slCtx.cellMeta[b].slPalShort : getPalLabel(b); };
+      var jiB = activeSihuaLoc["忌"], luB = activeSihuaLoc["禄"], quanB = activeSihuaLoc["权"], keB = activeSihuaLoc["科"];
       var jiLines = [];
       if (jiB !== -1) {
         var jiOpp = (jiB + 6) % 12, jiAh = ANHE[jiB];
-        jiLines.push(stemObj.jiStar + "化忌落在" + plainPalHuman(jiB) + "（" + formatPalStars(gStars, jiB, stemObj, sihuaMap).fullText + "）。");
-        jiLines.push("因为本宫心慌觉得不够，会正面直冲对面的" + plainPalHuman(jiOpp) + "，台面下还暗暗牵动" + plainPalHuman(jiAh) + "。");
-        if (jiB === stemObj.yangB) jiLines.push("<mark>化忌与擎羊同宫相撞，焦虑极易升级为正面冲突，切忌冲动掀桌</mark>。");
-        else if (jiB === stemObj.tuoB) jiLines.push("<mark>化忌与陀罗同宫双暗磨，最防冷战纠结与拖延内耗</mark>。");
-        else if (jiB === stemObj.luB) jiLines.push("<mark>化忌与禄存同宫（羊陀夹忌带禄），手头其实有钱，只是危机感强、笔笔精算</mark>。");
-        else jiLines.push("重点保护被对冲的" + plainPalHuman(jiOpp) + "，别把焦虑发泄到对面关系上。");
+        jiLines.push(viewStemS.jiStar + "化忌落在" + viewPalHumanS(jiB) + "（" + formatPalStars(gStars, jiB, viewStemS, viewSihuaS).fullText + "）。");
+        jiLines.push("因为本宫心慌觉得不够，会正面直冲对面的" + viewPalHumanS(jiOpp) + "，台面下还暗暗牵动" + viewPalHumanS(jiAh) + "。");
+        if (jiB === viewStemS.yangB) jiLines.push("<mark>化忌与擎羊同宫相撞，焦虑极易升级为正面冲突，切忌冲动掀桌</mark>。");
+        else if (jiB === viewStemS.tuoB) jiLines.push("<mark>化忌与陀罗同宫双暗磨，最防冷战纠结与拖延内耗</mark>。");
+        else if (jiB === viewStemS.luB) jiLines.push("<mark>化忌与禄存同宫（羊陀夹忌带禄），手头其实有钱，只是危机感强、笔笔精算</mark>。");
+        else jiLines.push("重点保护被对冲的" + viewPalHumanS(jiOpp) + "，别把焦虑发泄到对面关系上。");
       } else {
-        jiLines.push(stemObj.jiStar + "化忌属辅星四化（流年不重排，按个人出生时辰安下的本命" + stemObj.jiStar + "所在宫位发作）。");
-        jiLines.push("先找到本命" + stemObj.jiStar + "落宫看文书或沟通卡点，再看它对面有没有撞上今年的" + BRANCHES[stemObj.yangB] + "羊或" + BRANCHES[stemObj.tuoB] + "陀。");
+        jiLines.push(viewStemS.jiStar + "化忌属辅星四化（不重排流曜，按个人出生时辰安下的本命" + viewStemS.jiStar + "所在宫位发作）。");
+        jiLines.push("先找到本命" + viewStemS.jiStar + "落宫看文书或沟通卡点，再看它对面有没有撞上" + BRANCHES[viewStemS.yangB] + "羊或" + BRANCHES[viewStemS.tuoB] + "陀。");
       }
 
       var qkParts = [];
       if (quanB !== -1) {
-        qkParts.push(stemObj.quanStar + "化权落在" + plainPalHuman(quanB) + "（" + formatPalStars(gStars, quanB, stemObj, sihuaMap).fullText + "）" +
-          (quanB === stemObj.yangB ? "，叠擎羊推进极果断。" : (quanB === stemObj.tuoB ? "，叠陀罗嘴上要权行动偏慢。" : "，是今年最该主动拍板发力的地方。")));
+        qkParts.push(viewStemS.quanStar + "化权落在" + viewPalHumanS(quanB) + "（" + formatPalStars(gStars, quanB, viewStemS, viewSihuaS).fullText + "）" +
+          (quanB === viewStemS.yangB ? "，叠擎羊推进极果断。" : (quanB === viewStemS.tuoB ? "，叠陀罗嘴上要权行动偏慢。" : "，是最该主动拍板发力的地方。")));
       }
       if (keB !== -1) {
-        qkParts.push(stemObj.keStar + "化科落在" + plainPalHuman(keB) + "（" + formatPalStars(gStars, keB, stemObj, sihuaMap).fullText + "），靠公开方案、好名声与明文规矩就能温和解扣。");
+        qkParts.push(viewStemS.keStar + "化科落在" + viewPalHumanS(keB) + "（" + formatPalStars(gStars, keB, viewStemS, viewSihuaS).fullText + "），靠公开方案、好名声与明文规矩就能温和解扣。");
       } else {
-        qkParts.push(stemObj.keStar + "化科按个人出生时辰/月份落宫，靠正式条文或熟人贵人帮衬解围。");
+        qkParts.push(viewStemS.keStar + "化科按个人出生时辰/月份落宫，靠正式条文或熟人贵人帮衬解围。");
       }
 
       var luLines = [];
       if (luB !== -1) {
-        luLines.push(stemObj.luStar + "化禄落在" + plainPalHuman(luB) + "（" + formatPalStars(gStars, luB, stemObj, sihuaMap).fullText + "）。");
-        if (luB === stemObj.luB) luLines.push("<mark>与" + BRANCHES[stemObj.luB] + "宫禄存同坐一格成「双禄同宫」，是全盘头号现金与红利爆发位</mark>。");
-        if ((luB + 6) % 12 === stemObj.luB || (luB + 4) % 12 === stemObj.luB || (luB + 8) % 12 === stemObj.luB) luLines.push("<mark>与" + BRANCHES[stemObj.luB] + "宫禄存三方会照成「双禄交驰」，两路活水互通</mark>。");
-        if (ANHE[luB] === stemObj.luB) luLines.push("<mark>与" + BRANCHES[stemObj.luB] + "宫禄存六合暗合成「明暗双禄」，台面上下双路进粮</mark>。");
-        if (luB === stemObj.yangB) luLines.push("同坐擎羊，属劳碌拼抢得财，挽起袖子多干多赚。");
-        if (luB === stemObj.tuoB) luLines.push("同坐陀罗，属慢磨得财，进账虽慢半拍但很扎实。");
+        luLines.push(viewStemS.luStar + "化禄落在" + viewPalHumanS(luB) + "（" + formatPalStars(gStars, luB, viewStemS, viewSihuaS).fullText + "）。");
+        if (luB === viewStemS.luB) luLines.push("<mark>与" + BRANCHES[viewStemS.luB] + "宫禄存同坐一格成「双禄同宫」，是本层头号资源与回补位</mark>。");
+        if ((luB + 6) % 12 === viewStemS.luB || (luB + 4) % 12 === viewStemS.luB || (luB + 8) % 12 === viewStemS.luB) luLines.push("<mark>与" + BRANCHES[viewStemS.luB] + "宫禄存三方会照成「双禄交驰」，两路活水互通</mark>。");
+        if (ANHE[luB] === viewStemS.luB) luLines.push("<mark>与" + BRANCHES[viewStemS.luB] + "宫禄存六合暗合成「明暗双禄」，台面上下双路进粮</mark>。");
+        if (luB === viewStemS.yangB) luLines.push("同坐擎羊，属劳碌拼抢得财，挽起袖子多干多赚。");
+        if (luB === viewStemS.tuoB) luLines.push("同坐陀罗，属慢磨得财，进账虽慢半拍但很扎实。");
         luLines.push("按禄随忌走法则，拿这块顺遂赚来的增量资源去填补化忌本宫的缺口，千万别往被冲的对宫瞎投。");
       }
 
       var colRows = [];
-      [stemObj.yangB, stemObj.tuoB, stemObj.luB].forEach(function(sb) {
-        var sLabel = sb === stemObj.yangB ? "擎羊" : (sb === stemObj.tuoB ? "陀罗" : "禄存");
-        var kC = sb === stemObj.yangB ? "k-red" : (sb === stemObj.tuoB ? "k-amber" : "k-green");
+      [viewStemS.yangB, viewStemS.tuoB, viewStemS.luB].forEach(function(sb) {
+        var sLabel = sb === viewStemS.yangB ? (isSlView ? "小限擎羊" : "擎羊") : (sb === viewStemS.tuoB ? (isSlView ? "小限陀罗" : "陀罗") : (isSlView ? "小限禄存" : "禄存"));
+        var kC = sb === viewStemS.yangB ? "k-red" : (sb === viewStemS.tuoB ? "k-amber" : "k-green");
         var hits = [];
-        gStars[sb].forEach(function(st) { if (sihuaMap[st]) hits.push(st + "化" + sihuaMap[st]); });
-        var isEmptyBlk = gStars[sb].length === 0 && (sb === stemObj.yangB || sb === stemObj.tuoB);
-        var oppJi = gStars[(sb + 6) % 12].some(function(st) { return sihuaMap[st] === "忌"; });
+        gStars[sb].forEach(function(st) { if (viewSihuaS[st]) hits.push(st + "化" + viewSihuaS[st]); });
+        var isEmptyBlk = gStars[sb].length === 0 && (sb === viewStemS.yangB || sb === viewStemS.tuoB);
+        var oppJi = gStars[(sb + 6) % 12].some(function(st) { return viewSihuaS[st] === "忌"; });
         var pts = [];
         if (hits.length) pts.push({ src: "双轨同宫相撞", txt: sLabel + "与" + hits.join("、") + "落在同一格，是全盘反应最强烈的主戏码" });
         else if (isEmptyBlk) pts.push({ src: "空宫逢煞阻断", txt: "宫内无主星且被" + sLabel + "焊死借星门" + (oppJi ? "，对面还有化忌直冲过来，属头号风控位" : "") });
-        else pts.push({ src: "单轨独立驻守", txt: "宫内坐「" + (gStars[sb].join("+") || "空宫借星") + "」" + (oppJi ? "，需防对面" + stemObj.jiStar + "化忌冲过来" : "，未与四化同宫撞车") });
-        var pL = getPalLabel(sb);
+        else pts.push({ src: "单轨独立驻守", txt: "宫内坐「" + (gStars[sb].join("+") || "空宫借星") + "」" + (oppJi ? "，需防对面" + viewStemS.jiStar + "化忌冲过来" : "，未与四化同宫撞车") });
+        var pL = viewPalLabelS(sb);
         var hSub = (PAL_CUP_RULE[pL] && PAL_CUP_RULE[pL].sub) ? (" · " + PAL_CUP_RULE[pL].sub) : "";
-        colRows.push(renderKvRow(kC, BRANCHES[sb] + "宫 · " + pL, stemObj.name + "干" + sLabel + hSub, pts));
+        colRows.push(renderKvRow(kC, BRANCHES[sb] + "宫 · " + pL, viewStemS.name + "干" + sLabel + hSub, pts));
       });
 
-      var gKv1 = buildSingleStarHuaKvRows(stemObj.jiStar, "忌", jiB, gStars, stemObj);
+      var gKv1 = buildSingleStarHuaKvRows(viewStemS.jiStar, "忌", jiB, gStars, viewStemS);
       var genSh1 = '<div class="zw-kv-table">' +
         wrapCollapsibleIng("ing_s1", gKv1.count, gKv1.html) +
         renderVerdictRow("合起来看", "空缺与忌冲结论", jiLines.join("\n"), "", "sh1") +
       '</div>';
 
-      var gKv2a = buildSingleStarHuaKvRows(stemObj.quanStar, "权", quanB, gStars, stemObj);
-      var gKv2b = buildSingleStarHuaKvRows(stemObj.keStar, "科", keB, gStars, stemObj);
+      var gKv2a = buildSingleStarHuaKvRows(viewStemS.quanStar, "权", quanB, gStars, viewStemS);
+      var gKv2b = buildSingleStarHuaKvRows(viewStemS.keStar, "科", keB, gStars, viewStemS);
       var genSh2 = '<div class="zw-kv-table">' +
         wrapCollapsibleIng("ing_s2", gKv2a.count + gKv2b.count, gKv2a.html + gKv2b.html) +
         renderVerdictRow("合起来看", "发力与解扣结论", qkParts.join("\n"), "v-blue", "sh2") +
       '</div>';
 
-      var gKv3 = buildSingleStarHuaKvRows(stemObj.luStar, "禄", luB, gStars, stemObj);
+      var gKv3 = buildSingleStarHuaKvRows(viewStemS.luStar, "禄", luB, gStars, viewStemS);
       var genSh3 = '<div class="zw-kv-table">' +
         wrapCollapsibleIng("ing_s3", gKv3.count, gKv3.html) +
         renderVerdictRow("合起来看", "回补路径结论", luLines.join("\n"), "v-green", "sh3") +
@@ -9025,18 +9912,18 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
 
       var genSh4 = '<div class="zw-kv-table">' + colRows.join("") + '</div>';
 
-      var genCite = renderCiteFold("《18-十天干四化详解与化忌字源心法》（星曜四化轨 vs 八字建禄羊刃轨落盘相遇）、《传统三合紫微算理》（起于忌终于禄、禁拿禄补冲宫）、《传统三合紫微算理》（综合果菜汁解盘法）。");
-      var genPlainHead = stemObj.name + "干白话主线：" + stemObj.chain.replace(/→/g, "，接着");
-      var genBot1 = "先看住心事源头：" + (jiB !== -1 ? plainPalHuman(jiB) : ("本命" + stemObj.jiStar + "位")) + "容易觉得不够而紧绷，别把怨气撒向对宫，同时留意" + plainPalHuman(stemObj.yangB) + "的急劲与" + plainPalHuman(stemObj.tuoB) + "的拖延。";
-      var genBot2 = "抓对发力与解围点：在" + (quanB !== -1 ? plainPalHuman(quanB) : (stemObj.quanStar + "位")) + "主动拍板控场，遇到卡壳靠" + (keB !== -1 ? plainPalHuman(keB) : ("本命" + stemObj.keStar + "位")) + "的明文方案与好口碑解扣。";
-      var genBot3 = "找准回血钱袋子：从" + (luB !== -1 ? plainPalHuman(luB) : (stemObj.luStar + "位")) + "和" + plainPalHuman(stemObj.luB) + "（禄存活钱池）接回增量收益，稳稳填平前面的焦虑缺口。";
+      var genCite = renderCiteFold("《传统三合十天干四化》（星曜四化轨 vs 八字建禄羊刃轨落盘相遇）、《传统三合紫微算理》（起于忌终于禄、禁拿禄补冲宫）、《传统三合紫微算理》（综合果菜汁解盘法）。");
+      var genPlainHead = (isSlView ? ("小限" + viewStemS.name + "干心态主线：") : (viewStemS.name + "干白话主线：")) + viewStemS.chain.replace(/→/g, "，接着");
+      var genBot1 = "先看住心事源头：" + (jiB !== -1 ? viewPalHumanS(jiB) : ("本命" + viewStemS.jiStar + "位")) + "容易觉得不够而紧绷，别把怨气撒向对宫，同时留意" + viewPalHumanS(viewStemS.yangB) + "的急劲与" + viewPalHumanS(viewStemS.tuoB) + "的拖延。";
+      var genBot2 = "抓对发力与解围点：在" + (quanB !== -1 ? viewPalHumanS(quanB) : (viewStemS.quanStar + "位")) + "主动拍板控场，遇到卡壳靠" + (keB !== -1 ? viewPalHumanS(keB) : ("本命" + viewStemS.keStar + "位")) + "的明文方案与好口碑解扣。";
+      var genBot3 = "找准回血钱袋子：从" + (luB !== -1 ? viewPalHumanS(luB) : (viewStemS.luStar + "位")) + "和" + viewPalHumanS(viewStemS.luB) + "（禄存活钱池）接回增量收益，稳稳填平前面的焦虑缺口。";
 
       artHtml =
-        renderTopSummaryCard(genPlainHead, plainGanZhiFeel(stemObj, state.liuBranch), buildDynamicPlainTrouble(), buildDynamicPlainSolve()) +
+        renderTopSummaryCard(genPlainHead, isSlView ? ("小限心态盘：" + slCtx.gz + "（" + viewStemS.name + "干独立核算，不与流年混叠）。") : plainGanZhiFeel(viewStemS, state.liuBranch), buildDynamicPlainTrouble(), buildDynamicPlainSolve()) +
         renderFoldToolbar() +
-        renderStepSection("sec_1", "01", "起点空缺 · " + stemObj.jiStar + "化忌", locText("忌", stemObj.jiStar), "sh1", genSh1, "自测第1步：看化忌星为什么不安、落哪宫冲了谁 → 点击展开 ▾") +
-        renderStepSection("sec_2", "02", "发力破题 · " + stemObj.quanStar + "权 & " + stemObj.keStar + "科", "权:" + locText("权", stemObj.quanStar) + " ｜ 科:" + locText("科", stemObj.keStar), "sh2", genSh2, "自测第2步：化权与化科在哪两宫配合破题 → 点击展开 ▾") +
-        renderStepSection("sec_3", "03", "回补出口 · " + stemObj.luStar + "化禄", locText("禄", stemObj.luStar), "sh3", genSh3, "自测第3步：化禄与禄存如何回补化忌 → 点击展开 ▾") +
+        renderStepSection("sec_1", "01", "起点空缺 · " + viewStemS.jiStar + "化忌", locText("忌", viewStemS.jiStar), "sh1", genSh1, "自测第1步：看化忌星为什么不安、落哪宫冲了谁 → 点击展开 ▾") +
+        renderStepSection("sec_2", "02", "发力破题 · " + viewStemS.quanStar + "权 & " + viewStemS.keStar + "科", "权:" + locText("权", viewStemS.quanStar) + " ｜ 科:" + locText("科", viewStemS.keStar), "sh2", genSh2, "自测第2步：化权与化科在哪两宫配合破题 → 点击展开 ▾") +
+        renderStepSection("sec_3", "03", "回补出口 · " + viewStemS.luStar + "化禄", locText("禄", viewStemS.luStar), "sh3", genSh3, "自测第3步：化禄与禄存如何回补化忌 → 点击展开 ▾") +
         renderStepSection("sec_4", "04", "禄羊陀三点碰撞核查", "紫微在" + BRANCHES[state.zwIdx] + " × " + filmLabel, "sh4", genSh4, "自测第4步：核查擎羊、陀罗、禄存三格碰撞 → 点击展开 ▾") +
         renderBottomSummaryCard(genBot1, genBot2, genBot3, genCite);
     }
@@ -9057,7 +9944,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
 
     document.getElementById("zwArticle").innerHTML = artHtml;
-    renderMobileShell(gStars, stemObj, sihuaMap, sihuaLoc, activeTjIdx, tjOriginB, anchorB, luanB, xiB, mCtx);
+    renderMobileShell(gStars, activeStemObj, activeSihuaMap, activeSihuaLoc, activeTjIdx, tjOriginB, anchorB, luanB, xiB, mCtx, slCtx, isSlView);
     syncSidebarUI();
   }
 
@@ -9104,29 +9991,39 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var gStars = buildGridStars(state.zwIdx);
     var stemObj = STEMS[state.stemIdx];
     var sihuaMap = getStarSihuaMap(stemObj);
-    var mCtx = computeMonthlyRuntime(gStars, stemObj);
+    var slCtx = computeSmallLimitRuntime(gStars);
+    var isSlView = isSmallLimitView();
+    var mCtx = isSlView ? null : computeMonthlyRuntime(gStars, stemObj);
+    var activeSt = isSlView ? slCtx.slStemObj : stemObj;
+    var activeSh = isSlView ? slCtx.slSihuaMap : sihuaMap;
+    var palLblFn = function(x) { return isSlView ? slCtx.cellMeta[x].slPalShort : getPalLabel(x); };
     var filmLabel = state.liuBranch === -1 ? (stemObj.name + "干纯底图") : (stemObj.name + BRANCHES[state.liuBranch] + "年");
     var b = (typeof customBranch === "number" && customBranch >= 0) ? customBranch :
+            (state.entry === "smallLimit" && state.slEnabled ? slCtx.slMingBranch :
             (state.entry === "month" && mCtx ? mCtx.monthMingBranch :
-            (state.entry === "yang" ? stemObj.yangB :
-            (state.entry === "tuo" ? stemObj.tuoB :
-            (state.entry === "lu" ? stemObj.luB : state.tappedBranch))));
-    var pInfo = formatPalStars(gStars, b, stemObj, sihuaMap);
+            (state.entry === "yang" ? activeSt.yangB :
+            (state.entry === "tuo" ? activeSt.tuoB :
+            (state.entry === "lu" ? activeSt.luB : state.tappedBranch)))));
+    var pInfo = formatPalStars(gStars, b, activeSt, activeSh);
     var oppB = (b + 6) % 12, t1B = (b + 4) % 12, t2B = (b + 8) % 12, ahB = ANHE[b];
-    var entryNames = { yang: "擎羊切入", tuo: "陀罗切入", lu: "禄存切入", sihua: "四化链切入", cell: "单宫切入", taiji: "宫位太极(" + PAL_NAMES[state.taijiIdx || 4] + ")", month: "流月节气切入" };
+    var entryNames = { yang: (isSlView ? "小羊切入" : "擎羊切入"), tuo: (isSlView ? "小陀切入" : "陀罗切入"), lu: (isSlView ? "小禄存切入" : "禄存切入"), sihua: (isSlView ? "小限四化" : "四化链切入"), cell: "单宫切入", taiji: "宫位太极(" + PAL_NAMES[state.taijiIdx || 4] + ")", smallLimit: "虚岁小限交叉检验", month: "流月节气切入" };
+    var slLine = state.slEnabled
+      ? ("虚岁小限：" + (slCtx.useManual ? ("手选" + slCtx.gz) : (slCtx.triad.label + "·" + slCtx.direction + "虚" + slCtx.nominalAge + "岁→" + slCtx.gz)) + "（" + slCtx.slStemObj.name + "干：" + slCtx.slStemObj.luStar + "禄·" + slCtx.slStemObj.quanStar + "权·" + slCtx.slStemObj.keStar + "科·" + slCtx.slStemObj.jiStar + "忌 ｜ " + BRANCHES[slCtx.slStemObj.luB] + "小禄·" + BRANCHES[slCtx.slStemObj.yangB] + "小羊·" + BRANCHES[slCtx.slStemObj.tuoB] + "小陀，无鸾喜不混流年）")
+      : null;
     var monthLine = mCtx
       ? ("流月节气：斗君" + BRANCHES[mCtx.doujunBranch] + "宫起正月 → " + mCtx.monthFull + "（流月命宫在" + BRANCHES[mCtx.monthMingBranch] + "宫）｜ " + mCtx.activeSeg.phase + " " + mCtx.activeSeg.gz + "干（" + mCtx.mStemObj.luStar + "禄·" + mCtx.mStemObj.quanStar + "权·" + mCtx.mStemObj.keStar + "科·" + mCtx.mStemObj.jiStar + "忌 ｜ " + BRANCHES[mCtx.mStemObj.luB] + "禄·" + BRANCHES[mCtx.mStemObj.yangB] + "羊·" + BRANCHES[mCtx.mStemObj.tuoB] + "陀）" + (mCtx.sameStemAsYear ? "【同流年干倍增】" : ""))
       : null;
     var lines = [
       "【紫微一图多切提问】",
-      "盘面坐标：紫微在" + BRANCHES[state.zwIdx] + "底图 × " + filmLabel + (state.taijiIdx > 0 ? (" × 以" + PAL_NAMES[state.taijiIdx] + "立太极") : ""),
-      "当前视角：" + (entryNames[state.entry] || "看图切入") + " ｜ 聚焦：" + BRANCHES[b] + "宫" + getPalLabel(b) + "（" + pInfo.fullText + "）",
+      "盘面坐标：紫微在" + BRANCHES[state.zwIdx] + "底图 × " + filmLabel + (isSlView ? (" × 小限" + slCtx.gz + "心态视图") : "") + (state.taijiIdx > 0 ? (" × 以" + PAL_NAMES[state.taijiIdx] + "立太极") : ""),
+      "当前视角：" + (entryNames[state.entry] || "看图切入") + " ｜ 聚焦：" + BRANCHES[b] + "宫" + palLblFn(b) + "（" + pInfo.fullText + "）",
       "流年四化：" + stemObj.luStar + "禄·" + stemObj.quanStar + "权·" + stemObj.keStar + "科·" + stemObj.jiStar + "忌 ｜ " + BRANCHES[stemObj.luB] + "禄·" + BRANCHES[stemObj.yangB] + "羊·" + BRANCHES[stemObj.tuoB] + "陀"
     ];
+    if (slLine) lines.push(slLine);
     if (monthLine) lines.push(monthLine);
     lines.push(
-      "联动参考：对宫" + BRANCHES[oppB] + getPalLabel(oppB) + "(" + formatPalStars(gStars, oppB, stemObj, sihuaMap).key + ") ｜ 三合" + BRANCHES[t1B] + "(" + formatPalStars(gStars, t1B, stemObj, sihuaMap).key + ")·" + BRANCHES[t2B] + "(" + formatPalStars(gStars, t2B, stemObj, sihuaMap).key + ") ｜ 暗合" + BRANCHES[ahB] + getPalLabel(ahB) + "(" + formatPalStars(gStars, ahB, stemObj, sihuaMap).key + ")",
-      "请按本库五阶体系帮我把这一格的取象重点、现实应事和实操建议再点透："
+      "联动参考：对宫" + BRANCHES[oppB] + palLblFn(oppB) + "(" + formatPalStars(gStars, oppB, activeSt, activeSh).key + ") ｜ 三合" + BRANCHES[t1B] + "(" + formatPalStars(gStars, t1B, activeSt, activeSh).key + ")·" + BRANCHES[t2B] + "(" + formatPalStars(gStars, t2B, activeSt, activeSh).key + ") ｜ 暗合" + BRANCHES[ahB] + palLblFn(ahB) + "(" + formatPalStars(gStars, ahB, activeSt, activeSh).key + ")",
+      "请按本库三合体系帮我把这一格的取象重点、现实应事和实操建议再点透："
     );
     return lines.join("\n");
   }
@@ -9159,20 +10056,23 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
   }
 
-  function renderMobileShell(gStars, stemObj, sihuaMap, sihuaLoc, activeTjIdx, tjOriginB, anchorB, luanB, xiB, mCtx) {
+  function renderMobileShell(gStars, stemObj, sihuaMap, sihuaLoc, activeTjIdx, tjOriginB, anchorB, luanB, xiB, mCtx, slCtx, isSlView) {
     var rootEl = document.getElementById("zwRoot");
     if (rootEl) {
       rootEl.setAttribute("data-mtab", state.mobileTab);
       rootEl.classList.toggle("m-detail-board-open", !!state.detailBoardOpen);
       rootEl.classList.toggle("m-note-board-open", !!state.noteBoardOpen);
     }
+    var yrStemObj = STEMS[state.stemIdx];
+    var activePalLbl = function(x) { return (isSlView && slCtx) ? slCtx.cellMeta[x].slPalShort : getPalLabel(x); };
 
     // 1. 顶部精简吸顶栏
-    var filmShort = state.liuBranch === -1 ? (stemObj.name + "干纯底") : (stemObj.name + BRANCHES[state.liuBranch]);
-    var mShort = mCtx ? ("·" + mCtx.monthShort + mCtx.mStemObj.name) : "";
-    var tjShort = (!mCtx && state.taijiIdx > 0) ? (" · " + PAL_SHORT_1[state.taijiIdx] + "太极") : "";
+    var filmShort = state.liuBranch === -1 ? (yrStemObj.name + "干纯底") : (yrStemObj.name + BRANCHES[state.liuBranch]);
+    var slShort = (isSlView && slCtx) ? (" · 小限" + (slCtx.useManual ? slCtx.gz : ("虚" + slCtx.nominalAge + BRANCHES[slCtx.slMingBranch]))) : "";
+    var mShort = (!isSlView && mCtx) ? ("·" + mCtx.monthShort + mCtx.mStemObj.name) : "";
+    var tjShort = (!mCtx && !isSlView && state.taijiIdx > 0) ? (" · " + PAL_SHORT_1[state.taijiIdx] + "太极") : "";
     var elCoord = document.getElementById("mTopCoordTxt");
-    if (elCoord) elCoord.textContent = BRANCHES[state.zwIdx] + "盘 · " + filmShort + mShort + tjShort + " ▾";
+    if (elCoord) elCoord.textContent = BRANCHES[state.zwIdx] + "盘 · " + filmShort + slShort + mShort + tjShort + " ▾";
 
     var mBlind = document.getElementById("mBtnBlind");
     if (mBlind) {
@@ -9189,18 +10089,27 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     // 3. Tab 1 盘面下方核心定调卡
     var mCard = document.getElementById("mBoardCard");
     if (mCard) {
-      var isDW = (state.stemIdx === 3 && state.liuBranch === 7);
+      var isDW = (!isSlView && state.stemIdx === 3 && state.liuBranch === 7);
       var cardHead = "", cardTrouble = "", cardSolve = "";
       var eNameMap = {
-        yang: "擎羊 · " + BRANCHES[stemObj.yangB] + getPalLabel(stemObj.yangB),
-        tuo: "陀罗 · " + BRANCHES[stemObj.tuoB] + getPalLabel(stemObj.tuoB),
-        lu: "禄存 · " + BRANCHES[stemObj.luB] + getPalLabel(stemObj.luB),
-        sihua: stemObj.name + "干四化链",
-        cell: "单宫 · " + BRANCHES[state.tappedBranch] + getPalLabel(state.tappedBranch),
+        yang: (isSlView ? "小羊 · " : "擎羊 · ") + BRANCHES[stemObj.yangB] + activePalLbl(stemObj.yangB),
+        tuo: (isSlView ? "小陀 · " : "陀罗 · ") + BRANCHES[stemObj.tuoB] + activePalLbl(stemObj.tuoB),
+        lu: (isSlView ? "小禄存 · " : "禄存 · ") + BRANCHES[stemObj.luB] + activePalLbl(stemObj.luB),
+        sihua: stemObj.name + "干" + (isSlView ? "小限" : "") + "四化链",
+        cell: "单宫 · " + BRANCHES[state.tappedBranch] + activePalLbl(state.tappedBranch),
         taiji: PAL_NAMES[activeTjIdx] + "立太极",
+        smallLimit: slCtx ? ("小限心态 · " + (slCtx.useManual ? slCtx.gz : ("虚" + slCtx.nominalAge + "岁" + slCtx.gz))) : "小限心态",
         month: mCtx ? ("流月 · " + mCtx.monthShort + " " + mCtx.activeSeg.gz) : "流月节气"
       };
-      if (state.entry === "month" && mCtx) {
+      if (state.entry === "smallLimit" && state.slEnabled && slCtx) {
+        var slStM = slCtx.slStemObj;
+        cardHead = (slCtx.useManual ? ("小限命宫落" + slCtx.gz) : ("虚" + slCtx.nominalAge + "岁小限落" + slCtx.gz)) +
+          "（" + slStM.name + "干主动心态）：" + slStM.chain.replace(/→/g, "，接着");
+        cardTrouble = "内心最放不下" + (slCtx.slSihuaLoc["忌"] !== -1 ? plainSlPalHuman(slCtx.slSihuaLoc["忌"], slCtx) : ("本命" + slStM.jiStar + "位")) + "的" + slStM.jiStar + "化忌" +
+          (slCtx.emptySlBlocks.length ? ("；且" + BRANCHES[slCtx.emptySlBlocks[0].branch] + "空宫被" + slCtx.emptySlBlocks[0].blocker + "焊死借星") : "") + "。";
+        cardSolve = "心态出口看" + (slCtx.slSihuaLoc["科"] !== -1 ? (BRANCHES[slCtx.slSihuaLoc["科"]] + "宫" + slStM.keStar + "化科") : (slStM.keStar + "化科")) +
+          "与" + (slCtx.slSihuaLoc["禄"] !== -1 ? (BRANCHES[slCtx.slSihuaLoc["禄"]] + "宫" + slStM.luStar + "化禄") : (slStM.luStar + "化禄")) + "（流月请切回流年走）。";
+      } else if (state.entry === "month" && mCtx) {
         var msCard = mCtx.mStemObj;
         var mNewEmpC = mCtx.emptyMonthBlocks.filter(function(x){ return !x.alreadyYearBlocked; });
         cardHead = mCtx.monthFull + "（" + mCtx.activeSeg.phase + "·" + mCtx.activeSeg.gz + "干，流月命宫在" + BRANCHES[mCtx.monthMingBranch] + "宫）：" +
@@ -9222,26 +10131,28 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       } else {
         var focusB = anchorB !== -1 ? anchorB : stemObj.yangB;
         var pCur = formatPalStars(gStars, focusB, stemObj, sihuaMap);
-        cardHead = "聚焦" + plainPalHuman(focusB) + "（" + (pCur.isEmpty ? (pCur.isBlocked ? "空宫坐煞阻断借星" : ("空宫借" + pCur.oppTxt)) : pCur.key) + "）：" + stemObj.chain.replace(/→/g, "，接着");
+        var phFn = function(x) { return (isSlView && slCtx) ? plainSlPalHuman(x, slCtx) : plainPalHuman(x); };
+        cardHead = "聚焦" + phFn(focusB) + "（" + (pCur.isEmpty ? (pCur.isBlocked ? "空宫坐煞阻断借星" : ("空宫借" + pCur.oppTxt)) : pCur.key) + "）：" + stemObj.chain.replace(/→/g, "，接着");
         var jiB = sihuaLoc["忌"], luB = sihuaLoc["禄"];
-        cardTrouble = (jiB !== -1 ? (plainPalHuman(jiB) + "坐" + stemObj.jiStar + "化忌易紧绷") : (stemObj.jiStar + "化忌随本命位发作")) + "，并防" + plainPalHuman(stemObj.yangB) + "急躁摩擦。";
-        cardSolve = (luB !== -1 ? ("从" + plainPalHuman(luB) + stemObj.luStar + "化禄") : ("借" + stemObj.luStar + "化禄")) + "与" + plainPalHuman(stemObj.luB) + "禄存活钱稳步回血。";
+        cardTrouble = (jiB !== -1 ? (phFn(jiB) + "坐" + stemObj.jiStar + "化忌易紧绷") : (stemObj.jiStar + "化忌随本命位发作")) + "，并防" + phFn(stemObj.yangB) + "急躁摩擦。";
+        cardSolve = (luB !== -1 ? ("从" + phFn(luB) + stemObj.luStar + "化禄") : ("借" + stemObj.luStar + "化禄")) + "与" + phFn(stemObj.luB) + "禄存活钱稳步回血。";
       }
 
       var mQuickList = [
-        { k: "yang", lbl: "擎羊·" + BRANCHES[stemObj.yangB] },
-        { k: "tuo", lbl: "陀罗·" + BRANCHES[stemObj.tuoB] },
-        { k: "lu", lbl: "禄存·" + BRANCHES[stemObj.luB] },
-        { k: "sihua", lbl: "四化链" },
+        { k: "yang", lbl: (isSlView ? "小羊·" : "擎羊·") + BRANCHES[stemObj.yangB] },
+        { k: "tuo", lbl: (isSlView ? "小陀·" : "陀罗·") + BRANCHES[stemObj.tuoB] },
+        { k: "lu", lbl: (isSlView ? "小禄·" : "禄存·") + BRANCHES[stemObj.luB] },
+        { k: "sihua", lbl: isSlView ? "小限四化" : "四化链" },
         { k: "cell", lbl: "单宫·" + BRANCHES[state.tappedBranch] }
       ];
-      if (mCtx) mQuickList.unshift({ k: "month", lbl: "流月·" + mCtx.monthShort + mCtx.mStemObj.name });
+      if (state.slEnabled && slCtx) mQuickList.unshift({ k: "smallLimit", lbl: "小限·" + slCtx.gz });
+      if (mCtx && !isSlView) mQuickList.unshift({ k: "month", lbl: "流月·" + mCtx.monthShort + mCtx.mStemObj.name });
       var mEntryPills = mQuickList.map(function(it) {
         return '<button type="button" class="zw-m-bc-epill' + (state.entry === it.k ? ' active' : '') + '" data-mquick-entry="' + it.k + '">' + it.lbl + '</button>';
       }).join("");
 
       var mQuickMonthBar = "";
-      if (mCtx) {
+      if (mCtx && !isSlView) {
         var canSwap = mCtx.solarInfo.segments.length > 1;
         mQuickMonthBar = '<div class="zw-m-mth-quick">' +
           '<button type="button" class="zw-m-mth-step" data-m-mstep="-1" aria-label="上一农历月">‹</button>' +
@@ -9274,11 +10185,13 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     // 4. Tab 2 拆解页吸顶摘要条 & 章尾翻页按钮
     var detailInfo = document.getElementById("mDetailInfo");
     if (detailInfo) {
-      var curFocusTxt = (state.entry === "month" && mCtx)
-        ? (mCtx.monthShort + "·" + mCtx.activeSeg.gz + "干(月命" + BRANCHES[mCtx.monthMingBranch] + ")")
-        : (anchorB !== -1
-            ? (BRANCHES[anchorB] + getPalLabel(anchorB) + "·" + formatPalStars(gStars, anchorB, stemObj, sihuaMap).key)
-            : (stemObj.name + "干四化(" + stemObj.jiStar + "忌→" + stemObj.luStar + "禄)"));
+      var curFocusTxt = (state.entry === "smallLimit" && slCtx)
+        ? ("小限" + slCtx.gz + "·心态检验")
+        : ((state.entry === "month" && mCtx)
+            ? (mCtx.monthShort + "·" + mCtx.activeSeg.gz + "干(月命" + BRANCHES[mCtx.monthMingBranch] + ")")
+            : (anchorB !== -1
+                ? (BRANCHES[anchorB] + activePalLbl(anchorB) + "·" + formatPalStars(gStars, anchorB, stemObj, sihuaMap).key)
+                : (stemObj.name + "干四化(" + stemObj.jiStar + "忌→" + stemObj.luStar + "禄)")));
       detailInfo.textContent = BRANCHES[state.zwIdx] + "盘 " + filmShort + " ｜ " + curFocusTxt;
     }
     var detailToggle = document.getElementById("mBtnToggleDetailBoard");
@@ -9292,8 +10205,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       noteToggle.textContent = state.noteBoardOpen ? "收起盘面 ▴" : "看盘参考 ▾";
     }
 
-    var nextOrder = mCtx ? ["month", "yang", "tuo", "lu", "sihua", "cell"] : ["yang", "tuo", "lu", "sihua", "cell"];
-    var nextLabelMap = { month: "流月节气切入", yang: "擎羊切入", tuo: "陀罗切入", lu: "禄存切入", sihua: "四化链切入", cell: "点选单宫" };
+    var nextOrder = (state.slEnabled && isSlView)
+      ? ["smallLimit", "yang", "tuo", "lu", "sihua", "cell"]
+      : (mCtx ? ["month", "yang", "tuo", "lu", "sihua", "cell"] : ["yang", "tuo", "lu", "sihua", "cell"]);
+    var nextLabelMap = { smallLimit: "小限心态交叉检验", month: "流月节气切入", yang: isSlView ? "小羊切入" : "擎羊切入", tuo: isSlView ? "小陀切入" : "陀罗切入", lu: isSlView ? "小禄存切入" : "禄存切入", sihua: isSlView ? "小限四化" : "四化链切入", cell: "点选单宫" };
     var curIdx = nextOrder.indexOf(state.entry);
     var nextKey = nextOrder[(curIdx === -1 ? 0 : (curIdx + 1) % nextOrder.length)];
     var nextBtn = document.getElementById("mBtnNextEntry");
@@ -9303,11 +10218,11 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     }
 
     // 5. Bottom Sheet 同步渲染
-    renderMobileSheets(gStars, stemObj, sihuaMap, activeTjIdx, tjOriginB, luanB, xiB, mCtx);
+    renderMobileSheets(gStars, stemObj, sihuaMap, activeTjIdx, tjOriginB, luanB, xiB, mCtx, slCtx, isSlView);
     updateHubBadgesUI();
   }
 
-  function renderMobileSheets(gStars, stemObj, sihuaMap, activeTjIdx, tjOriginB, luanB, xiB, mCtx) {
+  function renderMobileSheets(gStars, stemObj, sihuaMap, activeTjIdx, tjOriginB, luanB, xiB, mCtx, slCtx, isSlView) {
     var backdrop = document.getElementById("mSheetBackdrop");
     var pSheet = document.getElementById("mPickerSheet");
     var palSheet = document.getElementById("mPalaceSheet");
@@ -9335,7 +10250,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
             var weiS = g[7].length ? g[7].map(function(x){return SHORT_STAR[x];}).join("") : "空";
             html += '<button type="button" class="zw-m-pitem' + (i === state.zwIdx ? ' active' : '') + '" data-m-zw="' + i + '">' +
               '<span class="zw-m-pitem-m">紫微在' + BRANCHES[i] + '</span>' +
-              '<span class="zw-m-pitem-s">' + (i === 1 ? "未:相·本盘" : ("未:" + weiS)) + '</span>' +
+              '<span class="zw-m-pitem-s">' + (i === 1 ? "未:相·示例" : ("未:" + weiS)) + '</span>' +
             '</button>';
           }
           html += '</div>';
@@ -9364,6 +10279,50 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
             '</button>';
           }
           html += '</div>';
+        } else if (state.pickerTab === "smallLimit") {
+          var slP = slCtx || computeSmallLimitRuntime(gStars);
+          html = '<div class="zw-m-preset-row">' +
+            '<button type="button" class="zw-m-preset-btn' + (state.slEnabled ? ' active' : '') + '" data-m-toggle-sl="1">' + (state.slEnabled ? '小限已开(点关闭)' : '开启小限检验') + '</button>' +
+            '<button type="button" class="zw-m-preset-btn" data-m-preset-sl="1">乙亥年示例·男·虚33→乙酉</button>' +
+          '</div>';
+          if (state.slEnabled) {
+            html += '<div class="zw-m-mth-sec"><span class="zw-m-mth-seclbl">平行视图切换（绝不混叠 · 不用小限月）</span>' +
+              '<div class="zw-m-mth-segrow">' +
+                '<button type="button" class="zw-m-pitem' + (state.slView !== "smallLimit" ? ' active' : '') + '" data-m-slview="yearly"><span class="zw-m-pitem-m">流年盘</span><span class="zw-m-pitem-s">外界环境</span></button>' +
+                '<button type="button" class="zw-m-pitem' + (state.slView === "smallLimit" ? ' active' : '') + '" data-m-slview="smallLimit"><span class="zw-m-pitem-m">小限盘</span><span class="zw-m-pitem-s">' + slP.gz + '主动心态</span></button>' +
+              '</div></div>';
+          }
+          html += '<div class="zw-m-mth-sec"><span class="zw-m-mth-seclbl">① 生肖三合起1虚岁 + 顺逆与虚岁</span>' +
+            '<div class="zw-m-pgrid-4" style="margin-bottom:8px">' +
+            SL_TRIADS.map(function(tr, idx) {
+              return '<button type="button" class="zw-m-pitem' + (!state.slUseManual && idx === state.slTriadIdx ? ' active' : '') + '" data-m-sl-triad="' + idx + '">' +
+                '<span class="zw-m-pitem-m">' + tr.label + '</span>' +
+                '<span class="zw-m-pitem-s">' + tr.zodiac + '→' + tr.startName + '</span>' +
+              '</button>';
+            }).join("") + '</div>' +
+            '<div class="zw-m-preset-row">' +
+              '<button type="button" class="zw-m-preset-btn' + (!state.slUseManual && state.slGender === "男" ? ' active' : '') + '" data-m-sl-gender="男">男顺</button>' +
+              '<button type="button" class="zw-m-preset-btn' + (!state.slUseManual && state.slGender === "女" ? ' active' : '') + '" data-m-sl-gender="女">女逆</button>' +
+              '<button type="button" class="zw-m-preset-btn" data-m-sl-age="-1">虚岁 −</button>' +
+              '<button type="button" class="zw-m-preset-btn active" data-m-sl-age="0">虚 ' + state.slNominalAge + ' 岁</button>' +
+              '<button type="button" class="zw-m-preset-btn" data-m-sl-age="1">虚岁 +</button>' +
+            '</div></div>';
+          html += '<div class="zw-m-mth-sec"><span class="zw-m-mth-seclbl">② 生年天干（五虎遁定十二宫宫干）</span><div class="zw-m-pgrid-5">' +
+            STEMS.map(function(st, idx) {
+              return '<button type="button" class="zw-m-pitem' + (idx === state.slBirthStemIdx ? ' active' : '') + '" data-m-sl-bstem="' + idx + '">' +
+                '<span class="zw-m-pitem-m">' + st.name + '年</span>' +
+                '<span class="zw-m-pitem-s">寅起' + STEMS[((idx % 5) * 2 + 2) % 10].name + '</span>' +
+              '</button>';
+            }).join("") + '</div></div>';
+          html += '<div class="zw-m-mth-sec"><span class="zw-m-mth-seclbl">③ 或直接点选小限命宫落格（当前：' + slP.gz + '）</span><div class="zw-m-pgrid-4">';
+          for (var msb = 0; msb < 12; msb++) {
+            var mpSt = STEMS[getPalaceStemByBirthStem(state.slBirthStemIdx, msb)];
+            html += '<button type="button" class="zw-m-pitem' + (state.slEnabled && msb === slP.slMingBranch ? ' active' : '') + '" data-m-sl-branch="' + msb + '">' +
+              '<span class="zw-m-pitem-m">' + mpSt.name + BRANCHES[msb] + '</span>' +
+              '<span class="zw-m-pitem-s">' + (msb === slP.slMingBranch ? '小限命' : BRANCH_WX[msb]) + '</span>' +
+            '</button>';
+          }
+          html += '</div></div>';
         } else if (state.pickerTab === "taiji") {
           html = '<div class="zw-m-pgrid-3">';
           for (var ti = 0; ti < 12; ti++) {
@@ -9427,19 +10386,28 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       var t2Info = formatPalStars(gStars, t2B, stemObj, sihuaMap);
       var ahInfo = formatPalStars(gStars, ahB, stemObj, sihuaMap);
 
+      var palLblSheet = function(x) { return (isSlView && slCtx) ? slCtx.cellMeta[x].slPalShort : getPalLabel(x); };
       var hits = [];
-      if (tb === stemObj.yangB) hits.push(stemObj.name + "干擎羊（明刀快切）");
-      if (tb === stemObj.tuoB) hits.push(stemObj.name + "干陀罗（暗磨拉锯）");
-      if (tb === stemObj.luB) hits.push(stemObj.name + "干禄存（活钱蓄水·羊陀夹守）");
-      if (tb === luanB) hits.push("流年红鸾");
-      if (tb === xiB) hits.push("流年天喜");
+      if (tb === stemObj.yangB) hits.push(stemObj.name + "干" + (isSlView ? "小限擎羊" : "擎羊") + "（明刀快切）");
+      if (tb === stemObj.tuoB) hits.push(stemObj.name + "干" + (isSlView ? "小限陀罗" : "陀罗") + "（暗磨拉锯）");
+      if (tb === stemObj.luB) hits.push(stemObj.name + "干" + (isSlView ? "小限禄存" : "禄存") + "（活钱蓄水·羊陀夹守）");
+      if (!isSlView && tb === luanB) hits.push("流年红鸾");
+      if (!isSlView && tb === xiB) hits.push("流年天喜");
       gStars[tb].forEach(function(sn) {
-        if (sihuaMap[sn]) hits.push(sn + "化" + sihuaMap[sn]);
+        if (sihuaMap[sn]) hits.push((isSlView ? "小限" : "") + sn + "化" + sihuaMap[sn]);
       });
+
+      var slSheetRow = "";
+      if (isSlView && slCtx) {
+        slSheetRow = '<div class="zw-m-ps-row"><span class="zw-m-ps-k">小限心态视图（平行对照流年 · 不混叠）</span>' +
+          slCtx.cellMeta[tb].slPalFull + '（对应流年：' + getPalLabel(tb) + '）' +
+          (slCtx.cellMeta[tb].blockedBySl ? '<br><strong style="color:var(--zw-red)">空宫踩小限煞曜当场阻断借星</strong>' : '') +
+        '</div>';
+      }
 
       var mSheetRow = "";
       var mTitleNote = "";
-      if (mCtx) {
+      if (mCtx && !isSlView) {
         var mcm = mCtx.cellMeta[tb];
         var mHits = [];
         if (mcm.dblYang) mHits.push("双擎羊共振");
@@ -9470,17 +10438,18 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       }
 
       var ptEl = document.getElementById("mPalaceTitle");
-      if (ptEl) ptEl.textContent = BRANCHES[tb] + "宫 · " + getPalLabel(tb) + "（" + BRANCH_WX[tb] + "）" + mTitleNote + tjNote;
+      if (ptEl) ptEl.textContent = BRANCHES[tb] + "宫 · " + palLblSheet(tb) + "（" + BRANCH_WX[tb] + "）" + mTitleNote + tjNote;
 
       var pbEl = document.getElementById("mPalaceBody");
       if (pbEl) {
         pbEl.innerHTML =
           '<div class="zw-m-ps-list">' +
+            slSheetRow +
             mSheetRow +
-            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">本宫星曜与流年筹码</span>' + pInfo.fullText + (hits.length ? ('<br><strong style="color:var(--zw-red)">叠入：' + hits.join(" · ") + '</strong>') : '') + '</div>' +
-            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">对宫照冲 · ' + BRANCHES[oppB] + getPalLabel(oppB) + '</span>' + oppInfo.fullText + '</div>' +
-            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">三合两翼</span>' + BRANCHES[t1B] + getPalLabel(t1B) + '（' + t1Info.key + '） ｜ ' + BRANCHES[t2B] + getPalLabel(t2B) + '（' + t2Info.key + '）</div>' +
-            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">六合暗合 · ' + BRANCHES[tb] + '↔' + BRANCHES[ahB] + getPalLabel(ahB) + '</span>' + ahInfo.fullText + '</div>' +
+            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">本宫星曜与' + (isSlView ? '小限' : '流年') + '筹码</span>' + pInfo.fullText + (hits.length ? ('<br><strong style="color:var(--zw-red)">叠入：' + hits.join(" · ") + '</strong>') : '') + '</div>' +
+            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">对宫照冲 · ' + BRANCHES[oppB] + palLblSheet(oppB) + '</span>' + oppInfo.fullText + '</div>' +
+            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">三合两翼</span>' + BRANCHES[t1B] + palLblSheet(t1B) + '（' + t1Info.key + '） ｜ ' + BRANCHES[t2B] + palLblSheet(t2B) + '（' + t2Info.key + '）</div>' +
+            '<div class="zw-m-ps-row"><span class="zw-m-ps-k">六合暗合 · ' + BRANCHES[tb] + '↔' + BRANCHES[ahB] + palLblSheet(ahB) + '</span>' + ahInfo.fullText + '</div>' +
           '</div>';
       }
     }
@@ -9858,11 +10827,154 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     renderBoardAndOutput();
   });
 
+  // 虚岁小限胶片事件绑定（含自动暂收流月与一键镜像切换）
+  function activateSmallLimitView(silent) {
+    state.slEnabled = true;
+    state.slView = "smallLimit";
+    if (state.monthEnabled) {
+      state.monthEnabled = false;
+      if (!silent) showToast("三合规矩：流月随流年斗君与节气走，不用小限月（已自动暂收流月）");
+    }
+    state.entry = "smallLimit";
+    state.revealedSteps = {};
+    renderControls();
+    renderBoardAndOutput();
+  }
+
+  function switchSlViewMode(mode) {
+    if (mode === "smallLimit") {
+      activateSmallLimitView(false);
+    } else {
+      state.slView = "yearly";
+      if (state.entry === "smallLimit") state.entry = "yang";
+      state.revealedSteps = {};
+      renderControls();
+      renderBoardAndOutput();
+    }
+  }
+
+  function applyBoss2027SmallLimitPreset() {
+    state.zwIdx = 1;
+    state.stemIdx = 3;
+    state.liuBranch = 7;
+    state.slBirthStemIdx = 1;
+    state.slTriadIdx = 3;
+    state.slGender = "男";
+    state.slNominalAge = 33;
+    state.slUseManual = false;
+    state.slManualStemIdx = -1;
+    activateSmallLimitView(false);
+  }
+
+  var btnToggleSlLayer = document.getElementById("btnToggleSlLayer");
+  if (btnToggleSlLayer) {
+    btnToggleSlLayer.addEventListener("click", function() {
+      if (state.slEnabled) {
+        state.slEnabled = false;
+        state.slView = "yearly";
+        if (state.entry === "smallLimit") state.entry = "yang";
+        state.revealedSteps = {};
+        renderControls();
+        renderBoardAndOutput();
+      } else {
+        activateSmallLimitView(false);
+      }
+    });
+  }
+  var btnPresetBossSl = document.getElementById("btnPresetBoss2027Sl");
+  if (btnPresetBossSl) {
+    btnPresetBossSl.addEventListener("click", applyBoss2027SmallLimitPreset);
+  }
+  var elSlTriadBind = document.getElementById("slTriadBar");
+  if (elSlTriadBind) {
+    elSlTriadBind.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-sl-triad]");
+      if (!btn) return;
+      state.slTriadIdx = parseInt(btn.getAttribute("data-sl-triad"), 10);
+      state.slUseManual = false;
+      activateSmallLimitView(false);
+    });
+  }
+  var elSlGenderBind = document.getElementById("slGenderBar");
+  if (elSlGenderBind) {
+    elSlGenderBind.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-sl-gender]");
+      if (!btn) return;
+      state.slGender = btn.getAttribute("data-sl-gender");
+      state.slUseManual = false;
+      activateSmallLimitView(false);
+    });
+  }
+  var btnSlAgeDown = document.getElementById("btnSlAgeDown");
+  if (btnSlAgeDown) {
+    btnSlAgeDown.addEventListener("click", function() {
+      state.slNominalAge = Math.max(1, (state.slNominalAge || 1) - 1);
+      state.slUseManual = false;
+      activateSmallLimitView(false);
+    });
+  }
+  var btnSlAgeUp = document.getElementById("btnSlAgeUp");
+  if (btnSlAgeUp) {
+    btnSlAgeUp.addEventListener("click", function() {
+      state.slNominalAge = Math.min(120, (state.slNominalAge || 1) + 1);
+      state.slUseManual = false;
+      activateSmallLimitView(false);
+    });
+  }
+  var inputSlAge = document.getElementById("inputSlAge");
+  if (inputSlAge) {
+    inputSlAge.addEventListener("change", function() {
+      var v = parseInt(this.value, 10);
+      state.slNominalAge = isNaN(v) ? 33 : Math.min(120, Math.max(1, v));
+      state.slUseManual = false;
+      activateSmallLimitView(false);
+    });
+  }
+  var elSlBsBind = document.getElementById("slBirthStemStrip");
+  if (elSlBsBind) {
+    elSlBsBind.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-sl-bstem]");
+      if (!btn) return;
+      state.slBirthStemIdx = parseInt(btn.getAttribute("data-sl-bstem"), 10);
+      state.slManualStemIdx = -1;
+      activateSmallLimitView(false);
+    });
+  }
+  var elSlBrBind = document.getElementById("slBranchStrip");
+  if (elSlBrBind) {
+    elSlBrBind.addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-sl-branch]");
+      if (!btn) return;
+      state.slUseManual = true;
+      state.slManualBranch = parseInt(btn.getAttribute("data-sl-branch"), 10);
+      state.slManualStemIdx = -1;
+      activateSmallLimitView(false);
+    });
+  }
+  var elSlCompareBar = document.getElementById("zwSlCompareBar");
+  if (elSlCompareBar) {
+    elSlCompareBar.addEventListener("click", function(e) {
+      if (e.target.closest("#btnCloseSlBar")) {
+        state.slEnabled = false;
+        state.slView = "yearly";
+        if (state.entry === "smallLimit") state.entry = "yang";
+        state.revealedSteps = {};
+        renderControls();
+        renderBoardAndOutput();
+        return;
+      }
+      var vBtn = e.target.closest("[data-slview]");
+      if (!vBtn) return;
+      switchSlViewMode(vBtn.getAttribute("data-slview"));
+    });
+  }
+
   // 流月节气胶片抽屉事件绑定
   function applyBoss2027MonthPreset() {
     state.zwIdx = 1;
     state.stemIdx = 3;
     state.liuBranch = 7;
+    if (isSmallLimitView()) state.slView = "yearly";
     state.monthEnabled = true;
     state.doujunBranch = 5;
     state.lunarMonth = 6;
@@ -9874,6 +10986,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   }
 
   function stepLunarMonth(delta) {
+    if (isSmallLimitView()) state.slView = "yearly";
     state.monthEnabled = true;
     state.lunarMonth = ((state.lunarMonth - 1 + delta + 12) % 12) + 1;
     state.jieqiSegIdx = pickDefaultSegIdx(getMonthSolarInfo(state.stemIdx, state.liuBranch, state.lunarMonth));
@@ -9887,6 +11000,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     btnToggleML.addEventListener("click", function() {
       state.monthEnabled = !state.monthEnabled;
       if (state.monthEnabled) {
+        if (isSmallLimitView()) {
+          state.slView = "yearly";
+          showToast("已切回流年盘并开启流月（流月随流年斗君与节气走）");
+        }
         state.jieqiSegIdx = pickDefaultSegIdx(getMonthSolarInfo(state.stemIdx, state.liuBranch, state.lunarMonth));
         state.entry = "month";
       } else if (state.entry === "month") {
@@ -9906,6 +11023,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     elMonthStrip.addEventListener("click", function(e) {
       var btn = e.target.closest("[data-lmonth]");
       if (!btn) return;
+      if (isSmallLimitView()) {
+        state.slView = "yearly";
+        showToast("已切回流年盘并开启流月（流月随流年斗君与节气走）");
+      }
       state.monthEnabled = true;
       state.lunarMonth = parseInt(btn.getAttribute("data-lmonth"), 10);
       state.jieqiSegIdx = pickDefaultSegIdx(getMonthSolarInfo(state.stemIdx, state.liuBranch, state.lunarMonth));
@@ -9920,6 +11041,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     elJieqiBar.addEventListener("click", function(e) {
       var btn = e.target.closest("[data-jqseg]");
       if (!btn) return;
+      if (isSmallLimitView()) state.slView = "yearly";
       state.monthEnabled = true;
       state.jieqiSegIdx = parseInt(btn.getAttribute("data-jqseg"), 10);
       state.revealedSteps = {};
@@ -9982,6 +11104,10 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
     var tab = e.target.closest("[data-entry]");
     if (!tab) return;
     state.entry = tab.getAttribute("data-entry");
+    if (state.entry === "smallLimit") {
+      activateSmallLimitView(false);
+      return;
+    }
     if (state.entry === "taiji") {
       if (state.taijiIdx === 0) {
         state.taijiIdx = 4; // 初次点进「宫位太极」默认切到最直观的「财帛宫（钱的视角）」
@@ -9997,16 +11123,21 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
   });
 
   document.getElementById("zwBoard").addEventListener("click", function(e) {
+    var centerSlBtn = e.target.closest("[data-center-slview]");
+    if (centerSlBtn) {
+      switchSlViewMode(centerSlBtn.getAttribute("data-center-slview"));
+      return;
+    }
     var cell = e.target.closest("[data-branch]");
     if (!cell) return;
     var b = parseInt(cell.getAttribute("data-branch"), 10);
     state.tappedBranch = b;
     var isMobile = (typeof window !== "undefined" && window.innerWidth < 920);
-    var stemObj = STEMS[state.stemIdx];
-    if (state.entry !== "taiji" && !(isMobile && state.entry === "month")) {
-      if (b === stemObj.yangB) state.entry = "yang";
-      else if (b === stemObj.tuoB) state.entry = "tuo";
-      else if (b === stemObj.luB) state.entry = "lu";
+    var activeStClick = isSmallLimitView() ? computeSmallLimitRuntime(buildGridStars(state.zwIdx)).slStemObj : STEMS[state.stemIdx];
+    if (state.entry !== "taiji" && !(isMobile && (state.entry === "month" || state.entry === "smallLimit"))) {
+      if (b === activeStClick.yangB) state.entry = "yang";
+      else if (b === activeStClick.tuoB) state.entry = "tuo";
+      else if (b === activeStClick.luB) state.entry = "lu";
       else state.entry = "cell";
     }
     if (isMobile && (state.mobileTab === "board" || state.mobileTab === "taiji")) {
@@ -10488,9 +11619,74 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
         renderBoardAndOutput();
         return;
       }
+      if (e.target.closest("[data-m-toggle-sl]")) {
+        if (state.slEnabled) {
+          state.slEnabled = false;
+          state.slView = "yearly";
+          if (state.entry === "smallLimit") state.entry = "yang";
+          state.revealedSteps = {};
+          renderControls();
+          renderBoardAndOutput();
+        } else {
+          activateSmallLimitView(false);
+        }
+        return;
+      }
+      if (e.target.closest("[data-m-preset-sl]")) {
+        applyBoss2027SmallLimitPreset();
+        return;
+      }
+      var mSlViewBtn = e.target.closest("[data-m-slview]");
+      if (mSlViewBtn) {
+        switchSlViewMode(mSlViewBtn.getAttribute("data-m-slview"));
+        return;
+      }
+      var mSlTrBtn = e.target.closest("[data-m-sl-triad]");
+      if (mSlTrBtn) {
+        state.slTriadIdx = parseInt(mSlTrBtn.getAttribute("data-m-sl-triad"), 10);
+        state.slUseManual = false;
+        activateSmallLimitView(false);
+        return;
+      }
+      var mSlGenBtn = e.target.closest("[data-m-sl-gender]");
+      if (mSlGenBtn) {
+        state.slGender = mSlGenBtn.getAttribute("data-m-sl-gender");
+        state.slUseManual = false;
+        activateSmallLimitView(false);
+        return;
+      }
+      var mSlAgeBtn = e.target.closest("[data-m-sl-age]");
+      if (mSlAgeBtn) {
+        var deltaA = parseInt(mSlAgeBtn.getAttribute("data-m-sl-age"), 10);
+        if (deltaA !== 0) {
+          state.slNominalAge = Math.min(120, Math.max(1, (state.slNominalAge || 1) + deltaA));
+          state.slUseManual = false;
+          activateSmallLimitView(false);
+        }
+        return;
+      }
+      var mSlBsBtn = e.target.closest("[data-m-sl-bstem]");
+      if (mSlBsBtn) {
+        state.slBirthStemIdx = parseInt(mSlBsBtn.getAttribute("data-m-sl-bstem"), 10);
+        state.slManualStemIdx = -1;
+        activateSmallLimitView(false);
+        return;
+      }
+      var mSlBrBtn = e.target.closest("[data-m-sl-branch]");
+      if (mSlBrBtn) {
+        state.slUseManual = true;
+        state.slManualBranch = parseInt(mSlBrBtn.getAttribute("data-m-sl-branch"), 10);
+        state.slManualStemIdx = -1;
+        activateSmallLimitView(false);
+        return;
+      }
       if (e.target.closest("[data-m-toggle-month]")) {
         state.monthEnabled = !state.monthEnabled;
         if (state.monthEnabled) {
+          if (isSmallLimitView()) {
+            state.slView = "yearly";
+            showToast("已切回流年盘并开启流月（流月随流年斗君与节气走）");
+          }
           state.jieqiSegIdx = pickDefaultSegIdx(getMonthSolarInfo(state.stemIdx, state.liuBranch, state.lunarMonth));
           state.entry = "month";
         } else if (state.entry === "month") {
@@ -10507,6 +11703,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       }
       var mJqBtn = e.target.closest("[data-m-jqseg]");
       if (mJqBtn) {
+        if (isSmallLimitView()) state.slView = "yearly";
         state.monthEnabled = true;
         state.jieqiSegIdx = parseInt(mJqBtn.getAttribute("data-m-jqseg"), 10);
         state.entry = "month";
@@ -10517,6 +11714,7 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       }
       var mLmBtn = e.target.closest("[data-m-lmonth]");
       if (mLmBtn) {
+        if (isSmallLimitView()) state.slView = "yearly";
         state.monthEnabled = true;
         state.lunarMonth = parseInt(mLmBtn.getAttribute("data-m-lmonth"), 10);
         state.jieqiSegIdx = pickDefaultSegIdx(getMonthSolarInfo(state.stemIdx, state.liuBranch, state.lunarMonth));
@@ -10607,7 +11805,12 @@ body[data-app-mode="sandbox"] .zc-mode-right .zc-chart-only { display: none !imp
       }
       var eq = e.target.closest("[data-mquick-entry]");
       if (eq) {
-        state.entry = eq.getAttribute("data-mquick-entry");
+        var nextE = eq.getAttribute("data-mquick-entry");
+        if (nextE === "smallLimit") {
+          activateSmallLimitView(false);
+          return;
+        }
+        state.entry = nextE;
         state.revealedSteps = {};
         renderBoardAndOutput();
       }
