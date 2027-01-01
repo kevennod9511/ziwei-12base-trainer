@@ -4867,6 +4867,55 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
   font-weight: 500;
   color: var(--zc-ink-3);
 }
+.zc-ai-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+  border: 1px solid var(--zc-line);
+  border-radius: 12px;
+  background: var(--zc-surface);
+}
+.zc-ai-bar-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--zc-ink-2);
+  white-space: nowrap;
+}
+.zc-ai-bar-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.zc-ai-copy-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--zc-line-strong);
+  background: #ffffff;
+  color: var(--zc-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.zc-ai-copy-btn:hover {
+  border-color: var(--zc-primary);
+  background: var(--zc-primary-soft);
+  color: var(--zc-primary);
+}
+.zc-ai-copy-btn.is-copied {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #15803d;
+}
 
 .zc-form-grid {
   display: grid;
@@ -8168,6 +8217,12 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
         </div>
 
         <div class="zc-stage-right">
+          <div class="zc-ai-bar" id="zcAiBar">
+            <span class="zc-ai-bar-lbl">问盘工具</span>
+            <div class="zc-ai-bar-acts">
+              <button type="button" class="zc-ai-copy-btn" id="zcBtnCopyAiPrompt">复制问盘</button>
+            </div>
+          </div>
 
           <section class="zc-drilldown" id="zcDrilldown" aria-label="宫位与星曜渐进下钻"></section>
         </div>
@@ -18483,6 +18538,19 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     var prompt = buildAskPromptText(customBranch);
     copyTextSafe(prompt, "已复制当前盘面，已复制，可粘贴到任意笔记或 AI 工具中记录分析");
   }
+  window.__zwSandboxGetAskPrompt = function () {
+    var txt = buildAskPromptText();
+    var stemObj = STEMS[state.stemIdx];
+    var filmLabel = state.liuBranch === -1 ? (stemObj.name + "干纯底图") : (stemObj.name + BRANCHES[state.liuBranch] + "年");
+    return {
+      art: "ziwei",
+      artLabel: "紫微斗数",
+      title: "沙盘 · 紫微在" + BRANCHES[state.zwIdx] + " × " + filmLabel,
+      chartKey: "ziwei-sandbox|" + state.zwIdx + "|" + state.stemIdx + "|" + state.liuBranch + "|" + state.entry + "|" + state.tappedBranch,
+      chartContext: txt,
+      promptText: txt
+    };
+  };
   var mBtnAsk = document.getElementById("mBtnAsk");
   if (mBtnAsk) mBtnAsk.addEventListener("click", function() { handleAskClick(); });
   var btnAskDesktop = document.getElementById("btnAskDesktop");
@@ -27100,6 +27168,171 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
       });
     }
   }
+
+  // ==================== 一键「复制问盘」结构化紫微盘面账本与统一钩子 ====================
+  function buildZiweiChartAiPayload() {
+    if (state.appMode === "sandbox" && typeof window.__zwSandboxGetAskPrompt === "function") {
+      return window.__zwSandboxGetAskPrompt();
+    }
+    var chart = state.chart;
+    if (!chart) return null;
+    var b = chart.basicInfo;
+    var layer = getActiveLayerKey();
+    var layerNameMap = { natal: "本命原盘", decadal: "大限叠盘", yearly: "流年叠盘", smallLimit: "小限心态叠盘", monthly: "流月节气叠盘" };
+    var lines = [];
+    lines.push("【三合紫微斗数精准排盘账本】");
+    lines.push("命主：" + chart.meta.gender + " ｜ 五行局：" + b.fiveElementsClass + " ｜ 紫微在" + b.ziweiBranch);
+    lines.push("生辰：公历 " + b.solarDatePadded + " " + b.time + (b.lunarDate ? (" ｜ 农历 " + b.lunarDate) : "") + (chart.meta.trueSolarInfo && chart.meta.trueSolarInfo.enabled ? ("（真太阳时 " + chart.meta.trueSolarInfo.adjustedDateTime + "）") : ""));
+    lines.push("命身：命宫在" + b.mingBranch + " ｜ 身宫在" + b.shenPalaceName + "(" + b.shenBranch + ") ｜ 命主" + b.soulMaster + " ｜ 身主" + b.bodyMaster + (state.taijiPalace ? (" ｜ 当前立太极：" + state.taijiPalace) : ""));
+    lines.push("当前视角：" + (layerNameMap[layer] || layer));
+
+    if (chart.horoscope) {
+      var h = chart.horoscope;
+      lines.push("");
+      lines.push("一、当前激活运限层");
+      if (h.decadal) {
+        var dec = h.decadal;
+        var decSh = dec.sihua ? (dec.sihua.lu + "禄·" + dec.sihua.quan + "权·" + dec.sihua.ke + "科·" + dec.sihua.ji + "忌") : "";
+        var decLyt = dec.luYangTuo && dec.luYangTuo.lu ? (dec.luYangTuo.lu.branch + "大禄/" + dec.luYangTuo.yang.branch + "大羊/" + dec.luYangTuo.tuo.branch + "大陀") : "";
+        lines.push("- 大限：" + (dec.isChildLimit ? (dec.rangeText || "童限") : (dec.ganZhi + "大限（" + dec.rangeText + "，实岁）")) + (decSh ? (" ｜ 四化：" + decSh) : "") + (decLyt ? (" ｜ " + decLyt) : ""));
+      }
+      if (h.yearly) {
+        var yr = h.yearly;
+        var yrSh = yr.sihua ? (yr.sihua.lu + "禄·" + yr.sihua.quan + "权·" + yr.sihua.ke + "科·" + yr.sihua.ji + "忌") : "";
+        var yrLyt = yr.luYangTuo && yr.luYangTuo.lu ? (yr.luYangTuo.lu.branch + "流禄/" + yr.luYangTuo.yang.branch + "流羊/" + yr.luYangTuo.tuo.branch + "流陀") : "";
+        lines.push("- 流年：" + state.activeYear + " " + yr.yearGanZhi + "年（实" + h.realAge + "岁，流命在" + (yr.palaceBranch || "") + "）" + (yrSh ? (" ｜ 四化：" + yrSh) : "") + (yrLyt ? (" ｜ " + yrLyt) : ""));
+      }
+      if (h.smallLimit) {
+        var sl = h.smallLimit;
+        var slSh = sl.sihua ? (sl.sihua.lu + "禄·" + sl.sihua.quan + "权·" + sl.sihua.ke + "科·" + sl.sihua.ji + "忌") : "";
+        var slLyt = sl.luYangTuo && sl.luYangTuo.lu ? (sl.luYangTuo.lu.branch + "小禄/" + sl.luYangTuo.yang.branch + "小羊/" + sl.luYangTuo.tuo.branch + "小陀") : "";
+        lines.push("- 小限：虚" + sl.nominalAge + "岁 " + sl.ganZhi + "（小限命宫在" + (sl.palaceBranch || "") + "，纯看心态）" + (slSh ? (" ｜ 四化：" + slSh) : "") + (slLyt ? (" ｜ " + slLyt) : ""));
+      }
+      if (layer === "monthly") {
+        var me = getActiveMonthEntry();
+        var seg = me && me.segments[Math.min(state.activeJieqiSegIdx, me.segments.length - 1)];
+        if (me && seg) {
+          var moSh = seg.sihua ? (seg.sihua.lu + "禄·" + seg.sihua.quan + "权·" + seg.sihua.ke + "科·" + seg.sihua.ji + "忌") : "";
+          var moLyt = seg.luYangTuo && seg.luYangTuo.lu ? (seg.luYangTuo.lu.branch + "月禄/" + seg.luYangTuo.yang.branch + "月羊/" + seg.luYangTuo.tuo.branch + "月陀") : "";
+          lines.push("- 流月：" + state.activeYear + " " + me.shortMonthLabel + " · " + (seg.phaseLabel || "") + " " + seg.monthGanZhi + "（月命在" + (me.monthMingBranch || "") + "）" + (moSh ? (" ｜ 四化：" + moSh) : "") + (moLyt ? (" ｜ " + moLyt) : ""));
+        }
+      }
+    }
+
+    lines.push("");
+    lines.push("二、十二宫星曜、四化与借星阻断账本");
+    for (var i = 0; i < 12; i++) {
+      var pIdx = (b.mingIndex - i + 12) % 12;
+      var p = chart.palacesByBranchIndex[pIdx];
+      var ov = getPalaceOverlayData(pIdx);
+      var ovTags = [ov.tags.dec, ov.tags.yr, ov.tags.sl, ov.tags.mo].filter(Boolean).join("/");
+      var fmtStar = function (s) {
+        var dm = (ov.dynSihuaByStar[s.name] || []).map(function (d) { return d.prefix + d.mutagen; }).join("");
+        return s.name + (s.brightness || "") + (s.mutagen ? ("[" + s.mutagen + "]") : "") + (dm ? ("{" + dm + "}") : "");
+      };
+      var majorTxt = "";
+      if (!p.isEmptyPalace) {
+        majorTxt = p.majorStars.map(fmtStar).join("、");
+      } else if (ov.isBlocked) {
+        majorTxt = "空宫[借星阻断：被" + (ov.allBlockers || []).join("、") + "阻断不可借星]";
+      } else {
+        majorTxt = "空宫[可借对宫：" + (p.borrowedStars || []).map(function (s) { return s.name; }).join("、") + "]";
+      }
+      var auxArr = []
+        .concat((p.jiStars || []).map(fmtStar))
+        .concat((p.luMaStars || []).map(fmtStar))
+        .concat((p.luanXiStars || []).map(function (s) { return s.name; }))
+        .concat((p.shaStars || []).map(function (s) { return s.name + (s.brightness || ""); }));
+      var dynArr = (ov.dynChips || []).map(function (dc) { return dc.fullTitle || dc.text; });
+      var kongArr = [];
+      if (p.hasJieKong) kongArr.push("截空");
+      if (p.hasXunKong) kongArr.push("旬空");
+      var parts = [
+        p.stem + p.branch + " " + p.name + (p.isBodyPalace ? "(身)" : "") + (ovTags ? ("[" + ovTags + "]") : ""),
+        "主：" + majorTxt
+      ];
+      if (auxArr.length) parts.push("辅煞：" + auxArr.join("、"));
+      if (dynArr.length) parts.push("流曜：" + dynArr.join("、"));
+      if (kongArr.length) parts.push("空亡：" + kongArr.join("、"));
+      lines.push("- " + parts.join(" ｜ "));
+    }
+
+    var selP = chart.palacesByBranchIndex[state.selectedPalaceIdx];
+    if (selP) {
+      var oppP = chart.palacesByBranchIndex[selP.oppositeIndex];
+      var triPs = (selP.triadIndices || []).map(function (ti) { return chart.palacesByBranchIndex[ti]; }).filter(Boolean);
+      var ahP = chart.palacesByBranchIndex[selP.anheIndex];
+      lines.push("");
+      lines.push("三、当前聚焦宫位：" + selP.stem + selP.branch + selP.name + "（对宫：" + (oppP ? oppP.branch + oppP.name : "") + " ｜ 三合：" + triPs.map(function (x) { return x.branch + x.name; }).join("、") + " ｜ 暗合：" + (ahP ? ahP.branch + ahP.name : "") + "）");
+    }
+
+    var chartContext = lines.join("\n");
+    var guide = "以上是已严格核准的三合紫微斗数排盘账本（含实岁大限、虚岁小限、斗君节气流月与空宫借星阻断状态），无需重新排盘。请严格按正统三合紫微理法（严分本命态度 vs 运限现象、四化起忌终禄），用平实客观的大白话帮我重点推演：1. 原局核心性格底色、优势宫位与最关键痛点；2. 当前所选运限（大限/流年/小限/流月）的现实应事、机会窗口与踩雷预警；3. 给出可落地的现实避坑与借力建议。";
+    var title = chart.meta.gender + " · " + b.fiveElementsClass + " · 紫微在" + b.ziweiBranch + (layer !== "natal" ? (" · " + (layerNameMap[layer] || layer)) : "");
+    var chartKey = [
+      "ziwei-chart", chart.meta.gender, b.solarDatePadded, b.time, layer,
+      state.activeDecadeIdx, state.activeYear, state.activeMonth, state.activeJieqiSegIdx, state.taijiPalace
+    ].join("|");
+    return {
+      art: "ziwei",
+      artLabel: "紫微斗数",
+      title: title,
+      chartKey: chartKey,
+      chartContext: chartContext,
+      promptText: chartContext + "\n\n" + guide
+    };
+  }
+
+  function copyZiweiAiPrompt(btn) {
+    var payload = buildZiweiChartAiPayload();
+    if (!payload) {
+      showToast("请先排盘后再复制问盘提示词");
+      return;
+    }
+    var done = function () {
+      showToast("已复制问盘提示词");
+      if (btn) {
+        btn.classList.add("is-copied");
+        btn.textContent = "已复制 ✓";
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.textContent = "复制问盘";
+        }, 1800);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload.promptText).then(done, function () {
+        var ta = document.createElement("textarea");
+        ta.value = payload.promptText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        done();
+      });
+    } else {
+      var ta2 = document.createElement("textarea");
+      ta2.value = payload.promptText;
+      ta2.style.position = "fixed";
+      ta2.style.opacity = "0";
+      document.body.appendChild(ta2);
+      ta2.select();
+      document.execCommand("copy");
+      ta2.remove();
+      done();
+    }
+  }
+
+  var zcCopyAiBtn = document.getElementById("zcBtnCopyAiPrompt");
+  if (zcCopyAiBtn) {
+    zcCopyAiBtn.addEventListener("click", function () {
+      copyZiweiAiPrompt(zcCopyAiBtn);
+    });
+  }
+
+  window.__getChartAiPrompt = buildZiweiChartAiPayload;
 
   // Expose light inspection API for testing
   window.ZiweiChartUI = {
