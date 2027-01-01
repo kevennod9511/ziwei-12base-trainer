@@ -4,11 +4,12 @@
 
 # 紫微斗数纯净排盘 · 十二基本盘训练器 & 零依赖 MCP
 
-**零广告 · 纯离线单文件 HTML · 手机/桌面自适应 · 零依赖标准 MCP Server**
+**零广告 · 纯离线单文件 HTML · 手机/桌面自适应 · 零依赖标准 MCP Server · 北紫微 × 南子平一键互跳**
 
 [![在线直开体验](https://img.shields.io/badge/在线直开体验-GitHub_Pages-2563EB?style=for-the-badge)](https://kevennod9511.github.io/ziwei-12base-trainer/)
+[![四柱八字在线直开](https://img.shields.io/badge/南子平-四柱八字在线直开-1B7F4B?style=for-the-badge)](https://kevennod9511.github.io/san-shi-liuyao/bazi.html)
 [![30秒全景演示短片](https://img.shields.io/badge/30秒全景演示短片-MP4_1080P-C81E3A?style=for-the-badge)](https://github.com/kevennod9511/ziwei-12base-trainer/releases/tag/v2.0.0)
-[![姊妹仓：奇门·六壬·六爻](https://img.shields.io/badge/姊妹仓-奇门_·_六壬_·_六爻-0F766E?style=for-the-badge)](https://github.com/kevennod9511/san-shi-liuyao)
+[![姊妹仓：八字·六壬·奇门·六爻](https://img.shields.io/badge/姊妹仓-八字_·_六壬_·_奇门_·_六爻-0F766E?style=for-the-badge)](https://github.com/kevennod9511/san-shi-liuyao)
 [![MIT License](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](./LICENSE)
 
 </div>
@@ -31,7 +32,7 @@
 
 ## 1. 在线极简网页（排盘 ｜ 沙盘 双模）
 
-- **在线直开**：https://kevennod9511.github.io/ziwei-12base-trainer/ （自适应桌面双栏与手机竖屏，支持纯本地书签，零后端数据上传）
+- **在线直开**：https://kevennod9511.github.io/ziwei-12base-trainer/ （自适应桌面双栏与手机竖屏，支持纯本地书签，零后端数据上传；顶栏配齐五门快切胶囊，一键直达四柱八字 / 大六壬 / 奇门 / 六爻）
 - **单文件离线使用**：下载本仓库 `index.html`，双击即可在任意现代浏览器完整离线运行。
 
 ### 核心特性（普通排盘少见的硬核体验）
@@ -89,11 +90,15 @@
 
 ---
 
-## 姊妹开源工作台（东方三式与六爻）
+## 姊妹开源工作台（正统子平四柱八字 · 东方三式与六爻）
 
-如果你同时研习大六壬、奇门遁甲或六爻纳甲，欢迎查看同风格零广告开源姊妹仓：
-- **GitHub**：https://github.com/kevennod9511/san-shi-liuyao
-- **在线直开**：https://kevennod9511.github.io/san-shi-liuyao/
+与本仓「北紫微」顶栏一键互跳的同风格零广告开源姊妹仓，现已上线 **正统子平四柱八字**（天机式 8 列专业命盘 + 《子平真诠》十格推导 + 《穷通宝鉴》120 组调候 + 天干根气五行账本 + L1–L4 四级岁运应期）以及大六壬、时家奇门、六爻纳甲：
+
+- **GitHub 仓库**：https://github.com/kevennod9511/san-shi-liuyao
+- **四柱八字（正统子平）在线直开**：https://kevennod9511.github.io/san-shi-liuyao/bazi.html
+- **五门术数总门户**：https://kevennod9511.github.io/san-shi-liuyao/
+
+![四柱八字正统子平联动预览](./assets/bazi-mobile-showcase.jpg)
 
 ## 开源协议
 
