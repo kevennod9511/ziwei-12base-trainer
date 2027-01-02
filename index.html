@@ -7159,6 +7159,263 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
   font-family: inherit;
   resize: vertical;
 }
+/* Local Case Archive Drawer & Result Active Case Panel */
+.zc-case-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.zc-case-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--zc-line-strong);
+  border-radius: 10px;
+  background: var(--zc-surface);
+  color: var(--zc-ink);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.zc-case-search:focus { border-color: var(--zc-accent); }
+.zc-case-add-btn {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--zc-accent);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.zc-case-add-btn:hover { filter: brightness(1.06); }
+.zc-case-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.zc-case-filter-pill {
+  border: 1px solid var(--zc-line);
+  background: var(--zc-surface);
+  color: var(--zc-ink-2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zc-case-filter-pill.active {
+  border-color: var(--zc-accent);
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-case-card {
+  border: 1px solid var(--zc-line);
+  background: var(--zc-surface);
+  color: var(--zc-ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.zc-case-card:hover { border-color: var(--zc-line-strong); }
+.zc-case-card.active { border-color: var(--zc-accent); background: var(--zc-accent-soft); }
+.zc-case-card-main {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.zc-case-rel-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--zc-group);
+  color: var(--zc-ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.zc-case-facts-preview {
+  font-size: 12px;
+  color: var(--zc-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zc-case-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--zc-line);
+}
+.zc-case-card-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.zc-mini-act-btn {
+  border: 1px solid var(--zc-line-strong);
+  background: var(--zc-surface);
+  color: var(--zc-ink-2);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zc-mini-act-btn:hover { border-color: var(--zc-accent); color: var(--zc-accent); }
+.zc-mini-act-btn.is-primary {
+  border-color: transparent;
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-mini-act-btn.is-danger:hover,
+.zc-mini-act-btn.is-confirm {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #dc2626;
+}
+.zc-case-io-bar {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--zc-line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.zc-case-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.zc-case-form-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--zc-ink-2);
+  margin-bottom: 2px;
+  display: block;
+}
+.zc-case-form-acts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+.zc-art-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.zc-art-tag.is-ziwei {
+  background: rgba(196, 40, 48, 0.10);
+  color: #c42830;
+}
+.zc-art-tag.is-bazi {
+  background: rgba(27, 127, 75, 0.12);
+  color: #1b7f4b;
+}
+.zc-active-case-panel {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--zc-line);
+  border-radius: 14px;
+  background: var(--zc-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zc-active-case-panel .zc-case-facts {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.zc-active-case-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.zc-active-case-btn {
+  flex: 1 1 auto;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--zc-line-strong);
+  border-radius: 9px;
+  background: var(--zc-group);
+  color: var(--zc-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.zc-active-case-btn:hover { border-color: var(--zc-accent); color: var(--zc-accent); }
+.zc-active-case-btn.is-primary {
+  border-color: transparent;
+  background: var(--zc-accent-soft);
+  color: var(--zc-accent);
+}
+.zc-active-case-btn.is-open {
+  border-color: var(--zc-accent);
+  background: var(--zc-surface);
+  color: var(--zc-accent);
+}
+.zc-consult-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.zc-consult-head::-webkit-details-marker { display: none; }
+.zc-consult-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.zc-consult-title-txt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zc-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zc-consult-date {
+  font-size: 11.5px;
+  color: var(--zc-ink-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.zc-facts-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--zc-ink-2);
+}
 .zc-toast {
   position: fixed;
   left: 50%;
@@ -8111,7 +8368,7 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     </div>
   </div>
   <div class="zc-mode-right">
-    <button type="button" class="zc-top-pill zc-chart-only zc-input-only" id="zcTopDrawerBtn"><span>书签</span></button>
+    <button type="button" class="zc-top-pill zc-chart-only zc-input-only" id="zcTopDrawerBtn"><span>档案</span></button>
   </div>
 </header>
 
@@ -8204,7 +8461,7 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
         <button type="button" class="zc-result-summary" id="zcBirthCapsule" title="点击返回微调生辰">
           <div class="zc-bc-main" id="zcBirthCapsuleMain"></div>
         </button>
-        <button type="button" class="zc-result-cases-btn" id="zcResultCasesBtn" title="切换命主档案或书签"></button>
+        <button type="button" class="zc-result-cases-btn" id="zcResultCasesBtn" title="打开案主档案抽屉"></button>
       </div>
 
       <div class="zc-stage-grid">
@@ -8224,6 +8481,8 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
             </div>
           </div>
 
+          <section class="zc-active-case-panel" id="zcActiveCasePanel" style="display:none" aria-label="当前案主客观背景与推演对账"></section>
+
           <section class="zc-drilldown" id="zcDrilldown" aria-label="宫位与星曜渐进下钻"></section>
         </div>
       </div>
@@ -8231,9 +8490,9 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
   </div>
 
   <div class="zc-drawer-mask" id="zcDrawerMask"></div>
-  <aside class="zc-drawer" id="zcDrawer" aria-label="个案与书签抽屉">
+  <aside class="zc-drawer" id="zcDrawer" aria-label="案主档案抽屉">
     <div class="zc-drawer-head">
-      <h3 class="zc-drawer-title" id="zcDrawerTitle">书签</h3>
+      <h3 class="zc-drawer-title" id="zcDrawerTitle">案主档案</h3>
       <button type="button" class="zc-drawer-close" id="zcDrawerClose">完成</button>
     </div>
     <div class="zc-drawer-body" id="zcDrawerBody"></div>
@@ -23270,7 +23529,10 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
   if (!Core || !Dict) return;
 
   var IS_OSS_BUILD = Boolean(window.__ZIWEI_OSS_BUILD__);
+  var ARCHIVE_KEY = "EASTERN_CASES_ARCHIVE_V1";
   var BOOKMARK_KEY = "ziwei_pure_bookmarks_v1";
+  var CASE_REL_FILTERS = ["全部", "本人", "亲友", "客户", "研习"];
+  var CASE_REL_OPTIONS = ["本人", "亲友", "客户", "研习"];
   var MODE_KEY = "ziwei_app_mode_v1";
   var BIRTH_KEY = "ziwei_pure_last_birth_v1";
   var CLASSROOM_DONE_KEY = "ziwei_classroom_done_v1";
@@ -23449,6 +23711,216 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     } catch (_) {}
   }
 
+  function todayIsoDate() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function computeSolarDateForCase(calendar, birthDate, leapMonth) {
+    var str = String(birthDate || "").trim();
+    if (calendar !== "lunar") return str;
+    var parts = str.split("-").map(Number);
+    if (parts.length === 3 && !parts.some(Number.isNaN)) {
+      try {
+        var sol = Core.lunarToSolar(parts[0], parts[1], parts[2], Boolean(leapMonth));
+        if (sol && sol.year) {
+          return sol.year + "-" + pad2(sol.month) + "-" + pad2(sol.day);
+        }
+      } catch (_) {}
+    }
+    return "";
+  }
+
+  function generateNextCaseId(cases) {
+    var maxNum = 0;
+    (cases || []).forEach(function (c) {
+      var m = /^C(\d+)$/i.exec(String(c && c.case_id || "").trim());
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    });
+    var next = maxNum + 1;
+    return "C" + (next < 10 ? "00" + next : next < 100 ? "0" + next : String(next));
+  }
+
+  function normalizeArchiveCase(raw, fallbackId) {
+    if (!raw || typeof raw !== "object") return null;
+    var cal = raw.calendar === "lunar" ? "lunar" : "solar";
+    var leap = Boolean(raw.leap_month);
+    var bDate = String(raw.birth_date || raw.solar_date || "").trim();
+    if (!bDate && raw.lunarYear) {
+      bDate = raw.lunarYear + "-" + pad2(Number(raw.lunarMonth) || 1) + "-" + pad2(Number(raw.lunarDay) || 1);
+    }
+    if (!bDate) bDate = "2000-01-01";
+    var sDate = String(raw.solar_date || "").trim();
+    if (!sDate) {
+      sDate = cal === "lunar" ? computeSolarDateForCase("lunar", bDate, leap) : bDate;
+    }
+    var nowIso = new Date().toISOString();
+    var consults = Array.isArray(raw.consultations) ? raw.consultations.map(function (it, idx) {
+      if (!it || typeof it !== "object") return null;
+      return {
+        id: String(it.id || ("cons_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6))),
+        date: String(it.date || todayIsoDate()),
+        art: it.art === "bazi" ? "bazi" : "ziwei",
+        title: String(it.title || "推演记录").trim() || "推演记录",
+        content: String(it.content || "")
+      };
+    }).filter(Boolean) : [];
+    return {
+      case_id: String(raw.case_id || fallbackId || "C001").trim(),
+      name: String(raw.name || "未命名案主").trim() || "未命名案主",
+      relationship: CASE_REL_OPTIONS.indexOf(raw.relationship) >= 0 ? raw.relationship : "亲友",
+      gender: raw.gender === "女" ? "女" : "男",
+      calendar: cal,
+      birth_date: bDate,
+      solar_date: sDate || bDate,
+      birth_hour: String(raw.birth_hour || "午").trim() || "午",
+      leap_month: leap,
+      objective_facts: String(raw.objective_facts || ""),
+      created_at: String(raw.created_at || nowIso),
+      updated_at: String(raw.updated_at || nowIso),
+      consultations: consults
+    };
+  }
+
+  function caseDedupeKey(c) {
+    var sDate = String(c.solar_date || c.birth_date || "").trim();
+    var tIdx = parseBirthTimeSpec(c.birth_hour || "午").timeIndex;
+    return [String(c.name || "").trim().toLowerCase(), c.gender || "男", sDate, tIdx].join("|");
+  }
+
+  function mergeCaseIntoList(list, incomingRaw) {
+    var norm = normalizeArchiveCase(incomingRaw, generateNextCaseId(list));
+    if (!norm) return { added: 0, merged: 0 };
+    var inKey = caseDedupeKey(norm);
+    var matchIdx = -1;
+    for (var i = 0; i < list.length; i++) {
+      var cur = list[i];
+      if (caseDedupeKey(cur) === inKey) {
+        matchIdx = i;
+        break;
+      }
+      if (cur.case_id === norm.case_id && cur.name === norm.name && (cur.solar_date || cur.birth_date) === (norm.solar_date || norm.birth_date)) {
+        matchIdx = i;
+        break;
+      }
+    }
+    if (matchIdx >= 0) {
+      var ex = list[matchIdx];
+      if (norm.objective_facts && norm.objective_facts.trim()) {
+        if (!ex.objective_facts || !ex.objective_facts.trim()) {
+          ex.objective_facts = norm.objective_facts;
+        } else if (ex.objective_facts.indexOf(norm.objective_facts.trim()) === -1 && norm.objective_facts.length > ex.objective_facts.length) {
+          ex.objective_facts = norm.objective_facts;
+        }
+      }
+      if (norm.solar_date && !ex.solar_date) ex.solar_date = norm.solar_date;
+      var seenCons = {};
+      (ex.consultations || []).forEach(function (cs) {
+        seenCons[cs.id] = true;
+        seenCons[cs.date + "|" + cs.art + "|" + cs.title + "|" + cs.content] = true;
+      });
+      (norm.consultations || []).forEach(function (cs) {
+        var sig = cs.date + "|" + cs.art + "|" + cs.title + "|" + cs.content;
+        if (!seenCons[cs.id] && !seenCons[sig]) {
+          ex.consultations.push(cs);
+          seenCons[cs.id] = true;
+          seenCons[sig] = true;
+        }
+      });
+      ex.consultations.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+      if (String(norm.updated_at) > String(ex.updated_at)) ex.updated_at = norm.updated_at;
+      return { added: 0, merged: 1 };
+    }
+    var idCollision = list.some(function (x) { return x.case_id === norm.case_id; });
+    if (idCollision || !norm.case_id) {
+      norm.case_id = generateNextCaseId(list);
+    }
+    list.push(norm);
+    return { added: 1, merged: 0 };
+  }
+
+  function loadLocalArchive() {
+    var archive = { version: 1, cases: [], migrated: {} };
+    var hadStored = false;
+    try {
+      var raw = localStorage.getItem(ARCHIVE_KEY);
+      if (raw) {
+        hadStored = true;
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.cases)) {
+          archive.cases = parsed.cases.map(function (c, idx) {
+            return normalizeArchiveCase(c, "C" + pad2(idx + 1));
+          }).filter(Boolean);
+        }
+        if (parsed && parsed.migrated && typeof parsed.migrated === "object") {
+          archive.migrated = Object.assign({}, parsed.migrated);
+        }
+      }
+    } catch (_) {}
+
+    // 无损迁移旧版紫微本地书签 (ziwei_pure_bookmarks_v1)
+    if (!archive.migrated.ziwei) {
+      var legacyBms = loadBookmarks();
+      if (legacyBms.length > 0) {
+        legacyBms.forEach(function (bm) {
+          var cal = bm.calendar === "lunar" ? "lunar" : "solar";
+          var bDate = cal === "lunar"
+            ? ((bm.lunarYear || 1999) + "-" + pad2(bm.lunarMonth || 1) + "-" + pad2(bm.lunarDay || 1))
+            : (bm.date || "2000-01-01");
+          var sDate = cal === "lunar" ? computeSolarDateForCase("lunar", bDate, bm.isLeapMonth) : bDate;
+          mergeCaseIntoList(archive.cases, {
+            name: bm.label || (bDate + " " + (bm.gender || "男")),
+            relationship: "研习",
+            gender: bm.gender || "男",
+            calendar: cal,
+            birth_date: bDate,
+            solar_date: sDate || bDate,
+            birth_hour: bm.time || "午",
+            leap_month: Boolean(bm.isLeapMonth),
+            objective_facts: "",
+            consultations: []
+          });
+        });
+        archive.migrated.ziwei = true;
+        saveLocalArchive(archive);
+      } else if (hadStored) {
+        archive.migrated.ziwei = true;
+        saveLocalArchive(archive);
+      }
+    }
+    return archive;
+  }
+
+  function saveLocalArchive(archive) {
+    try {
+      var payload = {
+        version: 1,
+        cases: Array.isArray(archive.cases) ? archive.cases : [],
+        migrated: Object.assign({ ziwei: true }, archive.migrated || {})
+      };
+      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function syncLocalCasesFromStorage() {
+    var arch = loadLocalArchive();
+    state.localArchive = arch;
+    state.localCases = arch.cases;
+    if (IS_OSS_BUILD && state.activeCase) {
+      var fresh = state.localCases.find(function (x) { return x.case_id === state.activeCase.case_id; });
+      state.activeCase = fresh || null;
+    }
+  }
+
+  function persistLocalCases() {
+    if (!state.localArchive) state.localArchive = { version: 1, cases: state.localCases || [], migrated: { ziwei: true } };
+    state.localArchive.cases = state.localCases;
+    saveLocalArchive(state.localArchive);
+  }
+
   function loadBookmarks() {
     try {
       var raw = localStorage.getItem(BOOKMARK_KEY);
@@ -23560,7 +24032,7 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     taijiPalace: "",
     levelGuideOpen: false, // 看事定盘级折叠学习卡（默认收起）
     levelGuideTopicId: "love", // 当前选中的看事定盘级主题
-    // Hub private case mode vs OSS bookmark mode
+    // Hub private case mode vs OSS local case archive mode
     isHub: false,
     cases: [],
     activeCase: null,
@@ -23571,6 +24043,23 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     drawerNewFormOpen: false,
     saveConsultOpen: false,
     bookmarks: loadBookmarks(),
+    // OSS local case archive (EASTERN_CASES_ARCHIVE_V1)
+    localArchive: null,
+    localCases: [],
+    localCaseSearch: "",
+    localCaseRelFilter: "全部",
+    localCaseFormMode: null, // null | "new" | "edit"
+    localCaseEditId: null,
+    localCaseDraft: null,
+    localCaseFormCal: "solar",
+    localCaseFormLunarY: 1995,
+    localCaseFormLunarM: 1,
+    localCaseFormLunarD: 1,
+    localCaseFormLeap: false,
+    localConfirmDelCaseId: null,
+    localConfirmDelConsultId: null,
+    inlineConsultFormOpen: false,
+    inlineHistoryOpen: false,
     // Hub private classroom blind-test mode
     classroomCases: [],
     classroomLevels: [],
@@ -24055,8 +24544,13 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
         : ("个案 (" + state.cases.length + ") ▾");
       btn.innerHTML = '<i class="zc-hub-dot-mini"></i><span>' + txt + "</span>";
     } else {
-      btn.classList.remove("has-case");
-      btn.innerHTML = "<span>书签" + (state.bookmarks.length ? " (" + state.bookmarks.length + ")" : "") + " ▾</span>";
+      btn.classList.toggle("has-case", Boolean(state.activeCase));
+      var cnt = state.localCases.length;
+      if (state.activeCase) {
+        btn.innerHTML = '<i class="zc-hub-dot-mini"></i><span>' + esc(state.activeCase.name) + " ▾</span>";
+      } else {
+        btn.innerHTML = "<span>档案" + (cnt ? " (" + cnt + ")" : "") + " ▾</span>";
+      }
     }
   }
 
@@ -24067,8 +24561,9 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
         topBtn.classList.toggle("has-case", Boolean(state.activeCase));
         topBtn.innerHTML = '<i class="zc-hub-dot-mini"></i><span>' + (state.activeCase ? "个案：" + esc(state.activeCase.name) : "个案") + "</span>";
       } else {
-        topBtn.classList.remove("has-case");
-        topBtn.innerHTML = "<span>书签" + (state.bookmarks.length ? " (" + state.bookmarks.length + ")" : "") + "</span>";
+        topBtn.classList.toggle("has-case", Boolean(state.activeCase));
+        var cnt = state.localCases.length;
+        topBtn.innerHTML = "<span>档案" + (cnt ? " (" + cnt + ")" : "") + "</span>";
       }
     }
     var crBtn = document.getElementById("zcTopClassroomBtn");
@@ -24263,22 +24758,22 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
       return;
     }
 
-    if (state.bookmarks.length > 0) {
-      var bPills = state.bookmarks.slice(0, 8).map(function (bm, idx) {
-        var dtTxt = bm.calendar === "lunar" ? ("农历" + bm.lunarYear + "-" + bm.lunarMonth + "-" + bm.lunarDay) : bm.date;
+    if (state.localCases.length > 0) {
+      var lcPills = state.localCases.slice(0, 8).map(function (c) {
+        var dtTxt = c.calendar === "lunar" ? ("农历" + (c.leap_month ? "闰" : "") + c.birth_date) : c.birth_date;
         return (
-          '<button type="button" class="zc-quick-pill" data-quick-bm="' + idx + '">' +
-            "<span>" + esc(bm.label) + "</span>" +
-            "<small>" + esc(bm.gender + " · " + dtTxt) + "</small>" +
+          '<button type="button" class="zc-quick-pill" data-quick-local-case="' + esc(c.case_id) + '">' +
+            "<span>" + esc(c.name) + "</span>" +
+            "<small>" + esc(c.relationship + " · " + c.gender + " · " + dtTxt) + "</small>" +
           "</button>"
         );
       }).join("");
       strip.innerHTML =
         '<div class="zc-quick-head">' +
-          '<span class="zc-quick-lbl">本地生辰书签 · 点选直达看图</span>' +
-          '<button type="button" class="zc-quick-manage" id="zcQuickManageBtn">管理书签</button>' +
+          '<span class="zc-quick-lbl">本地案主档案 · 点选盲排看图</span>' +
+          '<button type="button" class="zc-quick-manage" id="zcQuickManageBtn">管理档案</button>' +
         "</div>" +
-        '<div class="zc-quick-list">' + bPills + "</div>";
+        '<div class="zc-quick-list">' + lcPills + "</div>";
       strip.style.display = "flex";
       return;
     }
@@ -26017,33 +26512,276 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
 
       body.innerHTML = parts.join("");
     } else {
-      // 开源模式：纯本地书签
-      if (title) title.textContent = "本地生辰书签";
+      // 开源模式：纯本地案主档案库（EASTERN_CASES_ARCHIVE_V1，紫微 × 八字同源共享）
+      var totalCount = state.localCases.length;
+      if (title) title.textContent = "案主档案" + (totalCount ? " (" + totalCount + ")" : "");
       var bParts = [];
-      bParts.push('<div class="zc-blind-banner">所有生辰仅保存在当前浏览器本地，零上传、零服务端留存。</div>');
+      bParts.push('<div class="zc-blind-banner">纯本地案主档案库（零上传）：事实档与推演单分家，排盘默认隐藏旧结论防先入为主，且与姊妹仓「四柱八字」同源互通。</div>');
+
+      // 搜索栏 + 新建按钮
       bParts.push(
-        '<div class="zc-drawer-subcard">' +
-          '<input class="zc-input" id="zcBmLabel" placeholder="为当前生辰起个名字（如：示例盘A）">' +
-          '<button type="button" class="zc-btn-primary" id="zcSaveBmBtn">收藏当前生辰</button>' +
+        '<div class="zc-case-toolbar">' +
+          '<input class="zc-case-search" id="zcLocalCaseSearch" type="search" placeholder="搜索代号、姓名或客观背景…" value="' + esc(state.localCaseSearch) + '">' +
+          '<button type="button" class="zc-case-add-btn" id="zcToggleLocalNewCaseBtn">' + (state.localCaseFormMode === "new" ? "收起" : "+ 新建") + "</button>" +
         "</div>"
       );
-      if (state.bookmarks.length === 0) {
-        bParts.push('<div class="zc-case-meta">暂无本地书签。</div>');
+
+      // 关系筛选
+      var filterHtml = CASE_REL_FILTERS.map(function (rel) {
+        var act = state.localCaseRelFilter === rel ? " active" : "";
+        var relCnt = rel === "全部" ? totalCount : state.localCases.filter(function (x) { return x.relationship === rel; }).length;
+        return '<button type="button" class="zc-case-filter-pill' + act + '" data-lc-rel="' + esc(rel) + '">' + esc(rel) + (relCnt ? " " + relCnt : "") + "</button>";
+      }).join("");
+      bParts.push('<div class="zc-case-filters">' + filterHtml + "</div>");
+
+      // 新建 / 编辑纯客观事实档表单
+      if (state.localCaseFormMode === "new" || state.localCaseFormMode === "edit") {
+        var editing = state.localCaseFormMode === "edit"
+          ? state.localCases.find(function (x) { return x.case_id === state.localCaseEditId; })
+          : null;
+        var draft = state.localCaseDraft || null;
+        var fName = draft ? draft.name : (editing ? editing.name : "");
+        var fRel = draft ? draft.relationship : (editing ? editing.relationship : "亲友");
+        var fGender = draft ? draft.gender : (editing ? editing.gender : (state.birth.gender || "男"));
+        var fCal = state.localCaseFormCal || (editing ? editing.calendar : (state.birth.calendar || "solar"));
+        var fSolarDate = draft && draft.solar_date
+          ? draft.solar_date
+          : (editing
+            ? (editing.calendar === "solar" ? editing.birth_date : (editing.solar_date || "2000-01-01"))
+            : (state.birth.date || "2000-01-01"));
+        var fHourRaw = draft ? draft.birth_hour : (editing ? editing.birth_hour : (state.birth.time || "午"));
+        var fParsedHour = parseBirthTimeSpec(fHourRaw);
+        var fClockVal = draft ? (draft.clock || "") : (editing && fParsedHour.mode === "clock" ? fParsedHour.clockStr : "");
+        var fFacts = draft ? draft.objective_facts : (editing ? (editing.objective_facts || "") : "");
+
+        var relOpts = CASE_REL_OPTIONS.map(function (r) {
+          return '<option value="' + esc(r) + '"' + (r === fRel ? " selected" : "") + ">" + esc(r) + "</option>";
+        }).join("");
+        var hourOpts = SHICHEN_LIST.map(function (sc) {
+          var sel = sc.idx === fParsedHour.timeIndex ? " selected" : "";
+          var suffix = sc.tag ? "（" + sc.tag + "）" : "";
+          return '<option value="' + esc(sc.value) + '"' + sel + ">" + esc(sc.name + " " + sc.range + suffix) + "</option>";
+        }).join("");
+
+        var dateFieldHtml = "";
+        if (fCal === "lunar") {
+          var ly = Number(state.localCaseFormLunarY) || 1995;
+          var lm = Number(state.localCaseFormLunarM) || 1;
+          var ld = Number(state.localCaseFormLunarD) || 1;
+          var lLeap = Boolean(state.localCaseFormLeap);
+          var lyOpts = "";
+          for (var yv = 1900; yv <= 2099; yv++) {
+            lyOpts += '<option value="' + yv + '"' + (yv === ly ? " selected" : "") + ">" + yv + "年</option>";
+          }
+          var lmOpts = "";
+          for (var mv = 1; mv <= 12; mv++) {
+            lmOpts += '<option value="' + mv + '"' + (mv === lm ? " selected" : "") + ">" + LUNAR_MONTH_NAMES[mv] + "</option>";
+          }
+          var ldOpts = "";
+          for (var dv = 1; dv <= 30; dv++) {
+            ldOpts += '<option value="' + dv + '"' + (dv === ld ? " selected" : "") + ">" + LUNAR_DAY_NAMES[dv] + "</option>";
+          }
+          dateFieldHtml =
+            '<div><span class="zc-case-form-lbl">农历出生日期（保存时自动换算公历供八字页直读）</span>' +
+            '<div class="zc-lunar-row">' +
+              '<select class="zc-select" id="zcLcLunarY" aria-label="案主农历年">' + lyOpts + "</select>" +
+              '<select class="zc-select" id="zcLcLunarM" aria-label="案主农历月">' + lmOpts + "</select>" +
+              '<select class="zc-select" id="zcLcLunarD" aria-label="案主农历日">' + ldOpts + "</select>" +
+              '<label class="zc-check-inline"><input type="checkbox" id="zcLcLeap"' + (lLeap ? " checked" : "") + ">闰</label>" +
+            "</div></div>";
+        } else {
+          dateFieldHtml =
+            '<div><span class="zc-case-form-lbl">公历出生日期</span>' +
+            '<input class="zc-input" id="zcLcSolarDate" type="date" value="' + esc(fSolarDate) + '"></div>';
+        }
+
+        bParts.push(
+          '<div class="zc-drawer-subcard" id="zcLocalCaseFormCard">' +
+            "<strong>" + (editing ? ("编辑事实档 · " + esc(editing.case_id)) : "新建纯客观事实档") + "</strong>" +
+            '<input class="zc-input" id="zcLcName" placeholder="称呼 / 代号（如：命例A、好友小陈）" value="' + esc(fName) + '">' +
+            '<div class="zc-case-form-grid">' +
+              '<div><span class="zc-case-form-lbl">关系分类</span><select class="zc-select" id="zcLcRel">' + relOpts + "</select></div>" +
+              '<div><span class="zc-case-form-lbl">性别</span><select class="zc-select" id="zcLcGender"><option value="男"' + (fGender === "男" ? " selected" : "") + '>男</option><option value="女"' + (fGender === "女" ? " selected" : "") + ">女</option></select></div>" +
+            "</div>" +
+            '<div class="zc-case-form-grid">' +
+              '<div><span class="zc-case-form-lbl">历法</span><select class="zc-select" id="zcLcCal"><option value="solar"' + (fCal === "solar" ? " selected" : "") + '>阳历（公历）</option><option value="lunar"' + (fCal === "lunar" ? " selected" : "") + ">农历（自动转公历）</option></select></div>" +
+              '<div><span class="zc-case-form-lbl">出生时辰</span><select class="zc-select" id="zcLcHour">' + hourOpts + "</select></div>" +
+            "</div>" +
+            dateFieldHtml +
+            '<div><span class="zc-case-form-lbl">精确钟点（选填 HH:mm，留空则按所选时辰）</span>' +
+            '<input class="zc-input" id="zcLcClock" type="time" value="' + esc(fClockVal) + '"></div>' +
+            '<div><span class="zc-case-form-lbl">纯客观现实背景（严禁写入算命结论）</span>' +
+            '<textarea class="zc-textarea" id="zcLcFacts" placeholder="记录职业、婚育、关键年份客观事实节点（不含任何算命断语）">' + esc(fFacts) + "</textarea></div>" +
+            '<div class="zc-case-form-acts">' +
+              '<button type="button" class="zc-btn-primary" id="zcSaveLocalCaseBtn">' + (editing ? "保存修改" : "保存客观事实档") + "</button>" +
+              '<button type="button" class="zc-btn-ghost" id="zcCancelLocalCaseBtn">取消</button>' +
+            "</div>" +
+          "</div>"
+        );
+      }
+
+      // 筛选后的案主列表
+      bParts.push('<div id="zcLocalCaseList" style="display:flex;flex-direction:column;gap:8px">' + renderLocalCaseListHtml() + "</div>");
+
+      // 底部 JSON 导入 / 导出备份区
+      bParts.push(
+        '<div class="zc-case-io-bar">' +
+          '<button type="button" class="zc-btn-ghost" id="zcExportCasesBtn">导出 JSON 备份</button>' +
+          '<button type="button" class="zc-btn-ghost" id="zcImportCasesBtn">导入 JSON 恢复</button>' +
+          '<input type="file" id="zcImportCasesFile" accept=".json,application/json" style="display:none">' +
+        "</div>"
+      );
+
+      body.innerHTML = bParts.join("");
+    }
+  }
+
+  function renderLocalCaseListHtml() {
+    var q = String(state.localCaseSearch || "").trim().toLowerCase();
+    var rel = state.localCaseRelFilter || "全部";
+    var filtered = state.localCases.filter(function (c) {
+      if (rel !== "全部" && c.relationship !== rel) return false;
+      if (!q) return true;
+      var hay = [c.case_id, c.name, c.relationship, c.birth_date, c.solar_date, c.objective_facts].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (filtered.length === 0) {
+      return '<div class="zc-case-meta">' + (state.localCases.length === 0 ? "暂无本地案主档案，点右上「+ 新建」即可创建（与八字页同源互通）。" : "未找到匹配当前筛选条件的案主档案。") + "</div>";
+    }
+    return filtered.map(function (c) {
+      var isAct = state.activeCase && state.activeCase.case_id === c.case_id;
+      var calTxt = c.calendar === "lunar" ? ("农历" + (c.leap_month ? "闰" : "")) : "阳历";
+      var cCount = Array.isArray(c.consultations) ? c.consultations.length : 0;
+      var isConfirmDel = state.localConfirmDelCaseId === c.case_id;
+      var factsLine = c.objective_facts && c.objective_facts.trim()
+        ? '<div class="zc-case-facts-preview">' + esc(c.objective_facts.trim().replace(/\s+/g, " ")) + "</div>"
+        : "";
+      return (
+        '<div class="zc-case-card' + (isAct ? " active" : "") + '">' +
+          '<div class="zc-case-card-main" data-load-local-case="' + esc(c.case_id) + '">' +
+            '<div class="zc-case-top">' +
+              "<span>" + esc(c.case_id + " · " + c.name) + "</span>" +
+              '<span class="zc-case-rel-pill">' + esc(c.relationship || "亲友") + "</span>" +
+            "</div>" +
+            '<div class="zc-case-meta">' + esc(c.gender) + " · " + calTxt + " " + esc(c.birth_date) + " " + esc(c.birth_hour) + " · 推演 " + cCount + " 份</div>" +
+            factsLine +
+          "</div>" +
+          '<div class="zc-case-card-foot">' +
+            '<button type="button" class="zc-mini-act-btn is-primary" data-load-local-case="' + esc(c.case_id) + '">' + (isAct ? "当前已排" : "盲排看盘") + "</button>" +
+            '<div class="zc-case-card-acts">' +
+              '<button type="button" class="zc-mini-act-btn" data-edit-local-case="' + esc(c.case_id) + '">编辑</button>' +
+              '<button type="button" class="zc-mini-act-btn is-danger' + (isConfirmDel ? " is-confirm" : "") + '" data-del-local-case="' + esc(c.case_id) + '">' + (isConfirmDel ? "确认删" : "删") + "</button>" +
+            "</div>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function buildZiweiConsultTitleDraft() {
+    if (!state.chart) return todayIsoDate().slice(0, 4) + "紫微推演";
+    var b = state.chart.basicInfo;
+    var layer = getActiveLayerKey();
+    var bureau = b.fiveElementsClass || "";
+    if (layer === "monthly" && state.activeYear && state.activeMonth) {
+      return state.activeYear + "年" + (state.activeMonthIsLeap ? "闰" : "") + state.activeMonth + "月流月推演 · " + bureau;
+    }
+    if (layer === "yearly" && state.activeYear) {
+      var yg = state.chart.horoscope && state.chart.horoscope.yearly ? state.chart.horoscope.yearly.yearGanZhi : "";
+      return state.activeYear + (yg ? yg + "年" : "年") + "流年推演 · " + bureau;
+    }
+    if (layer === "smallLimit" && state.activeYear) {
+      return state.activeYear + "年小限心态推演 · " + bureau;
+    }
+    if (layer === "decadal" && state.chart.horoscope && state.chart.horoscope.decadal) {
+      var dec = state.chart.horoscope.decadal;
+      return (dec.ganZhi || "") + "大限(" + (dec.rangeText || "") + ")推演 · " + bureau;
+    }
+    return todayIsoDate().slice(0, 4) + "本命原盘推演 · " + bureau;
+  }
+
+  function renderActiveCasePanel() {
+    var box = document.getElementById("zcActiveCasePanel");
+    if (!box) return;
+    if (!IS_OSS_BUILD || state.chartStep !== "chart" || !state.activeCase) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    var c = state.activeCase;
+    var consults = Array.isArray(c.consultations) ? c.consultations : [];
+    var factsBody = c.objective_facts && c.objective_facts.trim()
+      ? '<div class="zc-facts-text">' + esc(c.objective_facts.trim()) + "</div>"
+      : '<div class="zc-case-meta">暂无客观背景记录，可在「编辑事实档」中补充。</div>';
+
+    var parts = [];
+    parts.push(
+      '<details class="zc-case-facts">' +
+        "<summary>" +
+          '<span class="zc-facts-left"><span class="zc-facts-dot"></span><span class="zc-facts-title">案主客观背景 · ' + esc(c.case_id + " " + c.name) + "（" + esc(c.relationship || "亲友") + "）</span></span>" +
+          '<span class="zc-facts-right"><span>盲排中</span><span class="zc-facts-caret">▾</span></span>' +
+        "</summary>" +
+        '<div class="zc-case-facts-body">' +
+          factsBody +
+          '<div style="margin-top:8px;display:flex;justify-content:flex-end">' +
+            '<button type="button" class="zc-mini-act-btn" id="zcInlineEditCaseBtn">编辑事实档</button>' +
+          "</div>" +
+        "</div>" +
+      "</details>"
+    );
+
+    parts.push(
+      '<div class="zc-active-case-acts">' +
+        '<button type="button" class="zc-active-case-btn is-primary' + (state.inlineConsultFormOpen ? " is-open" : "") + '" id="zcInlineAddConsultBtn">+ 记本次推演单</button>' +
+        '<button type="button" class="zc-active-case-btn' + (state.inlineHistoryOpen ? " is-open" : "") + '" id="zcInlineToggleHistoryBtn">历史推演对账 (' + consults.length + ") " + (state.inlineHistoryOpen ? "▴" : "▾") + "</button>" +
+      "</div>"
+    );
+
+    if (state.inlineConsultFormOpen) {
+      parts.push(
+        '<div class="zc-drawer-subcard" id="zcInlineConsultForm">' +
+          '<div class="zc-case-form-grid">' +
+            '<div><span class="zc-case-form-lbl">推演日期</span><input class="zc-input" id="zcLcConsultDate" type="date" value="' + esc(todayIsoDate()) + '"></div>' +
+            '<div><span class="zc-case-form-lbl">术数门类</span><input class="zc-input" type="text" value="紫微斗数 [紫微]" readonly></div>' +
+          "</div>" +
+          '<div><span class="zc-case-form-lbl">推演主题</span><input class="zc-input" id="zcLcConsultTitle" value="' + esc(buildZiweiConsultTitleDraft()) + '" placeholder="输入推演主题"></div>' +
+          '<div><span class="zc-case-form-lbl">推演记录正文（可直接手写或粘贴 AI 问盘结论）</span><textarea class="zc-textarea" id="zcLcConsultContent">' + esc(buildConsultationDraft()) + "</textarea></div>" +
+          '<div class="zc-case-form-acts">' +
+            '<button type="button" class="zc-btn-primary" id="zcSaveInlineConsultBtn">保存本次推演单</button>' +
+            '<button type="button" class="zc-btn-ghost" id="zcCancelInlineConsultBtn">取消</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    if (state.inlineHistoryOpen) {
+      parts.push('<div class="zc-drawer-subcard" id="zcInlineHistoryList">');
+      if (consults.length === 0) {
+        parts.push('<div class="zc-case-meta">暂无历史推演单，点「+ 记本次推演单」即可留存本次断语用于日后复盘对账。</div>');
       } else {
-        state.bookmarks.forEach(function (bm, i) {
-          bParts.push(
-            '<div class="zc-case-item">' +
-              '<div class="zc-case-top">' +
-                '<span data-load-bm="' + i + '" style="flex:1;cursor:pointer">' + esc(bm.label) + "</span>" +
-                '<button type="button" class="zc-drawer-close" data-del-bm="' + i + '">删</button>' +
+        consults.forEach(function (item) {
+          var isBazi = item.art === "bazi";
+          var artBadge = '<span class="zc-art-tag ' + (isBazi ? "is-bazi" : "is-ziwei") + '">' + (isBazi ? "[八字]" : "[紫微]") + "</span>";
+          var isConfDel = state.localConfirmDelConsultId === item.id;
+          parts.push(
+            '<details class="zc-consult-item">' +
+              '<summary class="zc-consult-head">' +
+                '<span class="zc-consult-head-left">' + artBadge + '<span class="zc-consult-title-txt">' + esc(item.title) + "</span></span>" +
+                '<span class="zc-consult-date">' + esc(item.date) + "</span>" +
+              "</summary>" +
+              '<pre class="zc-consult-pre">' + esc(item.content) + "</pre>" +
+              '<div style="margin-top:6px;display:flex;justify-content:flex-end">' +
+                '<button type="button" class="zc-mini-act-btn is-danger' + (isConfDel ? " is-confirm" : "") + '" data-del-local-consult="' + esc(item.id) + '">' + (isConfDel ? "确认删除此条" : "删除此条") + "</button>" +
               "</div>" +
-              '<div class="zc-case-meta" data-load-bm="' + i + '">' + esc(bm.gender) + " · " + esc(bm.calendar === "lunar" ? ("农历 " + bm.lunarYear + "-" + bm.lunarMonth + "-" + bm.lunarDay) : bm.date) + " " + esc(bm.time) + "</div>" +
-            "</div>"
+            "</details>"
           );
         });
       }
-      body.innerHTML = bParts.join("");
+      parts.push("</div>");
     }
+
+    box.innerHTML = parts.join("");
+    box.style.display = "flex";
   }
 
   function buildConsultationDraft() {
@@ -26072,11 +26810,13 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
   function renderAll() {
     var appEl = document.getElementById("zcApp");
     if (appEl) appEl.setAttribute("data-step", state.chartStep);
+    document.body.setAttribute("data-chart-step", state.chartStep);
     renderTopDrawerBtn();
     if (state.chartStep === "input") {
       renderBirthInput();
       renderQuickStrip();
       renderClassroomCard();
+      renderActiveCasePanel();
       renderDrawer();
       return;
     }
@@ -26085,6 +26825,7 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     renderBoard();
     renderTracks();
     renderClassroomCard();
+    renderActiveCasePanel();
     renderDrilldown();
     renderDrawer();
   }
@@ -26109,9 +26850,9 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
   }
 
   function findMatchingCaseForBirth(birth, casesOverride) {
-    var list = Array.isArray(casesOverride) ? casesOverride : state.cases;
-    if (IS_OSS_BUILD || !Array.isArray(list) || list.length === 0) return null;
-    if (!Array.isArray(casesOverride) && !state.isHub) return null;
+    var list = Array.isArray(casesOverride) ? casesOverride : (IS_OSS_BUILD ? state.localCases : state.cases);
+    if (!Array.isArray(list) || list.length === 0) return null;
+    if (!IS_OSS_BUILD && !Array.isArray(casesOverride) && !state.isHub) return null;
     var target = normalizeBirthKeyForMatch(birth);
     if (!target) return null;
 
@@ -26235,6 +26976,136 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
       .catch(function () {});
   }
 
+  function loadLocalCaseBlind(caseId, opts) {
+    var silent = Boolean(opts && opts.silent);
+    syncLocalCasesFromStorage();
+    var c = state.localCases.find(function (x) { return x.case_id === caseId; });
+    if (!c) return;
+    state.activeCase = c;
+    state.activeClassroomCase = null;
+    state.classroomRevealed = false;
+    state.inlineConsultFormOpen = false;
+    state.inlineHistoryOpen = false; // 盲排铁律：默认隐藏历史推演单防先入为主
+    state.localConfirmDelCaseId = null;
+    state.localConfirmDelConsultId = null;
+
+    if (c.calendar === "lunar") {
+      var parts = String(c.birth_date || "").split("-").map(Number);
+      state.birth = Object.assign({}, state.birth, {
+        calendar: "lunar",
+        lunarYear: parts[0] || 1995,
+        lunarMonth: parts[1] || 1,
+        lunarDay: parts[2] || 1,
+        isLeapMonth: Boolean(c.leap_month),
+        time: c.birth_hour || "午",
+        gender: c.gender || "男",
+        useTrueSolarTime: false
+      });
+    } else {
+      state.birth = Object.assign({}, state.birth, {
+        calendar: "solar",
+        date: c.solar_date || c.birth_date || "2000-01-01",
+        time: c.birth_hour || "午",
+        gender: c.gender || "男",
+        useTrueSolarTime: false
+      });
+    }
+    state.exactOpen = false;
+    state.activeLayer = "natal";
+    state.activeDecadeIdx = null;
+    state.activeYear = null;
+    state.yearViewMode = "yearly";
+    state.activeMonth = null;
+    state.selectedPalaceIdx = null;
+    state.selectedChip = null;
+    state.selectedSignalKey = null;
+    state.derivationOpen = false;
+    state.natalRefOpen = false;
+    state.relMode = null;
+    state.drawerOpen = false;
+    state.chartStep = "chart";
+    saveBirth(state.birth);
+    recalcChart();
+    renderAll();
+    if (!silent) {
+      try { window.scrollTo(0, 0); } catch (_) {}
+      showToast("已盲排：" + c.case_id + " " + c.name + "（旧推演单默认折叠）");
+    }
+  }
+
+  function openLocalCaseForm(mode, caseId) {
+    state.localCaseFormMode = mode;
+    state.localCaseEditId = caseId || null;
+    state.localCaseDraft = null;
+    state.localConfirmDelCaseId = null;
+    if (mode === "edit") {
+      var c = state.localCases.find(function (x) { return x.case_id === caseId; });
+      if (c) {
+        state.localCaseFormCal = c.calendar === "lunar" ? "lunar" : "solar";
+        if (c.calendar === "lunar") {
+          var lp = String(c.birth_date || "").split("-").map(Number);
+          state.localCaseFormLunarY = lp[0] || 1995;
+          state.localCaseFormLunarM = lp[1] || 1;
+          state.localCaseFormLunarD = lp[2] || 1;
+          state.localCaseFormLeap = Boolean(c.leap_month);
+        }
+      }
+    } else {
+      state.localCaseFormCal = state.birth.calendar === "lunar" ? "lunar" : "solar";
+      state.localCaseFormLunarY = Number(state.birth.lunarYear) || 1995;
+      state.localCaseFormLunarM = Number(state.birth.lunarMonth) || 1;
+      state.localCaseFormLunarD = Number(state.birth.lunarDay) || 1;
+      state.localCaseFormLeap = Boolean(state.birth.isLeapMonth);
+    }
+    state.drawerMode = "cases";
+    state.drawerOpen = true;
+    renderDrawer();
+  }
+
+  function exportLocalCasesJson() {
+    syncLocalCasesFromStorage();
+    var payload = {
+      version: 1,
+      exported_at: new Date().toISOString(),
+      cases: state.localCases
+    };
+    var text = JSON.stringify(payload, null, 2);
+    try {
+      var blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "eastern-cases-archive-" + todayIsoDate() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast("已导出 " + state.localCases.length + " 位案主 JSON 备份");
+    } catch (_) {
+      copyText(text, "已复制 JSON 备份到剪贴板");
+    }
+    return payload;
+  }
+
+  function importLocalCasesJsonText(jsonText) {
+    var parsed = JSON.parse(String(jsonText || ""));
+    var incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.cases) ? parsed.cases : null);
+    if (!incoming) throw new Error("JSON 缺少 cases 数组");
+    syncLocalCasesFromStorage();
+    var added = 0;
+    var merged = 0;
+    incoming.forEach(function (rawCase) {
+      var res = mergeCaseIntoList(state.localCases, rawCase);
+      added += res.added;
+      merged += res.merged;
+    });
+    persistLocalCases();
+    syncLocalCasesFromStorage();
+    renderAll();
+    showToast("导入完成：新增 " + added + " 位，合并 " + merged + " 位");
+    return { added: added, merged: merged, total: state.localCases.length };
+  }
+
   function loadCaseBlind(caseId, opts) {
     var silent = Boolean(opts && opts.silent);
     var c = state.cases.find(function (x) { return x.case_id === caseId; });
@@ -26321,10 +27192,12 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     var topDrawerBtn = document.getElementById("zcTopDrawerBtn");
     if (topDrawerBtn) {
       topDrawerBtn.addEventListener("click", function () {
+        if (IS_OSS_BUILD) syncLocalCasesFromStorage();
         state.drawerMode = "cases";
         state.drawerOpen = true;
         state.saveConsultOpen = false;
         state.consultationsOpen = false;
+        state.localConfirmDelCaseId = null;
         renderDrawer();
       });
     }
@@ -26357,10 +27230,12 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     var resultCasesBtn = document.getElementById("zcResultCasesBtn");
     if (resultCasesBtn) {
       resultCasesBtn.addEventListener("click", function () {
+        if (IS_OSS_BUILD) syncLocalCasesFromStorage();
         state.drawerMode = "cases";
         state.drawerOpen = true;
         state.saveConsultOpen = false;
         state.consultationsOpen = false;
+        state.localConfirmDelCaseId = null;
         renderDrawer();
       });
     }
@@ -26399,6 +27274,11 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
         var qc = e.target.closest("[data-quick-case]");
         if (qc) {
           loadCaseBlind(qc.getAttribute("data-quick-case"));
+          return;
+        }
+        var qlc = e.target.closest("[data-quick-local-case]");
+        if (qlc) {
+          loadLocalCaseBlind(qlc.getAttribute("data-quick-local-case"));
           return;
         }
         var qb = e.target.closest("[data-quick-bm]");
@@ -26516,7 +27396,10 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
           if (tstEl) state.birth.useTrueSolarTime = Boolean(tstEl.checked);
           if (lonEl && lonEl.value !== "") state.birth.longitude = Number(lonEl.value);
 
-          state.activeCase = (state.isHub && !IS_OSS_BUILD) ? findMatchingCaseForBirth(state.birth) : null;
+          if (IS_OSS_BUILD) syncLocalCasesFromStorage();
+          state.activeCase = (IS_OSS_BUILD || state.isHub) ? findMatchingCaseForBirth(state.birth) : null;
+          state.inlineConsultFormOpen = false;
+          state.inlineHistoryOpen = false;
           state.activeClassroomCase = null;
           state.classroomRevealed = false;
           state.activeLayer = "natal";
@@ -27031,6 +27914,84 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
       });
     }
 
+    var activeCasePanel = document.getElementById("zcActiveCasePanel");
+    if (activeCasePanel) {
+      activeCasePanel.addEventListener("click", function (e) {
+        if (!IS_OSS_BUILD || !state.activeCase) return;
+        if (e.target.closest("#zcInlineEditCaseBtn")) {
+          openLocalCaseForm("edit", state.activeCase.case_id);
+          return;
+        }
+        if (e.target.closest("#zcInlineAddConsultBtn")) {
+          state.inlineConsultFormOpen = !state.inlineConsultFormOpen;
+          renderActiveCasePanel();
+          return;
+        }
+        if (e.target.closest("#zcCancelInlineConsultBtn")) {
+          state.inlineConsultFormOpen = false;
+          renderActiveCasePanel();
+          return;
+        }
+        if (e.target.closest("#zcSaveInlineConsultBtn")) {
+          syncLocalCasesFromStorage();
+          var targetCase = state.localCases.find(function (x) { return state.activeCase && x.case_id === state.activeCase.case_id; });
+          if (!targetCase) return;
+          var cDate = ((document.getElementById("zcLcConsultDate") || {}).value || "").trim() || todayIsoDate();
+          var cTitle = ((document.getElementById("zcLcConsultTitle") || {}).value || "").trim() || buildZiweiConsultTitleDraft();
+          var cContent = ((document.getElementById("zcLcConsultContent") || {}).value || "").trim();
+          if (!cContent) {
+            showToast("请先填写推演内容");
+            return;
+          }
+          if (!Array.isArray(targetCase.consultations)) targetCase.consultations = [];
+          targetCase.consultations.unshift({
+            id: "cons_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            date: cDate,
+            art: "ziwei",
+            title: cTitle,
+            content: cContent
+          });
+          targetCase.updated_at = new Date().toISOString();
+          state.activeCase = targetCase;
+          persistLocalCases();
+          state.inlineConsultFormOpen = false;
+          state.inlineHistoryOpen = true;
+          renderActiveCasePanel();
+          renderDrawer();
+          showToast("已保存 [紫微] 推演单");
+          return;
+        }
+        if (e.target.closest("#zcInlineToggleHistoryBtn")) {
+          syncLocalCasesFromStorage();
+          state.inlineHistoryOpen = !state.inlineHistoryOpen;
+          state.localConfirmDelConsultId = null;
+          renderActiveCasePanel();
+          return;
+        }
+        var delConsBtn = e.target.closest("[data-del-local-consult]");
+        if (delConsBtn) {
+          var cid = delConsBtn.getAttribute("data-del-local-consult");
+          if (state.localConfirmDelConsultId !== cid) {
+            state.localConfirmDelConsultId = cid;
+            renderActiveCasePanel();
+            return;
+          }
+          syncLocalCasesFromStorage();
+          var tCase = state.localCases.find(function (x) { return state.activeCase && x.case_id === state.activeCase.case_id; });
+          if (tCase && Array.isArray(tCase.consultations)) {
+            tCase.consultations = tCase.consultations.filter(function (it) { return it.id !== cid; });
+            tCase.updated_at = new Date().toISOString();
+            state.activeCase = tCase;
+            persistLocalCases();
+          }
+          state.localConfirmDelConsultId = null;
+          renderActiveCasePanel();
+          renderDrawer();
+          showToast("已删除该条推演单");
+        }
+      });
+    }
+
     var drawerBody = document.getElementById("zcDrawerBody");
     if (drawerBody) {
       drawerBody.addEventListener("input", function (e) {
@@ -27038,9 +27999,196 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
           state.classroomSearch = e.target.value || "";
           var listEl = document.getElementById("zcCrDrawerList");
           if (listEl) listEl.innerHTML = renderClassroomDrawerListHtml();
+        } else if (e.target && e.target.id === "zcLocalCaseSearch") {
+          state.localCaseSearch = e.target.value || "";
+          var lcListEl = document.getElementById("zcLocalCaseList");
+          if (lcListEl) lcListEl.innerHTML = renderLocalCaseListHtml();
+        }
+      });
+      drawerBody.addEventListener("change", function (e) {
+        if (!e.target) return;
+        if (e.target.id === "zcLcCal") {
+          state.localCaseDraft = {
+            name: (document.getElementById("zcLcName") || {}).value || "",
+            relationship: (document.getElementById("zcLcRel") || {}).value || "亲友",
+            gender: (document.getElementById("zcLcGender") || {}).value || "男",
+            birth_hour: (document.getElementById("zcLcHour") || {}).value || "午",
+            clock: (document.getElementById("zcLcClock") || {}).value || "",
+            solar_date: (document.getElementById("zcLcSolarDate") || {}).value || "",
+            objective_facts: (document.getElementById("zcLcFacts") || {}).value || ""
+          };
+          state.localCaseFormCal = e.target.value === "lunar" ? "lunar" : "solar";
+          renderDrawer();
+          return;
+        }
+        if (e.target.id === "zcLcHour") {
+          var clk = document.getElementById("zcLcClock");
+          if (clk) clk.value = "";
+          return;
+        }
+        if (e.target.id === "zcLcLunarY") { state.localCaseFormLunarY = Number(e.target.value) || 1995; return; }
+        if (e.target.id === "zcLcLunarM") { state.localCaseFormLunarM = Number(e.target.value) || 1; return; }
+        if (e.target.id === "zcLcLunarD") { state.localCaseFormLunarD = Number(e.target.value) || 1; return; }
+        if (e.target.id === "zcLcLeap") { state.localCaseFormLeap = Boolean(e.target.checked); return; }
+        if (e.target.id === "zcImportCasesFile" && e.target.files && e.target.files[0]) {
+          var file = e.target.files[0];
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              importLocalCasesJsonText(String(reader.result || ""));
+            } catch (err) {
+              showToast("导入失败：" + (err && err.message ? err.message : "JSON 格式无效"));
+            }
+          };
+          reader.readAsText(file, "utf-8");
+          e.target.value = "";
         }
       });
       drawerBody.addEventListener("click", function (e) {
+        var relPill = e.target.closest("[data-lc-rel]");
+        if (relPill) {
+          state.localCaseRelFilter = relPill.getAttribute("data-lc-rel") || "全部";
+          renderDrawer();
+          return;
+        }
+        if (e.target.closest("#zcToggleLocalNewCaseBtn")) {
+          if (state.localCaseFormMode === "new") {
+            state.localCaseFormMode = null;
+            state.localCaseEditId = null;
+            renderDrawer();
+          } else {
+            openLocalCaseForm("new");
+          }
+          return;
+        }
+        if (e.target.closest("#zcCancelLocalCaseBtn")) {
+          state.localCaseFormMode = null;
+          state.localCaseEditId = null;
+          renderDrawer();
+          return;
+        }
+        if (e.target.closest("#zcSaveLocalCaseBtn")) {
+          syncLocalCasesFromStorage();
+          var nm = ((document.getElementById("zcLcName") || {}).value || "").trim();
+          if (!nm) {
+            showToast("请填写案主称呼或代号");
+            return;
+          }
+          var relVal = (document.getElementById("zcLcRel") || {}).value || "亲友";
+          var genVal = (document.getElementById("zcLcGender") || {}).value || "男";
+          var calVal = (document.getElementById("zcLcCal") || {}).value === "lunar" ? "lunar" : "solar";
+          var clockVal = ((document.getElementById("zcLcClock") || {}).value || "").trim();
+          var scVal = (document.getElementById("zcLcHour") || {}).value || "午";
+          var hourFinal = clockVal || scVal;
+          var bDateVal = "";
+          var sDateVal = "";
+          var leapVal = false;
+          if (calVal === "lunar") {
+            var ly = Number((document.getElementById("zcLcLunarY") || {}).value || state.localCaseFormLunarY || 1995);
+            var lm = Number((document.getElementById("zcLcLunarM") || {}).value || state.localCaseFormLunarM || 1);
+            var ld = Number((document.getElementById("zcLcLunarD") || {}).value || state.localCaseFormLunarD || 1);
+            leapVal = Boolean((document.getElementById("zcLcLeap") || {}).checked);
+            bDateVal = ly + "-" + pad2(lm) + "-" + pad2(ld);
+            sDateVal = computeSolarDateForCase("lunar", bDateVal, leapVal);
+            if (!sDateVal) {
+              showToast("农历日期换算失败，请核对年月日或闰月");
+              return;
+            }
+          } else {
+            bDateVal = ((document.getElementById("zcLcSolarDate") || {}).value || "").trim() || "2000-01-01";
+            sDateVal = bDateVal;
+          }
+          var factsVal = (document.getElementById("zcLcFacts") || {}).value || "";
+          var nowIso = new Date().toISOString();
+
+          if (state.localCaseFormMode === "edit" && state.localCaseEditId) {
+            var ex = state.localCases.find(function (x) { return x.case_id === state.localCaseEditId; });
+            if (ex) {
+              ex.name = nm;
+              ex.relationship = relVal;
+              ex.gender = genVal;
+              ex.calendar = calVal;
+              ex.birth_date = bDateVal;
+              ex.solar_date = sDateVal;
+              ex.birth_hour = hourFinal;
+              ex.leap_month = leapVal;
+              ex.objective_facts = factsVal;
+              ex.updated_at = nowIso;
+              if (state.activeCase && state.activeCase.case_id === ex.case_id) {
+                state.activeCase = ex;
+              }
+              persistLocalCases();
+              state.localCaseFormMode = null;
+              state.localCaseEditId = null;
+              renderAll();
+              showToast("已更新案主事实档：" + ex.case_id + " " + ex.name);
+            }
+          } else {
+            var newCase = {
+              case_id: generateNextCaseId(state.localCases),
+              name: nm,
+              relationship: relVal,
+              gender: genVal,
+              calendar: calVal,
+              birth_date: bDateVal,
+              solar_date: sDateVal,
+              birth_hour: hourFinal,
+              leap_month: leapVal,
+              objective_facts: factsVal,
+              created_at: nowIso,
+              updated_at: nowIso,
+              consultations: []
+            };
+            state.localCases.unshift(newCase);
+            persistLocalCases();
+            state.localCaseFormMode = null;
+            state.localCaseEditId = null;
+            loadLocalCaseBlind(newCase.case_id);
+          }
+          return;
+        }
+        var editLcBtn = e.target.closest("[data-edit-local-case]");
+        if (editLcBtn) {
+          e.stopPropagation();
+          openLocalCaseForm("edit", editLcBtn.getAttribute("data-edit-local-case"));
+          return;
+        }
+        var delLcBtn = e.target.closest("[data-del-local-case]");
+        if (delLcBtn) {
+          e.stopPropagation();
+          var delId = delLcBtn.getAttribute("data-del-local-case");
+          if (state.localConfirmDelCaseId !== delId) {
+            state.localConfirmDelCaseId = delId;
+            renderDrawer();
+            return;
+          }
+          syncLocalCasesFromStorage();
+          state.localCases = state.localCases.filter(function (x) { return x.case_id !== delId; });
+          if (state.activeCase && state.activeCase.case_id === delId) {
+            state.activeCase = null;
+            state.inlineConsultFormOpen = false;
+            state.inlineHistoryOpen = false;
+          }
+          state.localConfirmDelCaseId = null;
+          persistLocalCases();
+          renderAll();
+          showToast("已删除该案主档案");
+          return;
+        }
+        var loadLcBtn = e.target.closest("[data-load-local-case]");
+        if (loadLcBtn) {
+          loadLocalCaseBlind(loadLcBtn.getAttribute("data-load-local-case"));
+          return;
+        }
+        if (e.target.closest("#zcExportCasesBtn")) {
+          exportLocalCasesJson();
+          return;
+        }
+        if (e.target.closest("#zcImportCasesBtn")) {
+          var fi = document.getElementById("zcImportCasesFile");
+          if (fi) fi.click();
+          return;
+        }
         var crCaseBtn = e.target.closest("[data-load-cr-case]");
         if (crCaseBtn) {
           loadClassroomCase(crCaseBtn.getAttribute("data-load-cr-case"));
@@ -27347,6 +28495,28 @@ body[data-app-mode="chart"][data-chart-step="chart"] .zc-input-only { display: n
     renderStarCardHtml: renderStarCardHtml,
     renderDrilldown: renderDrilldown
   };
+
+  window.ZiweiCaseArchive = {
+    ARCHIVE_KEY: ARCHIVE_KEY,
+    load: loadLocalArchive,
+    sync: syncLocalCasesFromStorage,
+    exportJson: exportLocalCasesJson,
+    importJsonText: importLocalCasesJsonText,
+    loadCaseBlind: loadLocalCaseBlind
+  };
+
+  if (IS_OSS_BUILD) {
+    syncLocalCasesFromStorage();
+    window.addEventListener("storage", function (ev) {
+      if (ev && ev.key === ARCHIVE_KEY) {
+        syncLocalCasesFromStorage();
+        renderTopDrawerBtn();
+        renderQuickStrip();
+        renderActiveCasePanel();
+        if (state.drawerOpen) renderDrawer();
+      }
+    });
+  }
 
   initBirthControls();
   bindEvents();
