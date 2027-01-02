@@ -16,82 +16,475 @@
   "use strict";
 
   // =========================================================================
-  // 1. 十二宫位本命 vs 运限基础定位
+  // 1. 盘层事件等级标尺 + 十二宫位分层学习词典 + 看事定盘级速查
   // =========================================================================
+  const LAYER_LEVEL_META = {
+    natal: {
+      key: "natal",
+      shortLabel: "本命原盘",
+      badge: "本命 · 天生态度",
+      levelTag: "天生态度",
+      levelName: "天生态度级",
+      rule: "这层只看与生俱来的性格、能力和处事态度，不直接用来断具体发生什么事。"
+    },
+    decadal: {
+      key: "decadal",
+      shortLabel: "大限盘",
+      badge: "大限 · 十年主轴",
+      levelTag: "十年主轴",
+      levelName: "十年主轴级",
+      rule: "大限走实岁，也就是虚岁减一，决定这十年心态往哪儿转，也定下大事的量级。"
+    },
+    yearly: {
+      key: "yearly",
+      shortLabel: "流年盘",
+      badge: "流年 · 当年事件",
+      levelTag: "当年事件",
+      levelName: "当年事件级",
+      rule: "看这一年外界环境推到面前的实际变化与具体经历。"
+    },
+    smallLimit: {
+      key: "smallLimit",
+      shortLabel: "小限盘",
+      badge: "小限 · 虚岁心态",
+      levelTag: "虚岁心态",
+      levelName: "虚岁心态级",
+      rule: "小限走虚岁，男顺女逆，用来对照这一年你自己心里最在意、最想折腾什么。"
+    },
+    monthly: {
+      key: "monthly",
+      shortLabel: "流月盘",
+      badge: "流月 · 短期日常",
+      levelTag: "短期日常",
+      levelName: "短期日常级",
+      rule: "按斗君换宫、按节气换天干，单看多是日常小事，只有大限和流年已经攒了底子，才容易成为落地的月份。"
+    }
+  };
+
   const PALACE_BASICS = {
     "命宫": {
       shortName: "命",
-      natal: "先天底色、性格核心、看世界的底层视角，几乎统摄其余十一宫的出发点。",
-      horoscope: "该阶段的人生主战场、核心关注点与个人状态总开关。",
-      keyTip: "看本命重态度与能力，看运限重实际现象；命宫坐生年化忌属于十二宫皆来补自己，反而自带自补减凶缓冲。"
+      natal: "看你天生的性子、擅长使的劲儿，以及看待世界的底层视角，是其余十一宫的总起点。",
+      horoscope: "这个阶段的人生主战场、最牵挂的核心事务与个人整体状态。",
+      keyTip: "本命重性格与态度，运限才看具体发生的事；命宫坐生年化忌自带自补减凶的缓冲。",
+      layerGuide: {
+        natal: "只看你天生的性子、擅长使的劲儿和处事惯性，不直接断具体流年吉凶。",
+        decadal: "定下这十年的人生主战场，也决定你的心思和精力主要往哪条路线上倾注。",
+        yearly: "反映这一年外界环境推到你面前的主题，顺时借势推进，卡时先看阻力来源。",
+        smallLimit: "看这一年你自己心里真正念叨的事，用来核对个人想法和外界节奏合不合拍。",
+        monthly: "平时只管这一个月的精气神、情绪起伏和手头挂心的小事。"
+      },
+      layerNote: {
+        monthly: "单看流月多是日常体感；只有大限和流年本来就攒着大事，流月命宫踩进来才容易成为关键落地节点。"
+      }
     },
     "兄弟": {
       shortName: "兄",
-      natal: "同性别平辈手足相处态度、母亲状态，以及可随手调动的现金储备观念。",
-      horoscope: "当下手头活钱水位、平辈协作关系及母亲或核心伙伴的阶段状况。",
-      keyTip: "实务中既看母亲与平辈，也是衡量流动性现金储备的关键宫位。"
+      natal: "看你和手足、平辈相处的分寸，对母亲的印象，以及随手调动现钱的观念。",
+      horoscope: "当下手头活钱宽不宽裕、平辈协作顺不顺手，以及母亲或核心伙伴的阶段状况。",
+      keyTip: "既看母亲与平辈，也是手头的活钱池子；因为父母和兄弟出生就在，这一宫可兼看第一大限。",
+      layerGuide: {
+        natal: "看你跟手足、平辈相处的分寸，对母亲的印象，以及随手调动现钱的习惯。",
+        decadal: "管这十年手头活钱宽不宽裕、身边能不能留住靠谱帮手，也看母亲的阶段状况。",
+        yearly: "看这一年流动资金顺不顺手、临时调钱方不方便，以及手足、同事或母亲的变动。",
+        smallLimit: "看这一年你心里愿不愿意拿钱出来周转帮衬，以及跟平辈手足或母亲的亲疏感。",
+        monthly: "单月里多半是几笔日常现金周转、临时借还小钱，或跟平辈同事与母亲的小摩擦。"
+      }
     },
     "夫妻": {
       shortName: "夫",
-      natal: "对亲密关系的期待、择偶审美与感情相处态度，不直接等同于具体伴侣本人。",
-      horoscope: "该阶段的感情冷暖、婚恋推进、伴侣互动以及一对一深度合作状况。",
-      keyTip: "本命夫妻只看感情观，运限才看具体感情事件；切忌拿本命夫妻宫直接下定论。"
+      natal: "看你对亲密关系的期待、择偶审美与相处习惯，并不直接等同于具体伴侣。",
+      horoscope: "这个阶段的感情冷暖、婚恋推进、伴侣互动，以及一对一的深度合作状况。",
+      keyTip: "本命夫妻只看感情观，运限才看具体感情事件，切忌拿本命直接下定论。",
+      layerGuide: {
+        natal: "只反映你的感情观、择偶眼光和亲密关系里的相处习惯，不直接判婚姻好坏。",
+        decadal: "定下这十年感情与婚姻的大基调，看关系是越走越稳还是暗藏裂痕。",
+        yearly: "看这一年有没有桃花、脱单、定亲结婚，或者关系里闹冷战分手。",
+        smallLimit: "看这一年你自己对感情上不上心、心里对伴侣满不满意，是想推进还是想退缩。",
+        monthly: "单月里多半是相亲约会、对新对象的初印象，或是伴侣之间拌嘴闹几天小别扭。"
+      },
+      layerNote: {
+        decadal: "大限最后两年刚认识的新对象，通常建议多相处观察一阵再谈婚论嫁。",
+        yearly: "想细看伴侣本人这一年的真实状态，要同步去查流年官禄宫。",
+        monthly: "单看流月夫妻只论日常相处波折，哪怕逢空劫也绝不会凭这一个月判离婚。"
+      }
     },
     "子女": {
       shortName: "子",
-      natal: "对晚辈、孩子、创意产出及亲密享受的态度，亦反映向外延伸与合伙心态。",
-      horoscope: "生育教养、下属团队、合伙投资动向，以及搬家出行等离家变动。",
-      keyTip: "与田宅组成子田线，既管家庭和不动产进出，也是合伙关系与资产留存的晴雨表。"
+      natal: "看你对待晚辈、孩子、创意产出及生活享受的态度，也反映向外拓展与合伙的心态。",
+      horoscope: "生育教养、下属团队、合伙投资动向，以及搬家出行这类离家进出的变动。",
+      keyTip: "与田宅组成子田线，既管家庭与不动产进出，也是合伙盈亏和资产留存的晴雨表。",
+      layerGuide: {
+        natal: "看你对待孩子、晚辈和下属的态度，也看你在创意表达和对外合伙上的天生心态。",
+        decadal: "管这十年的生育育儿规划、能不能带出顺手团队，以及深度合伙与置产的底气。",
+        yearly: "对应这一年添丁升学、核心下属流动，以及合伙分合、搬家换屋这类大额进出。",
+        smallLimit: "看这一年你想不想陪伴孩子、带团队有没有耐心，或心里有没有对外合伙的冲动。",
+        monthly: "单月里通常是带娃琐事、下属配合顺不顺，以及短期出差离家几天。"
+      },
+      layerNote: {
+        monthly: "如果当月正赶上项目结账，流月子女与田宅这条线也顺带核对尾款落袋顺不顺。"
+      }
     },
     "财帛": {
       shortName: "财",
-      natal: "对钱的态度、赚钱方式偏好、花钱习惯与价值交换观。",
-      horoscope: "该阶段的收入进账节奏、现金进出流向与财务盈亏现象。",
-      keyTip: "财帛看进水口和用钱习惯，能留住多少资产还要同步对照田宅与兄弟宫。"
+      natal: "看你对钱的态度、习惯怎么赚钱、花钱手松还是手紧，以及你的价值交换观。",
+      horoscope: "这个阶段的收入进账节奏、现金进出流向与财务盈亏状况。",
+      keyTip: "财帛只看进水口和用钱习惯，赚来的钱能留住多少，要同步对照田宅宫与兄弟宫。",
+      layerGuide: {
+        natal: "只看你对钱的态度、习惯怎么赚钱和花钱松紧，不直接代表能存下多少钱。",
+        decadal: "定下这十年赚钱的主要门路、收入能做到什么量级，以及有没有机会创业掌财权。",
+        yearly: "反映这一年实打实的进账高低、奖金提成、生意盈亏，以及计划外的大额花销。",
+        smallLimit: "看这一年你心里想不想拼命搞钱、花钱愿不愿意放松，有没有折腾副业的念头。",
+        monthly: "单月里看这个月工资提成到账顺不顺、账单开销大不大，以及手头预算松紧。"
+      },
+      layerNote: {
+        decadal: "大限财帛主看赚钱渠道和流水量级，赚来的钱能不能留住，要同步核对大限田宅宫。"
+      }
     },
     "疾厄": {
       shortName: "疾",
-      natal: "先天体质弱点、抗压底盘、情绪承压部位与外在身形气质。",
-      horoscope: "该阶段的身体健康状况、突发小麻烦、劳累消耗或意外磕碰。",
-      keyTip: "运限疾厄见四化多主身体或劳损信号，不宜把运限疾厄化禄当成好事。"
+      natal: "看先天体质哪里偏弱、压力大了身体哪儿先紧绷，以及一个人的外在身形气质。",
+      horoscope: "这个阶段的身体健康状况、突发小麻烦、劳累消耗或意外磕碰。",
+      keyTip: "运限疾厄见四化哪怕是化禄，也是身体发出的提醒信号，绝不要把它当成好事来看。",
+      layerGuide: {
+        natal: "只用来了解天生体质哪里偏弱、压力大了哪儿先紧绷，不直接用来断重病。",
+        decadal: "看这十年有没有慢性病隐患，以及长期过劳透支带来的体质转折。",
+        yearly: "对应这一年较明显的病痛、体检亮红灯、住院开刀或比较重的外伤磕碰。",
+        smallLimit: "看这一年你自己对身体上不上心、作息乱不乱，以及长期心里绷紧带来的消耗感。",
+        monthly: "单在流月多半是熬夜上火、感冒发炎、肠胃闹脾气或日常小磕小碰。"
+      },
+      layerNote: {
+        decadal: "运限疾厄见四化哪怕是化禄，也是身体发出的提醒信号；若子田线同时出状况，还要兼顾同住家人的健康。",
+        yearly: "流年疾厄不宜盼着化禄，只要踩中四化或重煞信号，就早点体检调理最稳妥。",
+        monthly: "只有大限和流年本来就有较重底子时，流月疾厄才容易对应去医院检查或手术的月份。"
+      }
     },
     "迁移": {
       shortName: "迁",
-      natal: "出门在外的表现、人际第一印象、对外界环境的态度，也是本宫隐秘的内心世界。",
+      natal: "看出门在外的表现、给人留下的第一印象、对外界环境的态度，也照出命宫藏着的内心。",
       horoscope: "外出变动、出差远行、外部机遇口碑，以及外界直接给到你的环境反馈。",
-      keyTip: "任何宫位都必须同看对宫，命迁一体决定了一个人里外是否一致。"
+      keyTip: "任何宫位都要同看对宫，命宫和迁移合在一起，才看出一个人里外是不是一致。",
+      layerGuide: {
+        natal: "看出门在外给人的第一印象和应对环境的姿态，也照出命宫藏在心底的另一面。",
+        decadal: "管这十年对外发展的舞台有多大、适不适合外地开拓，也定下外界口碑走向。",
+        yearly: "看这一年有没有换城市、外派调动、频繁出差或公开露面，以及外界的顺逆反馈。",
+        smallLimit: "看这一年你心里是不是坐不住、总想往外跑，愿不愿意主动出门打开新圈子。",
+        monthly: "单月里多半是短期出差、周末出门走动、外出办事顺不顺，或路上临时小波折。"
+      }
     },
     "仆役": {
       shortName: "仆",
-      natal: "与普通朋友、同事、客户、下属及泛人际圈的相处距离与边界感。",
-      horoscope: "该阶段的人脉往来、客户客源、团队协作与外部竞争对手动态。",
-      keyTip: "运限兄仆线逢重煞忌时，团队协作、合伙与借贷担保都要把边界写清楚。"
+      natal: "看你与普通朋友、同事、客户、下属打交道的距离感和人际边界。",
+      horoscope: "这个阶段的人脉往来、客户客源、团队协作与外部竞争对手的动态。",
+      keyTip: "运限兄仆线碰上重煞忌时，团队协作、合伙与借贷担保都要把权责白纸黑字写清楚。",
+      layerGuide: {
+        natal: "看你跟普通朋友、同事和客户打交道的距离感，以及心里怎么划人际边界。",
+        decadal: "管这十年身边人脉圈子的成色、客户大盘稳不稳、团队班底靠不靠谱。",
+        yearly: "看这一年人际圈子会不会洗牌、有没有贵人搭手，也管客户增减和借贷风波。",
+        smallLimit: "看这一年你爱不爱应酬社交、对朋友同事信不信任，是想抱团还是想清静拉远。",
+        monthly: "单月里多是朋友聚会联络、手头客户推进顺不顺，或同事间临时扯皮与碎嘴。"
+      }
     },
     "官禄": {
       shortName: "官",
-      natal: "工作态度、做事风格、专业天赋与人生想实现的核心价值方向。",
-      horoscope: "职场晋升、事业转折、项目推进效率，以及运限中伴侣的核心状态视角。",
-      keyTip: "看事业不能只按行业贴标签，要按工作实质动作和命财官三圈交集来匹配。"
+      natal: "看你的工作态度、做事风格、专业天赋，以及想靠做事实现的核心价值方向。",
+      horoscope: "职场晋升、事业转折、项目推进效率，也是运限里观察伴侣核心状态的重要窗口。",
+      keyTip: "看事业按工作实质动作，取命、财、官三圈交集匹配，不要用死板的行业贴标签。",
+      layerGuide: {
+        natal: "看你天生对待工作的态度、做事风格和真正擅长的动作，不被死板行业标签框住。",
+        decadal: "定下这十年的事业主赛道、职级上限与转型成败，也顺带映照伴侣十年境遇。",
+        yearly: "看这一年跳槽转岗、升职调动、业务扩张收缩，也反映伴侣这一年在外的顺逆。",
+        smallLimit: "看这一年你对工作还有没有热情，心里是不是想辞职换跑道，或想先歇一口气。",
+        monthly: "单月里通常是这个月的项目交付、竞标比稿，以及跟直属主管配合的顺逆体感。"
+      },
+      layerNote: {
+        monthly: "若刚离职找工作，可顺着往后逐月查看流月官禄，优先找见禄权科且避开化忌陀罗的月份接新岗。"
+      }
     },
     "田宅": {
       shortName: "田",
-      natal: "对家与家人的态度、喜欢的居住氛围、安全感底盘与先天财库观念。",
-      horoscope: "买房卖房、租房搬迁、居家装修、家庭成员互动以及实际资产蓄水池。",
-      keyTip: "田宅既是居家环境也是大财库，财帛负责赚钱，田宅决定钱能不能真正落袋。"
+      natal: "看你对家和家人的态度、喜欢的居住氛围、安全感来源以及先天攒家底的观念。",
+      horoscope: "买房卖房、租房搬迁、居家装修、家庭成员互动，以及家里实际能留住钱的大蓄水池。",
+      keyTip: "田宅既是居家环境也是大财库，财帛负责把钱赚进来，田宅决定钱能不能真正落袋。",
+      layerGuide: {
+        natal: "看你对家和家人的情感态度、偏爱的居住氛围，以及骨子里攒家底的安全感需求。",
+        decadal: "管这十年适不适合背长贷买房安家，也定下家里的大资产池是蓄厚还是外流。",
+        yearly: "看这一年有没有买房卖房过户、大装修或正式搬家，以及今年赚的钱能否落袋。",
+        smallLimit: "看这一年你心里想不想换房子改善居住，以及愿不愿意花心思收拾家里陪家人。",
+        monthly: "单月里算不上房产大事，多半是修水管家电、换软装收拾屋子或门口施工吵几天。"
+      },
+      layerNote: {
+        monthly: "流月田宅波动按居家日常小修小补来解；若当月正赶上项目结款，也顺带核对尾款落袋顺不顺。"
+      }
     },
     "福德": {
       shortName: "福",
-      natal: "精神内核、情绪消化能力、花钱品味、隐性来财思路与抗压意志力。",
-      horoscope: "该阶段的心情松紧、焦虑内耗程度、整体运气顺逆与过关底气。",
-      keyTip: "命宫像车的配置，迁移像外观，福德才是坐在里面踩油门的人；遇大事必看福德底气。"
+      natal: "看你的精神内核、消化坏情绪的能力、花钱品味、隐性来财思路与抗压意志力。",
+      horoscope: "这个阶段的心情松紧、焦虑内耗程度、整体运气顺逆与过关底气。",
+      keyTip: "命宫像车子配置，迁移像外观，福德才是坐在里面开车的人；遇到人生大关口必看福德底气。",
+      layerGuide: {
+        natal: "看你的精神内核、消化坏情绪的本事、花钱品味，以及遇风浪时骨子里的抗压劲。",
+        decadal: "定下这十年心里过得松快还是紧绷，是持续内耗还是稳步回血，也看大关底气。",
+        yearly: "看这一年整体心情顺不顺畅、容不容易焦虑失眠，以及有没有旅游休闲花销。",
+        smallLimit: "看这一年你自己心里真正纠结在意什么、想不想放松，还是正在情绪上跟自己较劲。",
+        monthly: "单月里就是这阵子心情起伏、临时想买好东西犒劳自己，或熬夜烦躁后抽空回血。"
+      },
+      layerNote: {
+        yearly: "流年福德也管当年投资会不会盲目跟风，以及感情里藏着没说出口的小情绪。"
+      }
     },
     "父母": {
       shortName: "父",
-      natal: "与父亲及长辈上司的相处态度、家世底色、规则权威观与文书学习习惯。",
-      horoscope: "长辈上司关系、考证考试、合同文书、资质审批及外部官方规则影响。",
-      keyTip: "父母宫也是观察顶头上司态度、合约规范和文书合规风险的核心入口。"
+      natal: "看你和父亲、长辈上司的相处态度、家世底色、规则权威观与文书学习习惯。",
+      horoscope: "长辈上司关系、考证考试、合同文书、资质审批及外部官方规则带来的影响。",
+      keyTip: "也是看顶头上司、合约规范与文书合规的核心入口；父母出生即存在，可兼看第一大限。",
+      layerGuide: {
+        natal: "看你跟父亲、长辈和上司相处的态度，面对规矩权威的反应，以及读书学习习惯。",
+        decadal: "管这十年能不能借到长辈或大平台托举，也定下资质合约与合规的长期稳妥度。",
+        yearly: "对应这一年重要考证升学、签大额合同、跑银行审批，以及父亲或大老板的变动。",
+        smallLimit: "看这一年你心里服不服管、愿不愿意配合规章制度，以及有没有主动进修的念头。",
+        monthly: "单月里多半是日常流程审批、核对合同细节、跟主管沟通，或小测验与轻微罚单。"
+      }
     }
   };
+
+  // 反向学习速查：看事定盘级（6 类高频主题，自然通透白话）
+  const EVENT_LEVEL_GUIDE = [
+    {
+      id: "love",
+      title: "感情婚恋",
+      summary: "先分清这是天生的感情观、十年的婚姻底子、这一年的缘分变化，还是单月拌两句嘴，别把一时小波折当成婚变。",
+      levels: [
+        {
+          layerKey: "natal",
+          layerLabel: "本命",
+          scopeTag: "感情态度与审美",
+          examples: "只看你喜欢什么类型、在亲密关系里习惯怎么相处，不直接断伴侣好不好或离不离婚。"
+        },
+        {
+          layerKey: "decadal",
+          layerLabel: "大限",
+          scopeTag: "十年婚姻根基",
+          examples: "决定这十年感情婚姻的大底子稳不稳；大限最后两年新认识的对象宜多观察再定终身。"
+        },
+        {
+          layerKey: "yearly",
+          layerLabel: "流年 · 小限",
+          scopeTag: "当年缘分冷暖",
+          examples: "流年看这一年脱单、结婚或冷战分手，查官禄看伴侣状态，配小限核对心里冷暖。"
+        },
+        {
+          layerKey: "monthly",
+          layerLabel: "流月",
+          scopeTag: "日常约会拌嘴",
+          examples: "单月多半是相亲约会、初印象或拌嘴冷战几天，绝不会单凭一个月就判离婚。"
+        }
+      ],
+      keyRule: "真到签字离婚，往往需要夫妻宫变动、合约星受克加上子田线破损三边同时发力，单靠一个流月成不了局。",
+      checkPalaces: [
+        { palace: "夫妻", reason: "感情状态" },
+        { palace: "官禄", reason: "伴侣视角" },
+        { palace: "子女", reason: "子田家务" },
+        { palace: "田宅", reason: "家庭完整" },
+        { palace: "福德", reason: "情绪隐情" }
+      ]
+    },
+    {
+      id: "career",
+      title: "事业职场",
+      summary: "先看你天生适合做什么动作，再一层层分清十年赛道、今年跳不跳槽，以及哪个月能顺利接上新机会。",
+      levels: [
+        {
+          layerKey: "natal",
+          layerLabel: "本命",
+          scopeTag: "擅长动作与风格",
+          examples: "把命宫、财帛和官禄合起来找交集，看天生擅长哪种工作动作，不用死板行业框死自己。"
+        },
+        {
+          layerKey: "decadal",
+          layerLabel: "大限",
+          scopeTag: "十年事业主赛道",
+          examples: "看这十年的事业主赛道在哪儿、职级能走多高，帮你判断长周期转型值不值得押注。"
+        },
+        {
+          layerKey: "yearly",
+          layerLabel: "流年 · 小限",
+          scopeTag: "当年跳槽与升迁",
+          examples: "流年看这一年跳槽转岗、升职调动或公司重组，小限核对自己心里想不想换跑道。"
+        },
+        {
+          layerKey: "monthly",
+          layerLabel: "流月",
+          scopeTag: "项目交付与接岗",
+          examples: "看这个月项目交付、竞标比稿和直属主管脾气；刚离职时也靠它挑出接上新机会的月份。"
+        }
+      ],
+      keyRule: "离职换工作先看官禄宫破动断掉旧职，再往后顺着流月官禄找见禄权科、避开化忌和陀罗的月份接上新机会。",
+      checkPalaces: [
+        { palace: "官禄", reason: "事业主管" },
+        { palace: "财帛", reason: "回报方式" },
+        { palace: "命宫", reason: "核心天赋" },
+        { palace: "父母", reason: "大老板规则" },
+        { palace: "迁移", reason: "外部舞台" }
+      ]
+    },
+    {
+      id: "finance",
+      title: "合伙收款与借贷",
+      summary: "赚钱和留钱是两回事，创业掌权、跟人合伙、银行长贷和单月回尾款，要按盘层分开核对。",
+      levels: [
+        {
+          layerKey: "natal",
+          layerLabel: "本命",
+          scopeTag: "赚钱与用钱观念",
+          examples: "只看你偏好怎么赚钱、平时花钱松不松手；财帛管进账，钱留不留得住要看田宅和兄弟。"
+        },
+        {
+          layerKey: "decadal",
+          layerLabel: "大限",
+          scopeTag: "创业掌权与长贷",
+          examples: "创业看财帛或命宫能不能扛事掌权，背银行长贷则看大限和流年里有没有禄来撑周转。"
+        },
+        {
+          layerKey: "yearly",
+          layerLabel: "流年 · 小限",
+          scopeTag: "当年合伙与周转",
+          examples: "合伙要同看兄仆、子田和父疾三条线，当年办借贷也要顺带核对合约文书稳不稳。"
+        },
+        {
+          layerKey: "monthly",
+          layerLabel: "流月",
+          scopeTag: "中标与尾款落袋",
+          examples: "标案能不能中标多看名声背书，结账月尾款能不能顺利落袋，重点盯流月子女和田宅。"
+        }
+      ],
+      keyRule: "进账多不多看财帛福德，留不留得住看子女田宅；要是大限或流年子田线见羊陀煞忌，尽量别做一家人式的深度合伙。",
+      checkPalaces: [
+        { palace: "财帛", reason: "进账现金" },
+        { palace: "田宅", reason: "财库落袋" },
+        { palace: "子女", reason: "合伙尾款" },
+        { palace: "兄弟", reason: "手头活钱" },
+        { palace: "仆役", reason: "伙伴客户" },
+        { palace: "父母", reason: "银行合约" }
+      ]
+    },
+    {
+      id: "home",
+      title: "买房搬家与居家",
+      summary: "十年背房贷安家、今年过户大装修，和这个月家里修个水管，量级完全不同，一定要按盘层拆开看。",
+      levels: [
+        {
+          layerKey: "natal",
+          layerLabel: "本命",
+          scopeTag: "居住喜好与财库",
+          examples: "看你偏爱什么采光和居住氛围，以及骨子里愿不愿意把钱攒成房子这类实在家底。"
+        },
+        {
+          layerKey: "decadal",
+          layerLabel: "大限",
+          scopeTag: "十年置业与长贷",
+          examples: "决定这十年适不适合买房背长贷、租和买怎么选，也定下家里的大资产池蓄厚还是外流。"
+        },
+        {
+          layerKey: "yearly",
+          layerLabel: "流年 · 小限",
+          scopeTag: "当年过户与搬迁",
+          examples: "流年看这一年买房卖房过户、大动干戈装修和正式搬家，小限对照心里想不想换居所。"
+        },
+        {
+          layerKey: "monthly",
+          layerLabel: "流月",
+          scopeTag: "居家修缮与杂事",
+          examples: "单月多半是收拾屋子、修水管家电、换软装或门口施工吵几天，不算房产大事。"
+        }
+      ],
+      keyRule: "买房重点看田宅有没有多屋信号以及子田线的资金压力，单看流月田宅一律按居家小修小补来解。",
+      checkPalaces: [
+        { palace: "田宅", reason: "居所房产" },
+        { palace: "子女", reason: "搬迁进出" },
+        { palace: "财帛", reason: "首付月供" },
+        { palace: "兄弟", reason: "现金缓冲" }
+      ]
+    },
+    {
+      id: "health",
+      title: "健康外伤与家人",
+      summary: "先天哪里弱、十年慢病隐患、今年住院开刀和这个月熬夜上火，按盘层看才不会自己吓自己。",
+      levels: [
+        {
+          layerKey: "natal",
+          layerLabel: "本命",
+          scopeTag: "先天体质弱点",
+          examples: "只看你天生体质哪里偏弱、压力一大哪儿先紧绷，绝不拿本命疾厄宫直接断重病。"
+        },
+        {
+          layerKey: "decadal",
+          layerLabel: "大限",
+          scopeTag: "十年慢病与底气",
+          examples: "看这十年的慢性病隐患和体质转折；若子田线同动兼顾家人，大关口连看福德底气。"
+        },
+        {
+          layerKey: "yearly",
+          layerLabel: "流年 · 小限",
+          scopeTag: "当年病痛与手术",
+          examples: "流年对应较明显的病痛、住院开刀或较重外伤，小限核对是不是长期作息紊乱过劳。"
+        },
+        {
+          layerKey: "monthly",
+          layerLabel: "流月",
+          scopeTag: "日常感冒与磕碰",
+          examples: "单月多半是熬夜上火、感冒发炎或小磕小碰；只有大限流年有重底时才对应检查手术月。"
+        }
+      ],
+      keyRule: "运限疾厄宫见到四化哪怕是化禄，都当成身体提醒信号来看；身体真有不舒服，第一时间还是去正规医院检查最稳妥。",
+      checkPalaces: [
+        { palace: "疾厄", reason: "身体外伤" },
+        { palace: "父母", reason: "遗传长辈" },
+        { palace: "福德", reason: "过关底气" },
+        { palace: "子女", reason: "家人连动" },
+        { palace: "田宅", reason: "同住家人" }
+      ]
+    },
+    {
+      id: "people",
+      title: "用人团队与小人官非",
+      summary: "分清老板自己掏钱直管的员工看子女宫、平级同事与职场下属看仆役宫叠官禄，再按盘层区分小人碎嘴与真官非。",
+      levels: [
+        {
+          layerKey: "natal",
+          layerLabel: "本命",
+          scopeTag: "交友带人边界观",
+          examples: "看你天生跟同事下属相处的安全距离、带人风格，以及人际往来里最容易心软吃亏的点。"
+        },
+        {
+          layerKey: "decadal",
+          layerLabel: "大限",
+          scopeTag: "十年班底与合约",
+          examples: "老板直管核心班底看大限子女，职场平级与下属看仆役叠官禄，合约合规盯紧父疾线。"
+        },
+        {
+          layerKey: "yearly",
+          layerLabel: "流年 · 小限",
+          scopeTag: "当年团队变动纠纷",
+          examples: "流年看员工离职、同事扯皮、票据跳票或熟人反目，小限核对自己是不是一时气盛想硬杠。"
+        },
+        {
+          layerKey: "monthly",
+          layerLabel: "流月",
+          scopeTag: "日常碎嘴与小罚单",
+          examples: "单月多半是同事背后碎嘴、短期沟通卡壳，或不小心吃张轻微违停罚单，不算大官非。"
+        }
+      ],
+      keyRule: "用人严分老板自掏腰包直接管带的员工看子女宫，平级同事、职场打工带下属或早年共打江山帮手看仆役宫叠官禄；防官非先盯父疾线。",
+      checkPalaces: [
+        { palace: "子女", reason: "直管员工" },
+        { palace: "仆役", reason: "同事帮手" },
+        { palace: "官禄", reason: "职场叠宫" },
+        { palace: "父母", reason: "合同规则" },
+        { palace: "疾厄", reason: "官非受克" }
+      ]
+    }
+  ];
 
   // =========================================================================
   // 2. 十四主星完整词典
@@ -676,7 +1069,7 @@
       yinYangWuXing: "阴土",
       role: "实禄 · 踏实存量财源与守成聚宝盆",
       blocksEmptyBorrow: false,
-      essence: "最踏实的固定财源与保障，永远被擎羊（前一宫）和陀罗（后一宫）一左一右夹守——所以既主有实利，也主谨慎保守、放不开手脚。",
+      essence: "最踏实的固定财源与保障，永远被前一宫的擎羊和后一宫的陀罗一左一右夹守，所以既主有实利，也让人做事偏谨慎保守、不太敢放开手脚。",
       practicalPoints: [
         "与化禄不同：化禄是流动增量与顺遂，禄存是稳稳攥在手里的实利，二者同宫或对拱成双禄威力极大。",
         "空宫独坐禄存不阻断借星，但前羊后陀包围易生不安全感；辰戌丑未四墓地永远不落禄存。",
@@ -689,7 +1082,7 @@
       yinYangWuXing: "阳火",
       role: "动星 · 奔波远行、市场流动与加速引擎",
       blocksEmptyBorrow: false,
-      essence: "只落寅申巳亥四马地，代表移动、出差、跨区域发展、业务周转与加速运转——动起来才有机会，坐着不动反而焦躁。",
+      essence: "只落寅申巳亥四马地，代表移动、出差、跨区域发展、业务周转与加速运转，动起来才有机会，坐着不动反而焦躁。",
       practicalPoints: [
         "最喜同宫或对拱见禄存/化禄，形成「禄马交驰」，主跑动生财、越动越赚、利异地与跨境业务。",
         "不阻断空宫借星；逢煞星或空劫时要防白跑一趟、奔波劳累却留不住成果。",
@@ -756,7 +1149,7 @@
       blocksEmptyBorrow: false,
       essence: "只影响宫位环境（像水电突然断掉），不改变主星本身特质；地空像原本预期要来的事中途掉进洞里没来，但也赋予人极强的跳脱想象力与独立视角。",
       practicalPoints: [
-        "不阻断空宫借星！空劫核心在于运限时间性——「终将一无所有」多在时段尾声 20%~30% 落空归零。",
+        "不阻断空宫借星；空劫核心在于运限时间性，「终将一无所有」多在时段尾声 20%~30% 落空归零。",
         "落财帛田宅须见好就收、提早落袋；落疾厄宫反而是好配置，常能把病痛麻烦空掉减轻。",
         "创意、设计、哲学、前沿探索极擅用空劫的破框思维。"
       ]
@@ -829,7 +1222,7 @@
       },
       "忌": {
         name: "化忌",
-        essence: "字形「己+心」即心被绳绑住的不安与「空缺」——不是无脑贴凶标签，而是觉得不够、执着想抓牢的焦虑源头。",
+        essence: "字形由「己」和「心」组成，说的是心里发紧的不安与「空缺」，不是无脑贴凶标签，而是觉得不够、执着想抓牢的焦虑源头。",
         natalRule: "本命化忌是此生内心最在意、总觉得欠缺而拼命想补齐的地方；落在命宫反而是十二宫皆来补自己（自补减凶），但忌冲对宫破坏力远大于坐忌本宫。",
         horoscopeRule: "运限化忌是当年或该十年最卡壳、最耗神、最容易出漏洞的痛点位置，同时猛烈冲击对宫；看事必同步查「化忌坐宫 + 忌冲对宫 + 化禄从哪来补」。",
         timingHint: "空缺拖久才爆发，大限化忌先倒查后三年，流年化忌偏重下半年至年底显影。"
@@ -923,7 +1316,8 @@
   }
 
   function lookupStar(starName, options = {}) {
-    const cleanName = String(starName || "").trim().replace(/星$/, "");
+    const rawName = String(starName || "").trim();
+    const cleanName = (MAJOR_STARS[rawName] || AUX_STARS[rawName]) ? rawName : rawName.replace(/星$/, "");
     const palaceKey = normalizePalaceKey(options.palace);
     const brightness = String(options.brightness || "").trim();
     const mutagen = String(options.mutagen || "").trim().replace(/^化/, "");
@@ -932,16 +1326,19 @@
       const s = MAJOR_STARS[cleanName];
       const isStrongBright = ["庙", "旺"].includes(brightness);
       const isWeakBright = ["平", "不", "陷"].includes(brightness);
+      const stripHead = (txt) => String(txt || "").replace(/^[^：]+：/, "");
       const brightNote = isStrongBright
-        ? `当前【${brightness}】位：${s.brightness.strong}`
+        ? `当前落在${brightness}位，${stripHead(s.brightness.strong)}`
         : isWeakBright
-          ? `当前【${brightness}】位：${s.brightness.weak}`
+          ? `当前落在${brightness}位，${stripHead(s.brightness.weak)}`
           : brightness
-            ? `当前【${brightness}】位：处于中等得利发挥区间，结合三方辅煞决定成色。`
+            ? `当前落在${brightness}位，处于中等发挥区间，具体成色看三方辅煞搭配。`
             : "";
 
       const mutMap = { "禄": s.sihuaAndSha.lu, "权": s.sihuaAndSha.quan, "科": s.sihuaAndSha.ke, "忌": s.sihuaAndSha.ji };
-      const mutagenNote = mutagen && mutMap[mutagen] ? `当前逢【化${mutagen}】：${mutMap[mutagen]}` : "";
+      const mutagenNote = mutagen && mutMap[mutagen]
+        ? `逢化${mutagen}时，${stripHead(mutMap[mutagen])}`
+        : "";
 
       return {
         found: true,
@@ -1007,13 +1404,171 @@
     };
   }
 
+  function formatFullPalaceTitle(palaceKey) {
+    if (!palaceKey) return "";
+    return palaceKey === "命宫" ? "命宫" : `${palaceKey}宫`;
+  }
+
+  const PALACE_PLAIN_THEME = {
+    "命宫": "自身状态和行事主线",
+    "兄弟": "手头活钱、平辈协作或母亲近况",
+    "夫妻": "感情互动或一对一合作",
+    "子女": "孩子晚辈、下属团队或对外合伙",
+    "财帛": "赚钱进账和花钱节奏",
+    "疾厄": "身体状态、疲惫消耗或突发小磕碰",
+    "迁移": "外出走动、外部环境或口碑印象",
+    "仆役": "朋友同事、客户往来或人脉边界",
+    "官禄": "工作推进、职场角色或伴侣境遇",
+    "田宅": "居家环境、家人互动或家底蓄水",
+    "福德": "心情松紧、情绪内耗或精神底气",
+    "父母": "长辈上司、规矩审批或合同文书"
+  };
+
+  function joinNaturalZh(items) {
+    if (!items || !items.length) return "";
+    if (items.length === 1) return items[0];
+    if (items.length === 2) return `${items[0]}与${items[1]}`;
+    return `${items.slice(0, -1).join("、")}和${items[items.length - 1]}`;
+  }
+
+  function buildPalaceLayerGuide(ctx = {}) {
+    const activeLayer = LAYER_LEVEL_META[ctx.activeLayer] ? ctx.activeLayer : "natal";
+    const layerMeta = LAYER_LEVEL_META[activeLayer];
+
+    const originKey = normalizePalaceKey(ctx.originPalaceName || ctx.palace);
+    const decKey = normalizePalaceKey(ctx.decadalPalaceName);
+    const yrKey = normalizePalaceKey(ctx.yearlyPalaceName);
+    const slKey = normalizePalaceKey(ctx.smallLimitPalaceName);
+    const moKey = normalizePalaceKey(ctx.monthlyPalaceName);
+
+    const originTitle = formatFullPalaceTitle(originKey);
+    const decTitle = formatFullPalaceTitle(decKey);
+    const yrTitle = formatFullPalaceTitle(yrKey);
+    const slTitle = formatFullPalaceTitle(slKey);
+    const moTitle = formatFullPalaceTitle(moKey);
+
+    let focusKey = originKey;
+    let focusPrefix = "本命";
+    if (activeLayer === "decadal" && decKey) {
+      focusKey = decKey;
+      focusPrefix = "大限";
+    } else if (activeLayer === "yearly" && yrKey) {
+      focusKey = yrKey;
+      focusPrefix = "流年";
+    } else if (activeLayer === "smallLimit" && slKey) {
+      focusKey = slKey;
+      focusPrefix = "小限";
+    } else if (activeLayer === "monthly" && moKey) {
+      focusKey = moKey;
+      focusPrefix = "流月";
+    }
+
+    const focusTitle = formatFullPalaceTitle(focusKey);
+    const focusFullLabel = focusTitle ? `${focusPrefix}${focusTitle}` : "";
+    const originBase = PALACE_BASICS[originKey] || null;
+    const focusBase = PALACE_BASICS[focusKey] || originBase;
+
+    const focusGuideText = focusBase && focusBase.layerGuide
+      ? (focusBase.layerGuide[activeLayer] || (activeLayer === "natal" ? focusBase.natal : focusBase.horoscope))
+      : "";
+    const derivationNote = focusBase && focusBase.layerNote && focusBase.layerNote[activeLayer]
+      ? focusBase.layerNote[activeLayer]
+      : "";
+    const natalBaseText = originBase && originBase.layerGuide
+      ? originBase.layerGuide.natal
+      : (originBase ? originBase.natal : "");
+    const keyTip = focusBase ? focusBase.keyTip : (originBase ? originBase.keyTip : "");
+    const eyebrowLabel = focusFullLabel && layerMeta && layerMeta.levelName
+      ? `${focusFullLabel} · ${layerMeta.levelName}`
+      : (focusFullLabel || (layerMeta ? layerMeta.badge : ""));
+
+    let stackPath = [];
+    let stackReading = "";
+    if (activeLayer !== "natal" && focusFullLabel && originTitle) {
+      const underLayers = [];
+      const underKeys = [];
+      if (activeLayer === "monthly") {
+        if (yrTitle) { underLayers.push(`流年${yrTitle}`); underKeys.push(yrKey); }
+        if (decTitle) { underLayers.push(`大限${decTitle}`); underKeys.push(decKey); }
+        underLayers.push(`本命${originTitle}`);
+        underKeys.push(originKey);
+      } else if (activeLayer === "yearly") {
+        if (decTitle) { underLayers.push(`大限${decTitle}`); underKeys.push(decKey); }
+        underLayers.push(`本命${originTitle}`);
+        underKeys.push(originKey);
+      } else if (activeLayer === "smallLimit") {
+        if (decTitle) { underLayers.push(`大限${decTitle}`); underKeys.push(decKey); }
+        underLayers.push(`本命${originTitle}`);
+        underKeys.push(originKey);
+      } else if (activeLayer === "decadal") {
+        underLayers.push(`本命${originTitle}`);
+        underKeys.push(originKey);
+      }
+
+      stackPath = [focusFullLabel].concat(underLayers);
+      const focusTheme = PALACE_PLAIN_THEME[focusKey] || focusTitle;
+      const originTheme = PALACE_PLAIN_THEME[originKey] || originTitle;
+      const layerVerb = activeLayer === "monthly"
+        ? "当月走"
+        : activeLayer === "yearly"
+          ? "今年走"
+          : activeLayer === "smallLimit"
+            ? "今年小限走"
+            : "这十年走";
+
+      const allSameName = focusKey === originKey && underKeys.every((k) => k === originKey);
+      if (allSameName) {
+        if (underLayers.length === 1) {
+          stackReading = `这格${layerVerb}${focusFullLabel}，正好和本命${originTitle}同名重合，会直接把你骨子里在${originTheme}上的惯性推到台面上。`;
+        } else {
+          stackReading = `这格${layerVerb}${focusFullLabel}，底下叠着的也全是${originTitle}，多层同名共振之下，你在${originTheme}上的老习惯和议题会格外突出。`;
+        }
+      } else if (focusKey === originKey) {
+        const midLabels = underLayers.slice(0, -1);
+        const midFirstKey = underKeys[0];
+        const midTheme = PALACE_PLAIN_THEME[midFirstKey] || midLabels[0];
+        stackReading = `这格${layerVerb}${focusFullLabel}，中间叠着${joinNaturalZh(midLabels)}并落回本命${originTitle}：当下的动静绕不开${midTheme}的影响，兜一圈还是会回到你在${originTheme}上的老课题。`;
+      } else {
+        const underText = joinNaturalZh(underLayers);
+        if (activeLayer === "monthly") {
+          stackReading = `这格当月走${focusFullLabel}，底下叠着${underText}：表面动静落在${focusTheme}，根子多半牵连着${originTheme}。`;
+        } else if (activeLayer === "yearly") {
+          stackReading = `这格今年走${focusFullLabel}，底下叠着${underText}：今年台面上显出来的是${focusTheme}的变化，背后的根源往往连着${originTheme}。`;
+        } else if (activeLayer === "smallLimit") {
+          stackReading = `这格今年小限走${focusFullLabel}，底下叠着${underText}：心里盘算和较劲的是${focusTheme}，源头多半出自${originTheme}。`;
+        } else {
+          stackReading = `这格这十年走${focusFullLabel}，底下叠着${underText}：十年里铺开的是${focusTheme}这条主线，底子其实是从${originTheme}长出来的。`;
+        }
+      }
+    }
+
+    return {
+      activeLayer,
+      layerMeta,
+      originPalaceName: originTitle,
+      focusPalaceName: focusTitle,
+      focusFullLabel,
+      eyebrowLabel,
+      focusGuideText,
+      derivationNote,
+      natalBaseText,
+      keyTip,
+      stackPath,
+      stackReading
+    };
+  }
+
   return {
-    VERSION: "1.0.0",
+    VERSION: "1.1.0",
+    LAYER_LEVEL_META,
     PALACE_BASICS,
+    EVENT_LEVEL_GUIDE,
     MAJOR_STARS,
     AUX_STARS,
     SIHUA_OVERVIEW,
     TEN_STEMS_SIHUA,
+    normalizePalaceKey,
+    buildPalaceLayerGuide,
     lookupStar
   };
 });

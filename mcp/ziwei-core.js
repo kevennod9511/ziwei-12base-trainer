@@ -1014,6 +1014,23 @@
     return { hongluanIndex, tianxiIndex };
   }
 
+  function getJieKongXunKongIndex(yearStem, yearBranch) {
+    const sIdx = STEMS.indexOf(yearStem);
+    const bIdx = BRANCHES.indexOf(yearBranch);
+    const jieluBranches = ["申", "午", "辰", "寅", "子"];
+    const jiekongIndex = sIdx >= 0 ? branchToPalaceIndex(jieluBranches[sIdx % 5]) : -1;
+    let xunkongIndex = -1;
+    if (sIdx >= 0 && bIdx >= 0) {
+      const yinyang = bIdx % 2;
+      let base = fixIndex(branchToPalaceIndex(yearBranch) + (9 - sIdx) + 1, 12);
+      if (yinyang !== base % 2) {
+        base = fixIndex(base + 1, 12);
+      }
+      xunkongIndex = base;
+    }
+    return { jiekongIndex, xunkongIndex };
+  }
+
   function getSmallLimitStartIndex(yearBranch) {
     if (["寅", "午", "戌"].includes(yearBranch)) return branchToPalaceIndex("辰");
     if (["申", "子", "辰"].includes(yearBranch)) return branchToPalaceIndex("戌");
@@ -1274,14 +1291,26 @@
               oppPalace: opp.name,
               oppMajors,
               label: alreadyOriginBlocked
-                ? `${chk.chip}入空宫【流月${chk.entry.monthlyPalace}/本命${chk.entry.originPalace}·${chk.entry.ganZhi}】（原局已坐${originBlockers.join("、")}阻断，本段再添流月煞）`
-                : `${chk.chip}入空宫【流月${chk.entry.monthlyPalace}/本命${chk.entry.originPalace}·${chk.entry.ganZhi}】（当场阻断借对宫${opp.name}${oppMajors}主星）`
+                ? `${chk.chip}落入空宫，这里是流月${chk.entry.monthlyPalace}、本命${chk.entry.originPalace}，原本就坐着${originBlockers.join("和")}挡住借星，这段节气又添了流月煞星`
+                : `${chk.chip}落入空宫，这里是流月${chk.entry.monthlyPalace}、本命${chk.entry.originPalace}，当场挡住对宫${opp.name}的${oppMajors}`
             });
           }
         }
       }
 
       const specialTriggers = [];
+      if (monthMingP && monthMingP.hasJieKong) {
+        specialTriggers.push({
+          tag: "[截空开门]",
+          detail: `流月命宫踩入本命截空位（${monthMingP.ganZhi}·本命${monthMingP.name}），截空铁门当月打开`
+        });
+      }
+      if (monthMingP && monthMingP.hasXunKong) {
+        specialTriggers.push({
+          tag: "[旬空触发]",
+          detail: `流月命宫踩入本命旬空位（${monthMingP.ganZhi}·本命${monthMingP.name}），配流日查十天落空窗口`
+        });
+      }
       const sameAsYearly = seg.stem === yearCtx.yearlyStem;
       const sameAsDecadal = Boolean(yearCtx.decadalStem && seg.stem === yearCtx.decadalStem);
       if (sameAsYearly && sameAsDecadal) {
@@ -1359,7 +1388,7 @@
       },
       ...(isLeapMonth && lateHalfMingP
         ? {
-            leapMonthRuleNote: `闰月处理：初一至十五按【${baseLabel}】宫位（${monthMingP.ganZhi}·本命${monthMingP.name}），十六至月底按次月宫位（${lateHalfMingP.ganZhi}·本命${lateHalfMingP.name}）；四化与流月禄羊陀一律跟 24 节气天干。`,
+            leapMonthRuleNote: `闰月处理：初一到十五按${baseLabel}宫位看，落在${monthMingP.ganZhi}即本命${monthMingP.name}；十六到月底按次月宫位看，落在${lateHalfMingP.ganZhi}即本命${lateHalfMingP.name}；四化和流月禄羊陀一律跟着 24 节气天干走。`,
             lateHalfMingPalace: {
               palaceIndex: lateHalfMingIndex,
               ganZhi: lateHalfMingP.ganZhi,
@@ -1453,6 +1482,9 @@
           yearlyPalace: yName,
           decadalPalace: dName,
           originPalace: p.name,
+          isMonthMing: i === entry.monthMingPalace.palaceIndex,
+          hasJieKong: Boolean(p.hasJieKong),
+          hasXunKong: Boolean(p.hasXunKong),
           isEmptyPalace: p.isEmptyPalace,
           borrowBlocked: borrowBlockedInMonth,
           borrowBlockedBy: totalBlockers,
@@ -1548,7 +1580,7 @@
     "夫妻": "一对一合作关系、外在匹配对象或直接对接方",
     "子女": "对外拓展延伸、团队下属、合伙衍生与投资去向",
     "财帛": "直接现金流转、进账方式与价值交换效率",
-    "疾厄": "内部体质、隐性风险、核心承压点与底层结构",
+    "疾厄": "内部体质、隐性风险、核心压力点与底层结构",
     "迁移": "对外舞台、外在口碑、远行机会与外部环境反馈",
     "仆役": "外部人脉、客户群、供应链与竞争对手",
     "官禄": "运行气数位、执行推进力与长期事业轨道",
@@ -1606,7 +1638,7 @@
       anchorPalace: basePalace.name,
       anchorGanZhi: basePalace.ganZhi,
       anchorIndex: baseIdx,
-      principle: `以【${basePalace.name}（${basePalace.ganZhi}）】立太极作为新命宫，逆时针重排十二宫；立太极属于独立切面，推演结论不可脱离原命盘底层结构。`,
+      principle: `以${basePalace.name}（${basePalace.ganZhi}）立太极作为新命宫，逆时针重排十二宫；立太极属于独立切面，推演结论不能脱离原命盘的底层结构。`,
       palaceNamesByBranchIndex: taijiNames.map(formatPalaceName),
       mapping
     };
@@ -1776,6 +1808,8 @@
     const jieIndex = fixIndex(haiIndex + calcTimeIndex, 12);
     // 红鸾天喜（按年支）
     const { hongluanIndex, tianxiIndex } = getLuanXiIndex(yearBranch);
+    // 截空与旬空落宫（仅作内部流月机关检测元数据，不入纯净方盘星表）
+    const { jiekongIndex, xunkongIndex } = getJieKongXunKongIndex(yearStem, yearBranch);
 
     const pushStar = (bucket, idx, name, type) => {
       bucket[idx].push({
@@ -1831,6 +1865,8 @@
         luMaStars: luMaBuckets[idx],
         luanXiStars: luanXiBuckets[idx],
         isEmptyPalace: majorBuckets[idx].length === 0,
+        hasJieKong: idx === jiekongIndex,
+        hasXunKong: idx === xunkongIndex,
         borrowBlocked: false,
         borrowBlockedBy: [],
         borrowBlockedReason: "",
@@ -1849,7 +1885,7 @@
         p.borrowBlocked = blockers.length > 0;
         if (p.borrowBlocked) {
           p.borrowedStars = [];
-          p.borrowBlockedReason = `本宫空宫坐[${blockers.join("、")}]，阻断借对宫${opp.name}(${opp.ganZhi})主星`;
+          p.borrowBlockedReason = `本宫为空宫，因宫内坐着${blockers.join("和")}，阻断借对宫${opp.name}主星`;
         } else {
           p.borrowedStars = opp.majorStars.map((s) => ({ ...s, borrowedFrom: opp.name }));
           p.borrowBlockedReason = "";
@@ -2268,7 +2304,7 @@
       if (!p.isEmptyPalace) {
         majorText = p.majorStars.map(formatStarBrief).join("、");
       } else if (p.borrowBlocked) {
-        majorText = `空宫【借星阻断：坐${p.borrowBlockedBy.join("、")}】（对宫${p.oppositePalace}：${p.oppositeMajorStars.map(formatStarBrief).join("、")}）`;
+        majorText = `空宫，借星阻断（坐${p.borrowBlockedBy.join("、")}，对宫${p.oppositePalace}为${p.oppositeMajorStars.map(formatStarBrief).join("、")}）`;
       } else {
         majorText = `空宫（借对宫${p.oppositePalace}：${p.borrowedStars.map(formatStarBrief).join("、")}）`;
       }
@@ -2304,7 +2340,7 @@
       if (h.monthlyTimeline) {
         const mt = h.monthlyTimeline;
         const dj = mt.targetYearDoujun;
-        lines.push(`- **斗君定位**：本命寅位【${dj.natalYinPalace}】→ 流年【${dj.doujunOverYearly}】落 ${dj.doujunGanZhi}（本命${dj.doujunOverOrigin}）起农历正月`);
+        lines.push(`- **斗君定位**：本命寅位为${dj.natalYinPalace}，流年${dj.doujunOverYearly}落 ${dj.doujunGanZhi}（本命${dj.doujunOverOrigin}），从这格起农历正月`);
         lines.push("");
         lines.push("| 农历月份与公历节气段 | 流月命宫 | 节气月干支 | 流月四化（禄/权/科/忌） | 流月禄羊陀与特殊提醒 |");
         lines.push("| :--- | :--- | :---: | :--- | :--- |");
@@ -2326,7 +2362,7 @@
 
     if (chart.taiji) {
       lines.push("");
-      lines.push(`## 立太极视角：以【${chart.taiji.anchorPalace}（${chart.taiji.anchorGanZhi}）】为新命宫`);
+      lines.push(`## 立太极视角：以${chart.taiji.anchorPalace}（${chart.taiji.anchorGanZhi}）为新命宫`);
       lines.push("");
       for (const row of chart.taiji.mapping) {
         lines.push(`- **${row.taijiPalace}**（${row.relationFormula} · ${row.ganZhi}）：${row.majorStars.join("、") || "空宫"} — ${row.meaningHint}`);
@@ -2336,8 +2372,237 @@
     return lines.join("\n");
   }
 
+  function analyzeMonthlyPalaceSignals(chart, targetPalace, lunarMonth, isLeapMonth = false, segIdx = 0) {
+    if (!chart || !chart.horoscope || !chart.horoscope.monthlyTimeline) return [];
+    const byIdx = chart.palacesByBranchIndex;
+    const idx = resolvePalaceIndex(byIdx, targetPalace);
+    const p = byIdx[idx];
+    const h = chart.horoscope;
+    const list = h.monthlyTimeline.lunarMonths || [];
+    const mNum = parseInt(String(lunarMonth || "").replace(/[^\d]/g, ""), 10);
+    if (Number.isNaN(mNum)) return [];
+    const entry = list.find((m) => m.lunarMonth === mNum && Boolean(m.isLeapMonth) === Boolean(isLeapMonth))
+      || list.find((m) => m.lunarMonth === mNum && !m.isLeapMonth);
+    if (!entry || !entry.segments || !entry.segments.length) return [];
+
+    const clampedSegIdx = Math.max(0, Math.min(segIdx || 0, entry.segments.length - 1));
+    const seg = entry.segments[clampedSegIdx];
+    const signals = [];
+
+    // 统计底盘（生年 + 大限 + 流年）已在本宫攒下的煞星与化忌（不含地空地劫，遵循空劫非煞星法则）
+    const baseShaJi = [];
+    for (const s of p.shaStars || []) {
+      if (FOUR_SHA_SET.has(s.name)) baseShaJi.push(`生年${s.name}`);
+    }
+    for (const s of [...(p.majorStars || []), ...(p.jiStars || [])]) {
+      if (s.mutagen === "忌") baseShaJi.push(`生年${s.name}化忌`);
+    }
+    const baseYang = [];
+    const baseTuo = [];
+    const baseJi = [];
+    if (h.decadal && !h.decadal.isChildLimit) {
+      if (h.decadal.luYangTuo) {
+        if (h.decadal.luYangTuo.yang.palaceIndex === idx) { baseShaJi.push("大限擎羊"); baseYang.push("大限"); }
+        if (h.decadal.luYangTuo.tuo.palaceIndex === idx) { baseShaJi.push("大限陀罗"); baseTuo.push("大限"); }
+      }
+      for (const dm of h.decadal.mutagens || []) {
+        if (dm.palaceIndex === idx && dm.mutagen === "忌") {
+          baseShaJi.push(`大限${dm.star}化忌`);
+          baseJi.push({ layer: "大限", star: dm.star });
+        }
+      }
+    }
+    if (h.yearly) {
+      if (h.yearly.luYangTuo) {
+        if (h.yearly.luYangTuo.yang.palaceIndex === idx) { baseShaJi.push("流年擎羊"); baseYang.push("流年"); }
+        if (h.yearly.luYangTuo.tuo.palaceIndex === idx) { baseShaJi.push("流年陀罗"); baseTuo.push("流年"); }
+      }
+      for (const ym of h.yearly.mutagens || []) {
+        if (ym.palaceIndex === idx && ym.mutagen === "忌") {
+          baseShaJi.push(`流年${ym.star}化忌`);
+          baseJi.push({ layer: "流年", star: ym.star });
+        }
+      }
+    }
+
+    // 统计当月节气段落在本宫的新增煞星与化忌
+    const monthShaJi = [];
+    let monthHasYang = false;
+    let monthHasTuo = false;
+    const monthJiStars = [];
+    if (seg.luYangTuo) {
+      if (seg.luYangTuo.yang.palaceIndex === idx) { monthShaJi.push("流月擎羊"); monthHasYang = true; }
+      if (seg.luYangTuo.tuo.palaceIndex === idx) { monthShaJi.push("流月陀罗"); monthHasTuo = true; }
+    }
+    for (const mm of seg.mutagens || []) {
+      if (mm.palaceIndex === idx && mm.mutagen === "忌") {
+        monthShaJi.push(`流月${mm.star}化忌`);
+        monthJiStars.push(mm.star);
+      }
+    }
+
+    // 1. 同干倍增 / 二煞等三 攒煞引爆检测
+    const sameAsYearly = h.yearly && seg.stem === h.yearly.yearlyStem;
+    const sameAsDecadal = Boolean(h.decadal && !h.decadal.isChildLimit && h.decadal.heavenlyStem && seg.stem === h.decadal.heavenlyStem);
+    const doubledItems = [];
+    if (monthHasYang && baseYang.length > 0) doubledItems.push("双擎羊");
+    if (monthHasTuo && baseTuo.length > 0) doubledItems.push("双陀罗");
+    if (monthJiStars.length > 0 && baseJi.length > 0) doubledItems.push("双化忌");
+
+    if ((sameAsYearly || sameAsDecadal) && doubledItems.length > 0) {
+      const sameSource = sameAsYearly && sameAsDecadal ? "大限和流年" : sameAsYearly ? "流年" : "大限";
+      signals.push({
+        type: "escalation",
+        severity: "warn",
+        title: "同干倍增",
+        detail: `这段节气走${seg.stem}干，正好和${sameSource}同干，让本宫叠出了${doubledItems.join("和")}。平时单看流月多半只是小打小闹，但同干叠加后力道直接翻倍，原本全年里就在酝酿的事，很容易借着这个月真正落地。`
+      });
+    } else if (baseShaJi.length >= 2 && monthShaJi.length >= 1) {
+      signals.push({
+        type: "escalation",
+        severity: "warn",
+        title: "攒煞引爆",
+        detail: `本宫原本就攒着${baseShaJi.join("、")}，这段节气又补进了${monthShaJi.join("、")}。单看流月不算大事，可大限和流年已经把底子垫厚了，筹码凑齐之后，原本悬着的事这个月最容易动起来。`
+      });
+    } else if (entry.monthMingPalace.palaceIndex === idx && baseShaJi.length >= 2) {
+      signals.push({
+        type: "escalation",
+        severity: "info",
+        title: "流月命宫踩入",
+        detail: `本宫原本就攒着${baseShaJi.join("、")}，这个月流月命宫正好踩到这里，平时压在水面下的问题，这个月更容易被推到台面上需要你正面处理。`
+      });
+    }
+
+    // 2. 跨节气双干换挡检测（仅在前后段本宫流月筹码确实变化时触发）
+    if (entry.segments.length >= 2) {
+      const summarizeSegChips = (s) => {
+        const arr = [];
+        for (const mm of s.mutagens || []) {
+          if (mm.palaceIndex === idx) arr.push(`流月${mm.star}化${mm.mutagen}`);
+        }
+        if (s.luYangTuo) {
+          if (s.luYangTuo.lu.palaceIndex === idx) arr.push("流月禄存");
+          if (s.luYangTuo.yang.palaceIndex === idx) arr.push("流月擎羊");
+          if (s.luYangTuo.tuo.palaceIndex === idx) arr.push("流月陀罗");
+        }
+        return arr;
+      };
+      const segChipSummaries = entry.segments.map((s) => ({
+        cleanPhase: String(s.phaseLabel || "").replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim(),
+        stem: s.stem,
+        chips: summarizeSegChips(s)
+      }));
+      const uniqueKeySet = new Set(segChipSummaries.map((x) => x.chips.join("|")));
+      if (uniqueKeySet.size > 1) {
+        const desc = segChipSummaries
+          .map((x) => `${x.cleanPhase}走${x.stem}干，本宫${x.chips.length ? `多出${x.chips.join("、")}` : "没有额外流月筹码"}`)
+          .join("；");
+        signals.push({
+          type: "jieqi_shift",
+          severity: "info",
+          title: "跨节气换挡",
+          detail: `这个农历月横跨节气换了天干，前后半个月的体感会明显换挡：${desc}。前段和后段的节奏不同，处理这宫对应的事可以顺着节气前后错开安排。`
+        });
+      }
+    }
+
+    // 3. 流月空宫借星焊死检测
+    if (p.isEmptyPalace && (monthHasYang || monthHasTuo)) {
+      const monthBlockers = [];
+      if (monthHasYang) monthBlockers.push("流月擎羊");
+      if (monthHasTuo) monthBlockers.push("流月陀罗");
+      const oppP = byIdx[p.oppositeIndex];
+      const oppStars = (oppP.majorStars || []).map((s) => s.name).join("、") || "对宫主星";
+      const baseBlockers = [...(p.borrowBlockedBy || [])];
+      if (baseYang.length > 0) baseBlockers.push("运限擎羊");
+      if (baseTuo.length > 0) baseBlockers.push("运限陀罗");
+      if (baseBlockers.length === 0) {
+        signals.push({
+          type: "borrow_lock",
+          severity: "warn",
+          title: "流月阻断借星",
+          detail: `本宫原本空着，全年平时都能借对宫${oppP.name}的${oppStars}来撑场面，但这段节气正好被${monthBlockers.join("和")}踩进来，借星的路暂时挡住了。这阵子在这件事上容易觉得少点主心骨，或者拿不定主意，等跨过下一个节气就会重新接上。`
+        });
+      } else {
+        signals.push({
+          type: "borrow_lock",
+          severity: "info",
+          title: "空宫叠入流月煞星",
+          detail: `本宫原本就不能借对宫主星，这段节气又踩进了${monthBlockers.join("和")}，这个月直接看宫里坐着的煞星并结合三方四正来判断就好。`
+        });
+      }
+    }
+
+    // 4. 流月命宫踩入截空开门检测
+    if (p.hasJieKong && entry.monthMingPalace.palaceIndex === idx) {
+      signals.push({
+        type: "jiekong_open",
+        severity: "info",
+        title: "截空开门",
+        detail: "截空平时像店面拉下铁门，只有运限命宫踩进去才会当场打开。这个月流月命宫正好走到本宫，平时被关在门里的贵人机会或潜藏小麻烦会临时冒头，下个月离开后铁门又会合上。"
+      });
+    }
+
+    // 5. 旬空十天落空窗口检测（旬空专用于流月盘）
+    if (p.hasXunKong) {
+      signals.push({
+        type: "xunkong_window",
+        severity: "info",
+        title: "旬空落空窗口",
+        detail: "旬空专门管流月里的十天窗口，效果像一颗只管十天的地空。这个月本宫对应的短期约定或临时计划容易有一阵子悬在半空落不下来，具体落在上旬、中旬还是下旬，需要再配流日细看。"
+      });
+    }
+
+    return signals;
+  }
+
+  function analyzeDecadalPalaceSignals(chart, targetPalace) {
+    if (!chart || !chart.horoscope || !chart.horoscope.decadal || chart.horoscope.decadal.isChildLimit) return [];
+    const byIdx = chart.palacesByBranchIndex;
+    const idx = resolvePalaceIndex(byIdx, targetPalace);
+    const p = byIdx[idx];
+    const dec = chart.horoscope.decadal;
+    const signals = [];
+
+    const decYang = Boolean(dec.luYangTuo && dec.luYangTuo.yang.palaceIndex === idx);
+    const decTuo = Boolean(dec.luYangTuo && dec.luYangTuo.tuo.palaceIndex === idx);
+    if (p.isEmptyPalace && (decYang || decTuo)) {
+      const decBlockers = [];
+      if (decYang) decBlockers.push("大限擎羊");
+      if (decTuo) decBlockers.push("大限陀罗");
+      const oppP = byIdx[p.oppositeIndex];
+      const oppStars = (oppP.majorStars || []).map((s) => s.name).join("、") || "对宫主星";
+      if (p.borrowBlockedBy.length === 0) {
+        signals.push({
+          type: "decadal_borrow_lock",
+          severity: "warn",
+          title: "大限阻断借星",
+          detail: `本宫原本空着，平时能借对宫${oppP.name}的${oppStars}来用，但在这十年大限里被${decBlockers.join("和")}踩进来，借星的路暂时挡住了。这十年看这宫，直接以宫里的煞星配上三方四正来判断。`
+        });
+      } else {
+        signals.push({
+          type: "decadal_borrow_lock",
+          severity: "info",
+          title: "大限阻断借星",
+          detail: `本宫原本就坐着${p.borrowBlockedBy.join("和")}不能借星，这十年大限又叠进${decBlockers.join("和")}，直接看宫内星曜和三方四正的联动就好。`
+        });
+      }
+    }
+
+    if (p.hasJieKong && dec.palaceIndex === idx) {
+      signals.push({
+        type: "decadal_jiekong_open",
+        severity: "info",
+        title: "大限截空开门",
+        detail: "截空平时像拉下铁门，只有运限命宫踩进来才会打开。这十年大限命宫正好落在本宫，平时被遮住的贵人助力或者隐藏课题，会在这十年里慢慢显露出来。"
+      });
+    }
+
+    return signals;
+  }
+
   return {
-    VERSION: "1.0.0",
+    VERSION: "1.1.0",
     CONSTANTS: {
       STEMS,
       BRANCHES,
@@ -2362,6 +2627,8 @@
     calculateChart,
     convertTaiji,
     getPalaceDrilldown,
+    analyzeMonthlyPalaceSignals,
+    analyzeDecadalPalaceSignals,
     formatChartMarkdown
   };
 });
